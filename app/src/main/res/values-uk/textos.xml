@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nombre_app">Blorek</string>
+    <string name="lema">Блокувальник реклами · VPN · DNS · hosts</string>
+
+    <string name="estado_off">Захист вимкнено</string>
+    <string name="estado_on">Захист увімкнено</string>
+    <string name="estado_root">Root-блокування увімкнено</string>
+    <string name="btn_on">Увімкнути захист</string>
+    <string name="btn_off">Вимкнути</string>
+    <string name="btn_private_dns">Відкрити Private DNS</string>
+    <string name="btn_root_on">Увімкнути через root</string>
+    <string name="btn_root_off">Вимкнути root-режим</string>
+
+    <string name="modo_titulo">Режим</string>
+    <string name="modo_vpn">VPN</string>
+    <string name="modo_dns">DNS</string>
+    <string name="modo_root">Root</string>
+    <string name="desc_vpn">Локальний VPN без root. Перехоплює DNS-запити, звіряє їх зі списками та блокує рекламу й трекери. Інший трафік іде напряму.</string>
+    <string name="desc_dns">Системний Private DNS (Android 9+). Шифрує й фільтрує DNS для всіх застосунків. Root не потрібен, налаштування вручну.</string>
+    <string name="desc_dns_dot">DoT увімкнено для VPN-режиму. Щоб він працював, перейдіть на VPN.</string>
+    <string name="btn_dns_dot">Перейти на VPN</string>
+    <string name="dot_dns_titulo">DoT уже ввімкнено</string>
+    <string name="dot_dns_msg">Шифрований DNS (DoT) увімкнено в Blorek. Він працює у VPN-режимі. Перейти на VPN і ввімкнути захист?</string>
+    <string name="dot_dns_ir">Перейти</string>
+    <string name="dot_dns_sistema">Системний DNS</string>
+    <string name="desc_root">Змінює /system/etc/hosts через root. Працює навіть для застосунків в обхід VPN. Потрібен root; без нього залиштеся на VPN.</string>
+
+    <string name="consultas">запитів</string>
+    <string name="bloqueadas">заблоковано</string>
+    <string name="porcentaje">відсоток</string>
+
+    <string name="listas_titulo">Списки блокування</string>
+    <string name="listas_info">Завантажено доменів: %1$d</string>
+    <string name="btn_actualizar">Оновити списки</string>
+    <string name="btn_actualizando">Завантаження…</string>
+
+    <string name="reglas_titulo">Власні правила</string>
+    <string name="reglas_desc">Дозволяйте або блокуйте домени вручну. Дозвіл важливіший за блокування.</string>
+    <string name="campo_dominio">example.com</string>
+    <string name="btn_permitir">Дозволити</string>
+    <string name="btn_bloquear">Заблокувати</string>
+    <string name="reglas_vacio">Власних правил ще немає. Списки працюють автоматично.</string>
+
+    <string name="registro_titulo">Останні блокування</string>
+    <string name="registro_vacio">Поки нічого не заблоковано.</string>
+    <string name="btn_limpiar">Очистити</string>
+
+    <string name="ajustes">Налаштування</string>
+    <string name="pie">Blorek фільтрує DNS на пристрої. Без акаунта, дані нікуди не надсилаються.</string>
+
+    <string name="intro_titulo">Blorek — захист від реклами</string>
+    <string name="intro_texto">Виберіть спосіб захисту:\n\n• VPN — без root, фільтрує DNS на телефоні. Рекомендовано.\n• Private DNS — системний шифрований DNS на Android 9+.\n• Root — змінює hosts, якщо root уже є.\n\nБільшості підходить VPN. Система один раз запитає дозвіл — це нормально.</string>
+    <string name="intro_ok">Зрозуміло</string>
+
+    <string name="root_si">Root-доступ знайдено.</string>
+    <string name="root_no">Root не знайдено. Режим VPN працює без нього.</string>
+    <string name="dns_servidor">DNS-сервер</string>
+    <string name="dot_titulo">Шифрований DNS (DoT)</string>
+    <string name="dot_desc">DNS-запити шифруються через TLS (порт 853). Якщо сервер недоступний, використовується звичайний DNS.</string>
+    <string name="dot_servidor">DoT-сервер</string>
+    <string name="listas_sin_descargar">Списки не завантажені — натисніть «Оновити списки».</string>
+    <string name="listas_error_auto">Не вдалося завантажити списки. Перевірте інтернет.</string>
+
+    <string name="toast_sin_permiso_vpn">Дозвіл VPN не надано</string>
+    <string name="toast_spiski_obnovleny">Списки оновлено: %1$d доменів</string>
+    <string name="err_vpn">Локальний VPN не запустився. Перевірте, що інший VPN вимкнено, і спробуйте ще раз.</string>
+    <string name="err_titulo">Root не спрацював</string>
+    <string name="err_root_msg">%1$s\n\nЗалиштеся в режимі VPN: він працює без root.</string>
+    <string name="listas_parcial_titulo">Списки оновлено частково</string>
+    <string name="listas_parcial_msg">Завантажено джерел: %1$d\n\n%2$s</string>
+    <string name="regla_invalida">Введіть коректний домен, наприклад ads.example.com</string>
+    <string name="regla_anadida">Правило додано</string>
+    <string name="toast_root_on">hosts підключено через root</string>
+    <string name="toast_root_off">Зміни root скасовано</string>
+
+    <string name="privacidad_titulo">Private DNS</string>
+    <string name="privacidad_msg">1. Налаштування → Підключення → Інші налаштування підключення → Private DNS.\n2. Виберіть «Ім’я хоста».\n3. Вставте dns.adguard-dns.com і натисніть «Зберегти».\n\nНа нових Samsung: Налаштування → Мережа → Private DNS. Якщо не знайшли, введіть «Private DNS» у пошуку налаштувань.\n\nЦе шифрує DNS для всіх застосунків. VPN Blorek при цьому вимкніть.</string>
+    <string name="privacidad_ruta">Шлях: Налаштування → Підключення → Інші налаштування підключення → Private DNS. Або пошук «Private DNS» у налаштуваннях.</string>
+    <string name="btn_abrir_ajustes">Відкрити налаштування</string>
+    <string name="btn_copiar">Копіювати адресу</string>
+    <string name="copiado">Скопійовано</string>
+    <string name="cancelar">Скасувати</string>
+    <string name="ok">OK</string>
+
+    <string name="ajustes_titulo">Налаштування</string>
+    <string name="seccion_apariencia">Вигляд</string>
+    <string name="tema">Тема</string>
+    <string name="tema_sistema">Системна</string>
+    <string name="tema_claro">Світла</string>
+    <string name="tema_oscuro">Темна</string>
+    <string name="acento">Акцент</string>
+    <string name="acento_naranja">Помаранчевий</string>
+    <string name="acento_azul">Синій</string>
+    <string name="idioma">Мова</string>
+    <string name="idioma_sistema">Системна мова</string>
+
+    <string name="seccion_fuentes">Джерела блокування</string>
+    <string name="fuente_ads">Реклама й трекери</string>
+    <string name="fuente_ads_desc">Hagezi Pro: реклама, трекери, шкідливі та фішингові сайти.</string>
+    <string name="fuente_malware">Шкідливі й фішинг</string>
+    <string name="fuente_malware_desc">Hagezi TIF: свіжий фід загроз.</string>
+    <string name="fuente_extra">Додатковий список</string>
+    <string name="fuente_extra_desc">StevenBlack hosts: ще рекламні домени.</string>
+
+    <string name="seccion_dns">DNS</string>
+    <string name="dns_desc">Сервер для дозволених запитів.</string>
+
+    <string name="seccion_apps">Застосунки поза VPN</string>
+    <string name="apps_desc">Вибрані застосунки обходять VPN і не фільтруються.</string>
+    <string name="btn_elegir_apps">Вибрати застосунки</string>
+    <string name="apps_count">Вибрано: %1$d</string>
+
+    <string name="seccion_about">Про застосунок</string>
+    <string name="about_text">Blorek %1$s\nЛокальний DNS-фільтр. Для VPN root не потрібен.</string>
+    <string name="volver">Назад</string>
+
+    <string name="apps_titulo">Застосунки поза VPN</string>
+    <string name="apps_buscar">Пошук застосунків</string>
+    <string name="apps_vacio">Застосунків не знайдено</string>
+    <string name="apps_excluidas">Вибрано: %1$d</string>
+    <string name="apps_nota">Ці застосунки не підуть через VPN. Зміни застосуються при наступному запуску захисту.</string>
+    <string name="btn_listo">Готово</string>
+
+    <string name="notif_stats">%1$d запитів · %2$d заблоковано</string>
+    <string name="toast_apps_guardadas">Застосунки поза VPN оновлено</string>
+</resources>

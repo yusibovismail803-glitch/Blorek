@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nombre_app">Blorek</string>
+    <string name="lema">Ad blocker · VPN · DNS · hosts</string>
+
+    <string name="estado_off">Protection is off</string>
+    <string name="estado_on">Protection is on</string>
+    <string name="estado_root">Root mode is on</string>
+    <string name="btn_on">Turn on protection</string>
+    <string name="btn_off">Turn off</string>
+    <string name="btn_private_dns">Open Private DNS</string>
+    <string name="btn_root_on">Enable via root</string>
+    <string name="btn_root_off">Disable root mode</string>
+
+    <string name="modo_titulo">Mode</string>
+    <string name="modo_vpn">VPN</string>
+    <string name="modo_dns">DNS</string>
+    <string name="modo_root">Root</string>
+    <string name="desc_vpn">Local VPN without root. It intercepts DNS queries, checks them against the lists and blocks ads and trackers. Other traffic goes directly.</string>
+    <string name="desc_dns">System Private DNS (Android 9+). Encrypts and filters DNS for all apps. No root; set it up manually.</string>
+    <string name="desc_dns_dot">DoT is enabled for VPN mode. Switch to VPN to use it.</string>
+    <string name="btn_dns_dot">Switch to VPN</string>
+    <string name="dot_dns_titulo">DoT is already on</string>
+    <string name="dot_dns_msg">Encrypted DNS (DoT) is enabled in Blorek. It works in VPN mode. Switch to VPN and turn on protection?</string>
+    <string name="dot_dns_ir">Switch</string>
+    <string name="dot_dns_sistema">System DNS</string>
+    <string name="desc_root">Rewrites /system/etc/hosts via root. Works even for apps that bypass VPN. Requires root; without it stay on VPN.</string>
+
+    <string name="consultas">queries</string>
+    <string name="bloqueadas">blocked</string>
+    <string name="porcentaje">percent</string>
+
+    <string name="listas_titulo">Blocklists</string>
+    <string name="listas_info">Domains loaded: %1$d</string>
+    <string name="btn_actualizar">Update lists</string>
+    <string name="btn_actualizando">Downloading…</string>
+
+    <string name="reglas_titulo">Custom rules</string>
+    <string name="reglas_desc">Allow or block a domain yourself. Allow wins over block.</string>
+    <string name="campo_dominio">example.com</string>
+    <string name="btn_permitir">Allow</string>
+    <string name="btn_bloquear">Block</string>
+    <string name="reglas_vacio">No custom rules yet. The blocklists work automatically.</string>
+
+    <string name="registro_titulo">Recent blocks</string>
+    <string name="registro_vacio">Nothing blocked yet.</string>
+    <string name="btn_limpiar">Clear</string>
+
+    <string name="ajustes">Settings</string>
+    <string name="pie">Blorek filters DNS on your device. No account, no data leaves the phone.</string>
+
+    <string name="intro_titulo">Blorek — ad protection</string>
+    <string name="intro_texto">Choose how to protect:\n\n• VPN — no root, filters DNS on the phone. Recommended.\n• Private DNS — system encrypted DNS on Android 9+.\n• Root — edits hosts if root is already available.\n\nMost people should use VPN. The system will ask for permission once; that is normal.</string>
+    <string name="intro_ok">Got it</string>
+
+    <string name="root_si">Root access is available.</string>
+    <string name="root_no">Root access was not found. VPN mode works without it.</string>
+    <string name="dns_servidor">DNS server</string>
+    <string name="dot_titulo">Encrypted DNS (DoT)</string>
+    <string name="dot_desc">Encrypts DNS queries over TLS (port 853). If the server is unreachable, normal DNS is used.</string>
+    <string name="dot_servidor">DoT server</string>
+    <string name="listas_sin_descargar">Lists not downloaded — tap «Update lists».</string>
+    <string name="listas_error_auto">Could not download the lists. Check your internet connection.</string>
+
+    <string name="toast_sin_permiso_vpn">VPN permission was not granted</string>
+    <string name="toast_spiski_obnovleny">Lists updated: %1$d domains</string>
+    <string name="err_vpn">The local VPN could not start. Check that no other VPN is active and try again.</string>
+    <string name="err_titulo">Root did not work</string>
+    <string name="err_root_msg">%1$s\n\nStay on VPN mode: it works without root.</string>
+    <string name="listas_parcial_titulo">Lists updated partially</string>
+    <string name="listas_parcial_msg">Sources loaded: %1$d\n\n%2$s</string>
+    <string name="regla_invalida">Enter a valid domain, e.g. ads.example.com</string>
+    <string name="regla_anadida">Rule added</string>
+    <string name="toast_root_on">hosts is now mounted via root</string>
+    <string name="toast_root_off">Root changes reverted</string>
+
+    <string name="privacidad_titulo">Private DNS</string>
+    <string name="privacidad_msg">1. Open Settings → Connections → More connection settings → Private DNS.\n2. Choose «Private DNS provider hostname».\n3. Paste dns.adguard-dns.com and tap Save.\n\nOn newer Samsung: Settings → Network → Private DNS. If you can\'t find it, search «Private DNS» in Settings.\n\nThis encrypts DNS for all apps. Turn off Blorek VPN while using it.</string>
+    <string name="privacidad_ruta">Path: Settings → Connections → More connection settings → Private DNS. Or search «Private DNS» in Settings.</string>
+    <string name="btn_abrir_ajustes">Open settings</string>
+    <string name="btn_copiar">Copy address</string>
+    <string name="copiado">Copied</string>
+    <string name="cancelar">Cancel</string>
+    <string name="ok">OK</string>
+
+    <string name="ajustes_titulo">Settings</string>
+    <string name="seccion_apariencia">Appearance</string>
+    <string name="tema">Theme</string>
+    <string name="tema_sistema">System</string>
+    <string name="tema_claro">Light</string>
+    <string name="tema_oscuro">Dark</string>
+    <string name="acento">Accent</string>
+    <string name="acento_naranja">Orange</string>
+    <string name="acento_azul">Blue</string>
+    <string name="idioma">Language</string>
+
+    <string name="seccion_fuentes">Blocklist sources</string>
+    <string name="seccion_dns">DNS</string>
+    <string name="dns_desc">Upstream server used for allowed queries.</string>
+
+    <string name="seccion_apps">Apps outside VPN</string>
+    <string name="apps_desc">Selected apps bypass the VPN and are not filtered.</string>
+    <string name="btn_elegir_apps">Choose apps</string>
+    <string name="apps_count">Selected: %1$d</string>
+
+    <string name="seccion_about">About</string>
+    <string name="about_text">Blorek %1$s\nLocal DNS filter. No root required for VPN mode.</string>
+    <string name="volver">Back</string>
+
+    <string name="apps_titulo">Apps outside VPN</string>
+    <string name="apps_filtrar_titulo">Apps to filter</string>
+    <string name="apps_filtrar_nota">Only selected apps will go through the VPN. Changes apply the next time protection starts.</string>
+    <string name="apps_buscar">Search apps</string>
+    <string name="apps_vacio">No apps found</string>
+    <string name="apps_excluidas">Selected: %1$d</string>
+    <string name="apps_nota">These apps will not go through the VPN. Changes apply the next time protection starts.</string>
+    <string name="btn_listo">Done</string>
+
+    <string name="notif_stats">%1$d queries · %2$d blocked</string>
+    <string name="toast_apps_guardadas">Apps outside VPN updated</string>
+    <!-- Nuevas fuentes de bloqueo -->
+    <string name="fuente_ads">Ads and trackers</string>
+    <string name="fuente_ads_desc">Hagezi Pro: ads, trackers, malware and phishing.</string>
+    <string name="fuente_malware">Malware and phishing</string>
+    <string name="fuente_malware_desc">Hagezi TIF Mini: current threat feeds, smaller for phones.</string>
+    <string name="fuente_extra">Extra list</string>
+    <string name="fuente_extra_desc">StevenBlack hosts: additional ad domains.</string>
+    <string name="fuente_ultimate">Hagezi Ultimate</string>
+    <string name="fuente_ultimate_desc">Complete Hagezi list (ads + tracking + malware + phishing).</string>
+    <string name="fuente_oisd">OISD</string>
+    <string name="fuente_oisd_desc">Unified list, frequently updated, optimized for mobile. Good balance of coverage and false positives.</string>
+    <string name="fuente_adguard">AdGuard DNS Filter</string>
+    <string name="fuente_adguard_desc">Official AdGuard filter for DNS. Focused on mobile ads and trackers.</string>
+
+    <!-- IPv6 en VPN -->
+    <string name="vpn_ipv6">Enable IPv6 in VPN</string>
+    <string name="vpn_ipv6_desc">Filter DNS over IPv6 too. Some apps use IPv6 and bypass IPv4-only VPN.</string>
+
+    <!-- Bloqueo por IP/CIDR -->
+    <string name="ip_blocklist">Block ad SDKs by IP</string>
+    <string name="ip_blocklist_desc">Blocks known ad SDK addresses by IP.</string>
+
+    <!-- Caché DNS -->
+    <string name="dns_cache">DNS cache</string>
+    <string name="dns_cache_desc">Cache DNS responses locally to reduce latency. TTL configurable.</string>
+    <string name="dns_cache_ttl">Cache TTL (seconds)</string>
+    <string name="dns_cache_max">Max cache entries</string>
+    <string name="dns_cache_stats">Cache: %1$d entries, %2$.0f%% hits</string>
+
+    <!-- Bloqueo DoH/DoT -->
+    <string name="doh_block">Block known DoH/DoT resolvers</string>
+    <string name="doh_block_desc">Block encrypted DNS to known resolvers (Cloudflare, Quad9, AdGuard, etc.). Requires VPN active.</string>
+
+    <!-- Modo por app -->
+    <string name="mode_per_app">Filter only selected apps</string>
+    <string name="mode_per_app_desc">Only filter DNS for the apps you choose. Others bypass VPN entirely.</string>
+    <string name="btn_select_apps">Select apps to filter</string>
+
+    <!-- Auto-update -->
+    <string name="auto_update">Auto-update lists</string>
+    <string name="auto_update_desc">Download updated blocklists periodically in background (Wi-Fi only).</string>
+    <string name="toast_reiniciar_vpn">Restart the VPN to apply this option.</string>
+    <string name="auto_update_interval">Update interval</string>
+    <string name="auto_update_12h">Every 12 hours</string>
+    <string name="auto_update_24h">Every 24 hours</string>
+    <string name="auto_update_weekly">Weekly</string>
+
+    <string name="btn_abrir_ajustes_dns">Open Private DNS settings</string>
+    <string name="btn_copiar_dns">Copy DNS address</string>
+
+    <string name="opciones_avanzadas">Advanced options</string>
+    <string name="apps_excluidas_count">Excluded apps: %1$d</string>
+    <string name="apps_filtrar_count">Filtered apps: %1$d</string>
+    <string name="btn_apps_excluidas">Select excluded apps</string>
+    <string name="apps_desc_avanzadas">Exclude apps from VPN. They will bypass filtering entirely.</string>
+    <string name="acerca_texto">Blorek %1$s\n\nOpen source ad blocker for Android.\nNo tracking, no accounts.\n\nDNS lists: Hagezi, OISD, AdGuard, StevenBlack\nCode: github.com/ortiz1022009/Blorek</string>
+    <string name="licencias_titulo">Licenses</string>
+    <string name="licencias_texto">Blorek uses open source libraries and blocklists.\n\nBlocklists:\n• Hagezi (MIT)\n• OISD (MIT)\n• AdGuard DNS Filter (MIT)\n• StevenBlack/hosts (MIT)\n\nIcons: Material Design Icons (Apache 2.0)\n\nAndroid platform libraries.\n\nThank you to all contributors.</string>
+    <string name="idioma_sistema">System default</string>
+</resources>

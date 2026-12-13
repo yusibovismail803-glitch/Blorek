@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nombre_app">Blorek</string>
+    <string name="lema">Bloqueur de pub · VPN · DNS · hosts</string>
+
+    <string name="estado_off">La protection est désactivée</string>
+    <string name="estado_on">La protection est activée</string>
+    <string name="estado_root">Mode root activé</string>
+    <string name="btn_on">Activer la protection</string>
+    <string name="btn_off">Désactiver</string>
+    <string name="btn_private_dns">Ouvrir le DNS privé</string>
+    <string name="btn_root_on">Activer avec root</string>
+    <string name="btn_root_off">Désactiver le mode root</string>
+
+    <string name="modo_titulo">Mode</string>
+    <string name="modo_vpn">VPN</string>
+    <string name="modo_dns">DNS</string>
+    <string name="modo_root">Root</string>
+    <string name="desc_vpn">VPN local sans root. Intercepte les requêtes DNS, les compare aux listes et bloque pubs et traqueurs. Le reste du trafic passe directement.</string>
+    <string name="desc_dns">DNS privé système (Android 9+). Chiffre et filtre le DNS de toutes les apps. Sans root ; réglage manuel.</string>
+    <string name="desc_dns_dot">DoT est activé pour le mode VPN. Passez en VPN pour l’utiliser.</string>
+    <string name="btn_dns_dot">Passer en VPN</string>
+    <string name="dot_dns_titulo">DoT est déjà activé</string>
+    <string name="dot_dns_msg">Le DNS chiffré (DoT) est activé dans Blorek. Il fonctionne en mode VPN. Passer en VPN et activer la protection ?</string>
+    <string name="dot_dns_ir">Passer</string>
+    <string name="dot_dns_sistema">DNS système</string>
+    <string name="desc_root">Modifie /system/etc/hosts via root. Fonctionne même pour les apps qui contournent le VPN. Root requis ; sinon restez en VPN.</string>
+
+    <string name="consultas">requêtes</string>
+    <string name="bloqueadas">bloquées</string>
+    <string name="porcentaje">pourcentage</string>
+
+    <string name="listas_titulo">Listes de blocage</string>
+    <string name="listas_info">Domaines chargés : %1$d</string>
+    <string name="btn_actualizar">Mettre à jour</string>
+    <string name="btn_actualizando">Téléchargement…</string>
+
+    <string name="reglas_titulo">Règles personnalisées</string>
+    <string name="reglas_desc">Autorisez ou bloquez un domaine. Autoriser est prioritaire.</string>
+    <string name="campo_dominio">exemple.com</string>
+    <string name="btn_permitir">Autoriser</string>
+    <string name="btn_bloquear">Bloquer</string>
+    <string name="reglas_vacio">Aucune règle personnalisée. Les listes agissent automatiquement.</string>
+
+    <string name="registro_titulo">Blocages récents</string>
+    <string name="registro_vacio">Rien n\'est encore bloqué.</string>
+    <string name="btn_limpiar">Effacer</string>
+
+    <string name="ajustes">Paramètres</string>
+    <string name="pie">Blorek filtre le DNS sur l\'appareil. Sans compte et sans envoyer de données.</string>
+
+    <string name="intro_titulo">Blorek — protection contre les pubs</string>
+    <string name="intro_texto">Choisissez la protection :\n\n• VPN — sans root, filtre le DNS sur le téléphone. Recommandé.\n• DNS privé — DNS chiffré système sur Android 9+.\n• Root — modifie hosts si root est déjà présent.\n\nLa plupart doivent utiliser le VPN. Android demandera une autorisation une fois ; c\'est normal.</string>
+    <string name="intro_ok">Compris</string>
+
+    <string name="root_si">Accès root disponible.</string>
+    <string name="root_no">Root introuvable. Le mode VPN fonctionne sans.</string>
+    <string name="dns_servidor">Serveur DNS</string>
+    <string name="dot_titulo">DNS chiffré (DoT)</string>
+    <string name="dot_desc">Les requêtes DNS sont chiffrées via TLS (port 853). Si le serveur est injoignable, le DNS normal est utilisé.</string>
+    <string name="dot_servidor">Serveur DoT</string>
+    <string name="listas_sin_descargar">Listes non téléchargées — appuyez sur « Mettre à jour ».</string>
+    <string name="listas_error_auto">Impossible de télécharger les listes. Vérifiez la connexion Internet.</string>
+
+    <string name="toast_sin_permiso_vpn">Autorisation VPN refusée</string>
+    <string name="toast_spiski_obnovleny">Listes mises à jour : %1$d domaines</string>
+    <string name="err_vpn">Le VPN local n\'a pas pu démarrer. Vérifiez qu\'aucun autre VPN n\'est actif, puis réessayez.</string>
+    <string name="err_titulo">Le root n\'a pas fonctionné</string>
+    <string name="err_root_msg">%1$s\n\nRestez en mode VPN : il fonctionne sans root.</string>
+    <string name="listas_parcial_titulo">Listes partiellement mises à jour</string>
+    <string name="listas_parcial_msg">Sources chargées : %1$d\n\n%2$s</string>
+    <string name="regla_invalida">Saisissez un domaine valide, ex. ads.example.com</string>
+    <string name="regla_anadida">Règle ajoutée</string>
+    <string name="toast_root_on">hosts monté via root</string>
+    <string name="toast_root_off">Modifications root annulées</string>
+
+    <string name="privacidad_titulo">DNS privé</string>
+    <string name="privacidad_msg">1. Ouvrez Paramètres → Connexions → Autres paramètres de connexion → DNS privé.\n2. Choisissez « Nom d’hôte du fournisseur DNS privé ».\n3. Collez dns.adguard-dns.com et appuyez sur Enregistrer.\n\nSur les Samsung récents : Paramètres → Réseau → DNS privé. Sinon, recherchez « DNS privé » dans Paramètres.\n\nChiffre le DNS de toutes les apps. Désactivez le VPN Blorek pendant l’utilisation.</string>
+    <string name="privacidad_ruta">Chemin : Paramètres → Connexions → Autres paramètres de connexion → DNS privé. Ou recherchez « DNS privé » dans Paramètres.</string>
+    <string name="btn_abrir_ajustes">Ouvrir les paramètres</string>
+    <string name="btn_copiar">Copier l\'adresse</string>
+    <string name="copiado">Copié</string>
+    <string name="cancelar">Annuler</string>
+    <string name="ok">OK</string>
+
+    <string name="ajustes_titulo">Paramètres</string>
+    <string name="seccion_apariencia">Apparence</string>
+    <string name="tema">Thème</string>
+    <string name="tema_sistema">Système</string>
+    <string name="tema_claro">Clair</string>
+    <string name="tema_oscuro">Sombre</string>
+    <string name="acento">Accent</string>
+    <string name="acento_naranja">Orange</string>
+    <string name="acento_azul">Bleu</string>
+    <string name="idioma">Langue</string>
+    <string name="idioma_sistema">Langue du système</string>
+
+    <string name="seccion_fuentes">Sources de blocage</string>
+    <string name="fuente_ads">Pubs et traqueurs</string>
+    <string name="fuente_ads_desc">Hagezi Pro : pubs, traqueurs, malwares et hameçonnage.</string>
+    <string name="fuente_malware">Malwares et hameçonnage</string>
+    <string name="fuente_malware_desc">Hagezi TIF : données de menaces récentes.</string>
+    <string name="fuente_extra">Liste supplémentaire</string>
+    <string name="fuente_extra_desc">StevenBlack hosts : domaines publicitaires en plus.</string>
+
+    <string name="seccion_dns">DNS</string>
+    <string name="dns_desc">Serveur utilisé pour les requêtes autorisées.</string>
+
+    <string name="seccion_apps">Apps hors VPN</string>
+    <string name="apps_desc">Les apps choisies évitent le VPN et ne sont pas filtrées.</string>
+    <string name="btn_elegir_apps">Choisir les apps</string>
+    <string name="apps_count">Choisies : %1$d</string>
+
+    <string name="seccion_about">À propos</string>
+    <string name="about_text">Blorek %1$s\nFiltre DNS local. Le mode VPN ne nécessite pas root.</string>
+    <string name="volver">Retour</string>
+
+    <string name="apps_titulo">Apps hors VPN</string>
+    <string name="apps_buscar">Rechercher des apps</string>
+    <string name="apps_vacio">Aucune app trouvée</string>
+    <string name="apps_excluidas">Choisies : %1$d</string>
+    <string name="apps_nota">Ces apps ne passeront pas par le VPN. Les changements s\'appliquent au prochain démarrage.</string>
+    <string name="btn_listo">Terminé</string>
+
+    <string name="notif_stats">%1$d requêtes · %2$d bloquées</string>
+    <string name="toast_apps_guardadas">Apps hors VPN mises à jour</string>
+</resources>

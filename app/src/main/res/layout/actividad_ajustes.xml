@@ -1,0 +1,514 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/blorekFondo"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingTop="22dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="26dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/botonAtras"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/volver"
+                android:padding="10dp"
+                android:src="@drawable/ic_atras"
+                android:tint="?attr/blorekAcento" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/ajustes_titulo"
+                android:textColor="?attr/blorekTexto"
+                android:textSize="24sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/fondo_tarjeta"
+            android:elevation="1dp"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/seccion_apariencia"
+                android:textColor="?attr/blorekTexto"
+                android:textSize="16sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/tema"
+                android:textColor="?attr/blorekTextoSuave"
+                android:textSize="12sp" />
+
+            <RadioGroup
+                android:id="@+id/grupoTema"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/temaSistema"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:buttonTint="?attr/blorekAcento"
+                    android:text="@string/tema_sistema"
+                    android:textColor="?attr/blorekTexto"
+                    android:textSize="14sp" />
+
+                <RadioButton
+                    android:id="@+id/temaClaro"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:buttonTint="?attr/blorekAcento"
+                    android:text="@string/tema_claro"
+                    android:textColor="?attr/blorekTexto"
+                    android:textSize="14sp" />
+
+                <RadioButton
+                    android:id="@+id/temaOscuro"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:buttonTint="?attr/blorekAcento"
+                    android:text="@string/tema_oscuro"
+                    android:textColor="?attr/blorekTexto"
+                    android:textSize="14sp" />
+            </RadioGroup>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/acento"
+                android:textColor="?attr/blorekTextoSuave"
+                android:textSize="12sp" />
+
+            <RadioGroup
+                android:id="@+id/grupoAcento"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/acentoNaranja"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:buttonTint="@color/naranja"
+                    android:text="@string/acento_naranja"
+                    android:textColor="?attr/blorekTexto"
+                    android:textSize="14sp" />
+
+                <RadioButton
+                    android:id="@+id/acentoAzul"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:buttonTint="@color/azul"
+                    android:text="@string/acento_azul"
+                    android:textColor="?attr/blorekTexto"
+                    android:textSize="14sp" />
+            </RadioGroup>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/fondo_tarjeta"
+            android:elevation="1dp"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/idioma"
+                android:textColor="?attr/blorekTexto"
+                android:textSize="16sp" />
+
+            <Spinner
+                android:id="@+id/selectorIdioma"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/fondo_campo"
+                android:padding="10dp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/fondo_tarjeta"
+            android:elevation="1dp"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/seccion_fuentes"
+                android:textColor="?attr/blorekTexto"
+                android:textSize="16sp" />
+
+            <LinearLayout
+                android:id="@+id/contenedorFuentes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="vertical" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/fondo_tarjeta"
+            android:elevation="1dp"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/seccion_dns"
+                android:textColor="?attr/blorekTexto"
+                android:textSize="16sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/dns_desc"
+                android:textColor="?attr/blorekTextoSuave"
+                android:textSize="12sp" />
+
+            <Spinner
+                android:id="@+id/selectorDns"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/fondo_campo"
+                android:padding="10dp" />
+
+            <CheckBox
+                android:id="@+id/checkDot"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:buttonTint="?attr/blorekAcento"
+                android:text="@string/dot_titulo"
+                android:textColor="?attr/blorekTexto"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="@string/dot_desc"
+                android:textColor="?attr/blorekTextoSuave"
+                android:textSize="12sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/dot_servidor"
+                android:textColor="?attr/blorekTextoSuave"
+                android:textSize="12sp" />
+
+            <Spinner
+                android:id="@+id/selectorDot"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/fondo_campo"
+                android:padding="10dp" />
+        </LinearLayout>
+
+        <!-- Sección Opciones Avanzadas -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/fondo_tarjeta"
+            android:elevation="1dp"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/opciones_avanzadas"
+                android:textColor="?attr/blorekTexto"
+                android:textSize="16sp" />
+
+            <CheckBox
+                android:id="@+id/checkIpv6"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:buttonTint="?attr/blorekAcento"
+                android:text="@string/vpn_ipv6"
+                android:textColor="?attr/blorekTexto"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="@string/vpn_ipv6_desc"
+                android:textColor="?attr/blorekTextoSuave"
+                android:textSize="12sp" />
+
+            <CheckBox
+                android:id="@+id/checkIpBlocklist"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:buttonTint="?attr/blorekAcento"
+                android:text="@string/ip_blocklist"
+                android:textColor="?attr/blorekTexto"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="@string/ip_blocklist_desc"
+                android:textColor="?attr/blorekTextoSuave"
+                android:textSize="12sp" />
+
+            <CheckBox
+                android:id="@+id/checkDohBlock"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:buttonTint="?attr/blorekAcento"
+                android:text="@string/doh_block"
+                android:textColor="?attr/blorekTexto"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="@string/doh_block_desc"
+                android:textColor="?attr/blorekTextoSuave"
+                android:textSize="12sp" />
+
+            <CheckBox
+                android:id="@+id/checkModoPorApp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:buttonTint="?attr/blorekAcento"
+                android:text="@string/mode_per_app"
+                android:textColor="?attr/blorekTexto"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="@string/mode_per_app_desc"
+                android:textColor="?attr/blorekTextoSuave"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/botonElegirAppsFiltrar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/fondo_boton_contorno"
+                android:minHeight="44dp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:text="@string/btn_select_apps"
+                android:textAllCaps="false"
+                android:textColor="?attr/blorekAcento"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <!-- Sección Auto-update -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/fondo_tarjeta"
+            android:elevation="1dp"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/auto_update"
+                android:textColor="?attr/blorekTexto"
+                android:textSize="16sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/auto_update_desc"
+                android:textColor="?attr/blorekTextoSuave"
+                android:textSize="12sp" />
+
+            <CheckBox
+                android:id="@+id/checkAutoUpdate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:buttonTint="?attr/blorekAcento"
+                android:text="@string/auto_update"
+                android:textColor="?attr/blorekTexto"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/auto_update_interval"
+                android:textColor="?attr/blorekTextoSuave"
+                android:textSize="12sp" />
+
+            <Spinner
+                android:id="@+id/selectorAutoUpdateInterval"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/fondo_campo"
+                android:padding="10dp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/fondo_tarjeta"
+            android:elevation="1dp"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/seccion_apps"
+                android:textColor="?attr/blorekTexto"
+                android:textSize="16sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/apps_desc"
+                android:textColor="?attr/blorekTextoSuave"
+                android:textSize="12sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/textoAppsCount"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textColor="?attr/blorekTextoSuave"
+                    android:textSize="13sp" />
+
+                <Button
+                    android:id="@+id/botonElegirApps"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/fondo_boton_contorno"
+                    android:minHeight="44dp"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:text="@string/btn_elegir_apps"
+                    android:textAllCaps="false"
+                    android:textColor="?attr/blorekAcento"
+                    android:textSize="13sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/fondo_tarjeta"
+            android:elevation="1dp"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/seccion_about"
+                android:textColor="?attr/blorekTexto"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/textoAcerca"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:lineSpacingExtra="2dp"
+                android:textColor="?attr/blorekTextoSuave"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/botonLicencias"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/fondo_boton_acento"
+                android:minHeight="44dp"
+                android:text="@string/licencias_titulo"
+                android:textAllCaps="false"
+                android:textColor="?attr/blorekSobreAcento"
+                android:textSize="14sp" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

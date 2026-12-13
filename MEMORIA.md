@@ -1,0 +1,96 @@
+# Blorek — memoria del proyecto
+
+## Qué es
+Bloqueador de anuncios y rastreadores para Android, sin AndroidX/Compose (solo API de Android).
+Paquete `com.ejemplo.blorek`, minSdk 24, target/compile 36, Kotlin 2.0.21, AGP 8.7.2.
+
+## Modos
+- **VPN local**: filtra solo DNS por UDP/53 en `10.101.0.0/24`; sin root; reenvía a DNS configurado,
+  con 1.1.1.1 y 8.8.8.8 como respaldo. Servicio `ServicioBloqueo` con lectura bloqueante.
+  Si DoT está activo, usa `ClienteDot` (TLS/853) y cae a DNS normal si falla.
+- **DNS privado**: diálogo con pasos (ruta Samsung incluida) y botón que intenta
+  `ACTION_PRIVATE_DNS_SETTINGS`, luego ajustes de conexiones/generales; copia el hostname DoT.
+- **Root**: bind-mount de un hosts generado sobre `/system/etc/hosts`; detección sin pedir root.
+
+## Interfaz
+- `ActividadPrincipal`: panel, selector de modo, estadísticas, lista de bloqueos recientes,
+  reglas propias (blanca/negra), actualización de listas, intro inicial.
+- `ActividadAjustes`: tema (sistema/claro/oscuro), acento (naranja/azul), idioma,
+  fuentes de listas, DNS, DoT (activar y proveedor), apps excluidas y acerca de.
+- `ActividadApps`: lista de apps lanzables con búsqueda y selección para excluir del VPN.
+- Temas propios en `values/estilos.xml` con atributos `blorek*`; recursos por idioma:
+  `values` (inglés), `ru`, `es`, `de`, `fr`, `uk`, `zh`.
+
+## Datos y motor
+- Prefs `blorek` en `Ajustes.kt`; apps excluidas en `apps_excluidas`; DoT en `dot_activo`
+  y `dot_proveedor` (por defecto activo, AdGuard).
+- `MotorBloqueo`: set de dominios integrados + listas descargadas; coincidencia por sufijo;
+  reglas blanca/negra; generación de hosts; `hayListas()` detecta si falta descargar.
+- Fuentes (`DescargadorListas`): Hagezi Pro (activa), Hagezi TIF (activa), StevenBlack (inactiva).
+  Descarga a `.tmp` y renombra al terminar.
+- `ClienteDot`: DoT con TLS, verificación de host, protect/bind a la red física, AdGuard por
+  defecto; una sola prueba simultánea y fallback a DNS normal durante la sesión.
+- `ActividadPrincipal` descarga listas automáticamente al abrir si faltan y hay Wi-Fi, y avisa
+  si no hay listas.
+- `PaqueteRed`/`PaqueteDns`: parseo y construcción IPv4/UDP y respuestas DNS bloqueadas.
+- Notificaciones con acciones encender/apagar (`ReceptorAcciones`).
+
+## Estado
+- Compilación debug correcta (12/12/2026) con DoT, autodescarga y aviso DNS:
+  `app/build/outputs/apk/debug/app-debug.apk`.
+- Manifest con permisos de VPN, FGS specialUse, notificaciones y `<queries>` de apps.
+- Probado en dispositivo (12/12/2026): en CATS no aparece publicidad y la recompensa
+  «desbloquear por anuncio» se activó sin verlo; el filtrado DNS funciona.
+  Falta probar DoT, autodescarga, exclusión de apps, idioma/tema y notificación.
+- Usuario sin root (12/12/2026): usar VPN local o DNS privado; el modo root no aplica.
+- DNS privado del sistema (12/12/2026): ya lo probó antes, no le funcionó y le cortó
+  internet; volvió a «Automático». No insistir: usar VPN + DoT de Blorek.
+- Diálogo de DNS privado mejorado y compilado (12/12/2026). En modo DNS con DoT
+  activo, el botón pasa a «Перейти в VPN»; el DNS del sistema queda como opción neutral.
+- `Settings.ACTION_PRIVATE_DNS_SETTINGS` no existe en el SDK: usar el string
+  `"android.settings.PRIVATE_DNS_SETTINGS"`.
+- Ampliación (13/12/2026): bloqueo IP/CIDR (`BloqueadorIp` + `assets/ip_blocklist.txt`),
+  caché DNS con TTL real, IPv6 solo para DNS (sin ruta por defecto), DoH/DoT por IP de
+  resolutores conocidos, modo por app y autoactualización cada 12h/24h/semanal.
+  Fuentes nuevas: Hagezi Pro/TIF/Ultimate (jsDelivr wildcard), OISD small, AdGuard DNS y
+  StevenBlack; las URLs antiguas de Hagezi/OISD/AdGuard daban 404.
+- DoH/DoT es bloqueo parcial: solo IPs de resolutores conocidos, no cualquier servidor
+  cifrado; el tráfico general no se enruta al VPN.
+- Compilación debug correcta (13/12/2026) tras la ampliación:
+  `app/build/outputs/apk/debug/app-debug.apk` (1.2M). Antes fallaron comillas sin escapar
+  en `textos.xml`, `seccion_fuentes` y el botón de licencias; ya corregidos.
+- Aviso pendiente sin impacto: `ServicioBloqueo.kt` usa `hostAddress` nullable al crear
+  rutas y `stopForeground(Boolean)` está obsoleto.
+- Límite asumido por el usuario (13/12/2026): YouTube y similares con anuncios integrados
+  o menciones dentro del vídeo no se pueden quitar por DNS/IP; eso requiere modificar la
+  app o un bloqueador de segmentos, no Blorek.
+- Fallo Google (13/12/2026): la lista IP incluía direcciones de Google (`64.233.165.*`,
+  `142.251.15x.155`); se quitaron y la bloqueo por IP quedó desactivado por defecto.
+  Si el usuario lo había activado a mano, debe apagarlo en Ajustes avanzados.
+- Protección Google (13/12/2026): `MotorBloqueo` nunca bloquea dominios de Google/YouTube
+  (google.com, googleapis, gstatic, googleusercontent, googlevideo, etc.), `BloqueadorIp`
+  protege rangos de Google y `ServicioBloqueo` ya no bloquea DNS de Google en DoH/DoT.
+- CATS: si no carga con VPN, excluir la app del VPN (Ajustes → приложения → исключённые);
+  no se añadió una excepción fija porque el dominio real del juego no está confirmado.
+- Notificaciones (13/12/2026): `ServicioBloqueo` y `Notificaciones` usan el idioma elegido
+  en la app, no solo el del sistema.
+- Arranque VPN (13/12/2026): la carga de listas ya no bloquea `establish()`; se hace en un
+  ejecutor aparte después de levantar el túnel y `MotorBloqueo.cargar` evita recargar si ya
+  está cargado (salvo `forzar=true` tras descargar listas).
+- Google, refuerzo (13/12/2026): protección de dominios sin distinguir mayúsculas ni punto
+  final; cubre `google.*` regionales, subdominios `.google.`, Gmail y Play. `BloqueadorIp`
+  ya no crea rutas VPN que se solapen con rangos de Google, y se quitaron de la lista IP
+  las direcciones de Google Cloud (34.x/35.x). Compilado en
+  `app/build/outputs/apk/debug/app-debug.apk`.
+- DNS global (13/12/2026): se reenvía la consulta completa conservando EDNS0 (antes se
+  recortaba a la pregunta), se reintenta por TCP si la respuesta UDP viene truncada, las
+  consultas usan un pool de 4 hilos en vez de uno solo, y DoT falla más rápido (1,5 s
+  conexión, 2,5 s lectura). No se cachean respuestas truncadas. Compilación correcta
+  (2m29s); falta probar en dispositivo y aún no se atiende DNS por TCP entrante del cliente.
+- Sin excepciones ni avisos (13/12/2026), a petición del usuario: se eliminaron las listas
+  de dominios/rangos protegidos, los textos que avisaban de posibles fallos y el nombre del
+  proveedor en la interfaz. Bloqueo IP y DoH quedan activados por defecto, y las IP de DoH
+  del proveedor antes excluido también se bloquean. Compilación correcta (1m46s);
+  `app/build/outputs/apk/debug/app-debug.apk`. Puede romper apps o servicios; es lo pedido.
+- Encabezado principal (13/12/2026): se quitó el subtítulo bajo el nombre de la app y el
+  botón de ajustes usa una llave vertical propia (`drawable/ic_llave.xml`).

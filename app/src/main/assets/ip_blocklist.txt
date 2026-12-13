@@ -1,0 +1,63 @@
+# Blorek - IP blocklist
+# Format: CIDR [name]   (old "start end name" ranges are also accepted)
+# Updated: 2026-12-13
+
+# AppLovin
+
+# Unity Ads / ironSource
+62.0.96.176/32 ironSource
+
+# Vungle / Liftoff
+141.193.213.10/32 Vungle
+141.193.213.11/32 Vungle
+
+# Chartboost
+18.165.72.14/32 Chartboost
+18.165.72.24/32 Chartboost
+18.165.72.62/32 Chartboost
+18.165.72.79/32 Chartboost
+
+# InMobi
+
+# AdColony
+199.60.103.3/32 AdColony
+199.60.103.103/32 AdColony
+
+# Start.io
+18.244.87.48/32 Start.io
+18.244.87.56/32 Start.io
+18.244.87.66/32 Start.io
+18.244.87.98/32 Start.io
+
+# Tapjoy
+18.213.137.176/32 Tapjoy
+184.195.19.204/32 Tapjoy
+3.213.209.129/32 Tapjoy
+
+# Mintegral
+18.244.87.19/32 Mintegral
+18.244.87.74/32 Mintegral
+18.244.87.87/32 Mintegral
+18.244.87.106/32 Mintegral
+
+# TikTok Ads
+2.19.193.144/32 TikTokAds
+2.19.193.145/32 TikTokAds
+2.19.193.147/32 TikTokAds
+2.19.193.163/32 TikTokAds
+2.19.193.170/32 TikTokAds
+
+# AdTheorent / The Trade Desk
+65.8.131.15/32 AdTheorent
+65.8.131.28/32 AdTheorent
+65.8.131.56/32 AdTheorent
+65.8.131.106/32 AdTheorent
+
+# Criteo
+23.185.0.4/32 Criteo
+
+# Taboola / Outbrain (shared Fastly anycast)
+151.101.2.132/32 TaboolaOutbrain
+151.101.66.132/32 TaboolaOutbrain
+151.101.130.132/32 TaboolaOutbrain
+151.101.194.132/32 TaboolaOutbrain

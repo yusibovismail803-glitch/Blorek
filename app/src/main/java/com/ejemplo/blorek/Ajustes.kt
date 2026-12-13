@@ -1,0 +1,192 @@
+package com.ejemplo.blorek
+
+import android.app.Activity
+import android.content.Context
+import android.content.SharedPreferences
+import android.content.res.Configuration
+import java.util.Locale
+
+object Ajustes {
+
+    const val PREFS = "blorek"
+
+    const val CLAVE_MODO = "modo"
+    const val CLAVE_TEMA = "tema"
+    const val CLAVE_ACENTO = "acento"
+    const val CLAVE_IDIOMA = "idioma"
+    const val CLAVE_DNS = "dns_upstream"
+    const val CLAVE_DOT = "dot_activo"
+    const val CLAVE_DOT_PROVEEDOR = "dot_proveedor"
+    const val CLAVE_APPS = "apps_excluidas"
+    const val CLAVE_APPS_CAMBIADAS = "apps_cambiadas"
+    const val CLAVE_BLANCA = "blanca"
+    const val CLAVE_NEGRA = "negra"
+    const val CLAVE_CONSENTIDO = "vpn_consentido"
+    const val CLAVE_INTRO = "intro_visto"
+    const val CLAVE_ROOT_ACTIVO = "root_activo"
+    const val CLAVE_RECREAR = "recrear"
+    // Nuevas claves
+    const val CLAVE_VPN_IPV6 = "vpn_ipv6_enabled"
+    const val CLAVE_IP_BLOCKLIST = "ip_blocklist_enabled"
+    const val CLAVE_DOH_BLOCK = "doh_block_enabled"
+    const val CLAVE_MODO_POR_APP = "mode_per_app"
+    const val CLAVE_APPS_FILTRAR = "apps_filtrar"
+    const val CLAVE_AUTO_UPDATE = "auto_update_enabled"
+    const val CLAVE_AUTO_UPDATE_INTERVAL = "auto_update_interval"
+    const val CLAVE_ULTIMA_ACTUALIZACION = "ultima_actualizacion_listas"
+
+    fun prefs(contexto: Context): SharedPreferences =
+        contexto.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+
+    fun modo(contexto: Context): String = prefs(contexto).getString(CLAVE_MODO, "vpn") ?: "vpn"
+    fun tema(contexto: Context): String = prefs(contexto).getString(CLAVE_TEMA, "sistema") ?: "sistema"
+    fun acento(contexto: Context): String = prefs(contexto).getString(CLAVE_ACENTO, "naranja") ?: "naranja"
+    fun idioma(contexto: Context): String = prefs(contexto).getString(CLAVE_IDIOMA, "sistema") ?: "sistema"
+    fun dns(contexto: Context): String = prefs(contexto).getString(CLAVE_DNS, "1.1.1.1") ?: "1.1.1.1"
+    fun dot(contexto: Context): Boolean = prefs(contexto).getBoolean(CLAVE_DOT, true)
+    fun dotProveedor(contexto: Context): String =
+        prefs(contexto).getString(CLAVE_DOT_PROVEEDOR, "adguard") ?: "adguard"
+    
+    // Nuevas opciones
+    fun vpnIpv6(contexto: Context): Boolean = prefs(contexto).getBoolean(CLAVE_VPN_IPV6, false)
+    fun ipBlocklist(contexto: Context): Boolean = prefs(contexto).getBoolean(CLAVE_IP_BLOCKLIST, true)
+    fun dohBlock(contexto: Context): Boolean = prefs(contexto).getBoolean(CLAVE_DOH_BLOCK, true)
+    fun modoPorApp(contexto: Context): Boolean = prefs(contexto).getBoolean(CLAVE_MODO_POR_APP, false)
+    fun appsFiltrar(contexto: Context): Set<String> = prefs(contexto).getStringSet(CLAVE_APPS_FILTRAR, emptySet()) ?: emptySet()
+    fun autoUpdate(contexto: Context): Boolean = prefs(contexto).getBoolean(CLAVE_AUTO_UPDATE, false)
+    fun autoUpdateInterval(contexto: Context): String =
+        prefs(contexto).getString(CLAVE_AUTO_UPDATE_INTERVAL, "24h") ?: "24h"
+
+    fun intervaloActualizacionMs(contexto: Context): Long = when (autoUpdateInterval(contexto)) {
+        "12h" -> 12L * 60 * 60 * 1000
+        "weekly" -> 7L * 24 * 60 * 60 * 1000
+        else -> 24L * 60 * 60 * 1000
+    }
+
+    fun debeActualizarListas(contexto: Context): Boolean {
+        if (!autoUpdate(contexto)) return false
+        val ultima = prefs(contexto).getLong(CLAVE_ULTIMA_ACTUALIZACION, 0L)
+        if (ultima <= 0L) return true
+        return System.currentTimeMillis() - ultima >= intervaloActualizacionMs(contexto)
+    }
+
+    fun marcarListasActualizadas(contexto: Context) {
+        prefs(contexto).edit()
+            .putLong(CLAVE_ULTIMA_ACTUALIZACION, System.currentTimeMillis())
+            .apply()
+    }
+
+    fun esOscuro(contexto: Context): Boolean {
+        return when (tema(contexto)) {
+            "claro" -> false
+            "oscuro" -> true
+            else -> (contexto.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
+                Configuration.UI_MODE_NIGHT_YES
+        }
+    }
+
+    fun estilo(contexto: Context): Int {
+        val oscuro = esOscuro(contexto)
+        val azul = acento(contexto) == "azul"
+        return when {
+            oscuro && azul -> R.style.Tema_Blorek_Oscuro_Azul
+            oscuro -> R.style.Tema_Blorek_Oscuro
+            azul -> R.style.Tema_Blorek_Claro_Azul
+            else -> R.style.Tema_Blorek_Claro
+        }
+    }
+
+    fun aplicarTema(actividad: Activity) {
+        actividad.setTheme(estilo(actividad))
+    }
+
+    fun contextoConIdioma(base: Context): Context {
+        val etiqueta = idioma(base)
+        if (etiqueta == "sistema") {
+            val sistema = base.resources.configuration.locales
+            if (sistema.size() > 0) Locale.setDefault(sistema[0])
+            return base
+        }
+        val locale = Locale.forLanguageTag(etiqueta)
+        Locale.setDefault(locale)
+        val configuracion = Configuration(base.resources.configuration)
+        configuracion.setLocale(locale)
+        configuracion.setLayoutDirection(locale)
+        return base.createConfigurationContext(configuracion)
+    }
+
+    fun marcarRecrear(contexto: Context) {
+        prefs(contexto).edit().putBoolean(CLAVE_RECREAR, true).apply()
+    }
+
+    fun consumirRecrear(contexto: Context): Boolean {
+        val p = prefs(contexto)
+        if (!p.getBoolean(CLAVE_RECREAR, false)) return false
+        p.edit().putBoolean(CLAVE_RECREAR, false).apply()
+        return true
+    }
+
+    fun appsExcluidas(contexto: Context): MutableSet<String> {
+        val guardadas = prefs(contexto).getStringSet(CLAVE_APPS, emptySet()) ?: emptySet()
+        return HashSet(guardadas)
+    }
+
+    fun guardarAppsExcluidas(contexto: Context, apps: Set<String>) {
+        prefs(contexto).edit()
+            .putStringSet(CLAVE_APPS, HashSet(apps))
+            .putBoolean(CLAVE_APPS_CAMBIADAS, true)
+            .apply()
+    }
+
+    fun consumirAppsCambiadas(contexto: Context): Boolean {
+        val p = prefs(contexto)
+        if (!p.getBoolean(CLAVE_APPS_CAMBIADAS, false)) return false
+        p.edit().putBoolean(CLAVE_APPS_CAMBIADAS, false).apply()
+        return true
+    }
+
+    fun idiomasSoportados(): List<String> = listOf("sistema", "ru", "en", "es", "de", "fr", "uk", "zh")
+
+    fun nombreIdioma(etiqueta: String): String = when (etiqueta) {
+        "ru" -> "Русский"
+        "en" -> "English"
+        "es" -> "Español"
+        "de" -> "Deutsch"
+        "fr" -> "Français"
+        "uk" -> "Українська"
+        "zh" -> "中文"
+        else -> etiqueta
+    }
+
+    // Setters para nuevas opciones
+    fun setVpnIpv6(contexto: Context, valor: Boolean) {
+        prefs(contexto).edit().putBoolean(CLAVE_VPN_IPV6, valor).apply()
+    }
+
+    fun setIpBlocklist(contexto: Context, valor: Boolean) {
+        prefs(contexto).edit().putBoolean(CLAVE_IP_BLOCKLIST, valor).apply()
+    }
+
+    fun setDohBlock(contexto: Context, valor: Boolean) {
+        prefs(contexto).edit().putBoolean(CLAVE_DOH_BLOCK, valor).apply()
+    }
+
+    fun setModoPorApp(contexto: Context, valor: Boolean) {
+        prefs(contexto).edit().putBoolean(CLAVE_MODO_POR_APP, valor).apply()
+    }
+
+    fun setAppsFiltrar(contexto: Context, apps: Set<String>) {
+        prefs(contexto).edit()
+            .putStringSet(CLAVE_APPS_FILTRAR, HashSet(apps))
+            .putBoolean(CLAVE_APPS_CAMBIADAS, true)
+            .apply()
+    }
+
+    fun setAutoUpdate(contexto: Context, valor: Boolean) {
+        prefs(contexto).edit().putBoolean(CLAVE_AUTO_UPDATE, valor).apply()
+    }
+
+    fun setAutoUpdateInterval(contexto: Context, intervalo: String) {
+        prefs(contexto).edit().putString(CLAVE_AUTO_UPDATE_INTERVAL, intervalo).apply()
+    }
+}

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="blorekFondo" format="color" />
+    <attr name="blorekSuperficie" format="color" />
+    <attr name="blorekSuperficieAlta" format="color" />
+    <attr name="blorekTexto" format="color" />
+    <attr name="blorekTextoSuave" format="color" />
+    <attr name="blorekAcento" format="color" />
+    <attr name="blorekSobreAcento" format="color" />
+    <attr name="blorekBorde" format="color" />
+</resources>
