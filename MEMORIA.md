@@ -94,3 +94,6 @@ Paquete `com.ejemplo.blorek`, minSdk 24, target/compile 36, Kotlin 2.0.21, AGP 8
   `app/build/outputs/apk/debug/app-debug.apk`. Puede romper apps o servicios; es lo pedido.
 - Encabezado principal (13/12/2026): se quitó el subtítulo bajo el nombre de la app y el
   botón de ajustes usa una llave vertical propia (`drawable/ic_llave.xml`).
+- Publicación (13/12/2026): versión 1.0.0 en GitHub
+  `yusibovismail803-glitch/Blorek`; release `v1.0.0` con APK y capturas. El repositorio
+  incluye README, `.gitignore` con `adjuntos/`, y usa `docs/screenshots/`.
