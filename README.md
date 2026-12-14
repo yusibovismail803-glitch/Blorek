@@ -1,41 +1,41 @@
 # Blorek
 
-Локальный DNS-фильтр для Android без root. Перехватывает DNS-запросы через локальный VPN, сверяет их со списками и блокирует рекламу и трекеры. Остальной трафик идёт напрямую.
+Local DNS ad & tracker blocker for Android. No root required. It routes DNS queries through a local VPN, checks them against blocklists, and blocks ads and trackers. Other traffic goes directly.
 
-**Версия:** 1.0.0  
+**Version:** 1.0.0  
 **Android:** 7.0+ (minSdk 24)  
-**APK:** [последний релиз](https://github.com/yusibovismail803-glitch/Blorek/releases/latest)
+**APK:** [Latest release](https://github.com/yusibovismail803-glitch/Blorek/releases/latest)
 
-## Возможности
+## Features
 
-- Локальный VPN без root и без проксирования всего трафика.
-- Блокировка доменов по обновляемым спискам: Hagezi Pro/TIF/Ultimate, OISD Small, AdGuard DNS, StevenBlack.
-- DNS-over-TLS: AdGuard, Cloudflare, Quad9, NextDNS и другие.
-- Кэш DNS с учётом TTL.
-- Блокировка известных DoH/DoT-резолверов, чтобы приложения не обходили фильтр.
-- Блокировка по IP/CIDR для рекламных SDK.
-- Поддержка IPv6 для DNS.
-- Режимы «все приложения» и «только выбранные приложения».
-- Исключение приложений из VPN.
-- Автообновление списков каждые 12 часов, 24 часа или раз в неделю.
-- Русский, английский, испанский, немецкий, французский, украинский и китайский интерфейс.
-- Уведомление с быстрым включением и выключением защиты.
+- Local VPN mode with no root and no full-traffic proxying.
+- Domain blocking with updatable lists: Hagezi Pro/TIF/Ultimate, OISD Small, AdGuard DNS, StevenBlack.
+- DNS-over-TLS: AdGuard, Cloudflare, Quad9, NextDNS, and others.
+- TTL-aware DNS cache.
+- Blocking of known DoH/DoT resolvers to prevent apps from bypassing the filter.
+- IP/CIDR blocking for ad SDKs.
+- IPv6 support for DNS.
+- "All apps" and "Selected apps only" modes.
+- Per-app VPN exclusion.
+- Automatic list updates every 12 hours, 24 hours, or weekly.
+- UI in Russian, English, Spanish, German, French, Ukrainian, and Chinese.
+- Notification with quick protection toggle.
 
-## Скриншоты
+## Screenshots
 
 | | |
 |:---:|:---:|
-| <img src="docs/screenshots/01.png" width="260" alt="Скриншот 1"> | <img src="docs/screenshots/02.png" width="260" alt="Скриншот 2"> |
-| <img src="docs/screenshots/03.png" width="260" alt="Скриншот 3"> | <img src="docs/screenshots/04.png" width="260" alt="Скриншот 4"> |
+| <img src="docs/screenshots/01.png" width="260" alt="Screenshot 1"> | <img src="docs/screenshots/02.png" width="260" alt="Screenshot 2"> |
+| <img src="docs/screenshots/03.png" width="260" alt="Screenshot 3"> | <img src="docs/screenshots/04.png" width="260" alt="Screenshot 4"> |
 
-## Сборка
+## Build
 
-Проект на Kotlin и Gradle: AGP 8.7.2, Kotlin 2.0.21, compileSdk 36. Без AndroidX и Compose.
+Kotlin + Gradle project: AGP 8.7.2, Kotlin 2.0.21, compileSdk 36. No AndroidX or Compose.
 
-После сборки APK лежит в:
+After build, the APK is located at:
 
 ```
 app/build/outputs/apk/debug/app-debug.apk
 ```
 
-APK прикладывается к каждому релизу.
+The APK is attached to every release.
