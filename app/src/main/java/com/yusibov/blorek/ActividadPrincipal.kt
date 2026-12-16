@@ -1,4 +1,4 @@
-package com.ejemplo.blorek
+package com.yusibov.blorek
 
 import android.Manifest
 import android.app.Activity
@@ -16,12 +16,8 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
-import android.util.TypedValue
-import android.view.Gravity
 import android.view.View
-import android.view.ViewGroup
 import android.widget.Button
-import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.RadioButton
@@ -54,12 +50,9 @@ class ActividadPrincipal : Activity() {
     private lateinit var textoRoot: TextView
     private lateinit var textoListas: TextView
     private lateinit var botonActualizar: Button
-    private lateinit var campoDominio: EditText
-    private lateinit var botonPermitir: Button
-    private lateinit var botonBloquear: Button
-    private lateinit var contenedorReglas: LinearLayout
     private lateinit var textoRegistro: TextView
     private lateinit var botonLimpiar: Button
+
 
     private val manejador = Handler(Looper.getMainLooper())
     private val trabajador = Executors.newSingleThreadExecutor()
@@ -86,7 +79,6 @@ class ActividadPrincipal : Activity() {
         setContentView(R.layout.actividad_principal)
         enlazarVistas()
         configurar()
-        pintarReglas()
         if (!MotorBloqueo.estaCargado()) cargarListasEnSegundoPlano()
         detectarRoot()
         mostrarIntroSiHaceFalta()
@@ -110,12 +102,9 @@ class ActividadPrincipal : Activity() {
         textoRoot = findViewById(R.id.textoRoot)
         textoListas = findViewById(R.id.textoListas)
         botonActualizar = findViewById(R.id.botonActualizar)
-        campoDominio = findViewById(R.id.campoDominio)
-        botonPermitir = findViewById(R.id.botonPermitir)
-        botonBloquear = findViewById(R.id.botonBloquear)
-        contenedorReglas = findViewById(R.id.contenedorReglas)
         textoRegistro = findViewById(R.id.textoRegistro)
         botonLimpiar = findViewById(R.id.botonLimpiar)
+
     }
 
     private fun configurar() {
@@ -131,8 +120,6 @@ class ActividadPrincipal : Activity() {
             startActivity(Intent(this, ActividadAjustes::class.java))
         }
         botonActualizar.setOnClickListener { actualizarListas() }
-        botonPermitir.setOnClickListener { guardarRegla(true) }
-        botonBloquear.setOnClickListener { guardarRegla(false) }
         botonLimpiar.setOnClickListener {
             Estado.limpiarRecientes()
             pintarEstado()
@@ -280,12 +267,14 @@ class ActividadPrincipal : Activity() {
         punto.setBackgroundResource(if (activo) R.drawable.punto_activo else R.drawable.punto_inactivo)
         estadoTitulo.text = when {
             modo == "root" && rootActivo -> getString(R.string.estado_root)
+            modo == "vpn" && activo && Estado.pausado -> getString(R.string.estado_pausado)
             activo -> getString(R.string.estado_on)
             else -> getString(R.string.estado_off)
         }
 
         estadoDetalle.text = when {
             modo == "vpn" && !activo && Estado.ultimoError != null -> Estado.ultimoError
+            modo == "vpn" && activo && Estado.pausado -> getString(R.string.notif_pausada)
             dotDns -> getString(R.string.desc_dns_dot)
             else -> descripcionModo(modo)
         }
@@ -347,17 +336,31 @@ class ActividadPrincipal : Activity() {
         val faltan = !MotorBloqueo.hayListas(this)
         val tocaActualizar = Ajustes.debeActualizarListas(this)
         if (!faltan && !tocaActualizar) return
-        if (!esWifi()) return
+        if (!condicionesActualizacionOk()) return
         autoListasIntentado = true
         actualizarListas(silencioso = true)
     }
 
-    private fun esWifi(): Boolean {
+    private fun condicionesActualizacionOk(): Boolean {
         return try {
             val gestor = getSystemService(ConnectivityManager::class.java)
             val red = gestor?.activeNetwork
             val capacidades = if (red != null) gestor?.getNetworkCapabilities(red) else null
-            capacidades?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true
+            val wifi = capacidades?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true
+            val redOk = if (Ajustes.autoUpdateWifiOnly(this)) wifi else capacidades != null
+            val cargando = if (Ajustes.autoUpdateChargingOnly(this)) estaCargando() else true
+            redOk && cargando
+        } catch (e: Exception) {
+            false
+        }
+    }
+
+    private fun estaCargando(): Boolean {
+        return try {
+            val intent = registerReceiver(null, android.content.IntentFilter(android.content.Intent.ACTION_BATTERY_CHANGED))
+            val estado = intent?.getIntExtra(android.os.BatteryManager.EXTRA_STATUS, -1) ?: -1
+            estado == android.os.BatteryManager.BATTERY_STATUS_CHARGING ||
+                estado == android.os.BatteryManager.BATTERY_STATUS_FULL
         } catch (e: Exception) {
             false
         }
@@ -548,114 +551,4 @@ class ActividadPrincipal : Activity() {
         }
     }
 
-    private fun guardarRegla(permitir: Boolean) {
-        val dominio = normalizarDominio(campoDominio.text.toString())
-        if (!dominioValido(dominio)) {
-            Toast.makeText(this, R.string.regla_invalida, Toast.LENGTH_SHORT).show()
-            return
-        }
-        val prefs = Ajustes.prefs(this)
-        val blanca = HashSet(prefs.getStringSet(Ajustes.CLAVE_BLANCA, emptySet()) ?: emptySet())
-        val negra = HashSet(prefs.getStringSet(Ajustes.CLAVE_NEGRA, emptySet()) ?: emptySet())
-        if (permitir) {
-            blanca.add(dominio)
-            negra.remove(dominio)
-        } else {
-            negra.add(dominio)
-            blanca.remove(dominio)
-        }
-        prefs.edit()
-            .putStringSet(Ajustes.CLAVE_BLANCA, blanca)
-            .putStringSet(Ajustes.CLAVE_NEGRA, negra)
-            .apply()
-        MotorBloqueo.recargarReglas(this)
-        campoDominio.setText("")
-        pintarReglas()
-        Toast.makeText(this, R.string.regla_anadida, Toast.LENGTH_SHORT).show()
-    }
-
-    private fun normalizarDominio(texto: String): String {
-        var d = texto.trim().lowercase()
-        d = d.removePrefix("http://")
-        d = d.removePrefix("https://")
-        d = d.substringBefore('/')
-        d = d.substringBefore(':')
-        d = d.trimEnd('.')
-        return d
-    }
-
-    private fun dominioValido(dominio: String): Boolean {
-        if (dominio.isEmpty() || dominio.length > 253) return false
-        if (!dominio.contains('.')) return false
-        if (dominio.startsWith('.') || dominio.contains("..")) return false
-        for (c in dominio) {
-            val valido = c in 'a'..'z' || c in '0'..'9' || c == '.' || c == '-' || c == '_'
-            if (!valido) return false
-        }
-        return true
-    }
-
-    private fun pintarReglas() {
-        contenedorReglas.removeAllViews()
-        val prefs = Ajustes.prefs(this)
-        val blanca = (prefs.getStringSet(Ajustes.CLAVE_BLANCA, emptySet()) ?: emptySet()).sorted()
-        val negra = (prefs.getStringSet(Ajustes.CLAVE_NEGRA, emptySet()) ?: emptySet()).sorted()
-        if (blanca.isEmpty() && negra.isEmpty()) {
-            val vacio = TextView(this)
-            vacio.text = getString(R.string.reglas_vacio)
-            vacio.setTextColor(colorTema(R.attr.blorekTextoSuave))
-            vacio.textSize = 13f
-            contenedorReglas.addView(vacio)
-            return
-        }
-        for (d in blanca) agregarFilaRegla(d, true)
-        for (d in negra) agregarFilaRegla(d, false)
-    }
-
-    private fun agregarFilaRegla(dominio: String, permitir: Boolean) {
-        val fila = LinearLayout(this)
-        fila.orientation = LinearLayout.HORIZONTAL
-        fila.gravity = Gravity.CENTER_VERTICAL
-        fila.setPadding(0, dp(5), 0, dp(5))
-
-        val etiqueta = TextView(this)
-        etiqueta.text = (if (permitir) "✓ " else "⛔ ") + dominio
-        etiqueta.setTextColor(getColor(if (permitir) R.color.verde else R.color.rojo))
-        etiqueta.textSize = 14f
-        etiqueta.layoutParams = LinearLayout.LayoutParams(
-            0,
-            ViewGroup.LayoutParams.WRAP_CONTENT,
-            1f
-        )
-        fila.addView(etiqueta)
-
-        val quitar = TextView(this)
-        quitar.text = "✕"
-        quitar.setTextColor(colorTema(R.attr.blorekTextoSuave))
-        quitar.textSize = 18f
-        quitar.setPadding(dp(12), dp(2), dp(4), dp(2))
-        quitar.setOnClickListener { quitarRegla(dominio, permitir) }
-        fila.addView(quitar)
-
-        contenedorReglas.addView(fila)
-    }
-
-    private fun quitarRegla(dominio: String, eraBlanca: Boolean) {
-        val prefs = Ajustes.prefs(this)
-        val clave = if (eraBlanca) Ajustes.CLAVE_BLANCA else Ajustes.CLAVE_NEGRA
-        val conjunto = HashSet(prefs.getStringSet(clave, emptySet()) ?: emptySet())
-        conjunto.remove(dominio)
-        prefs.edit().putStringSet(clave, conjunto).apply()
-        MotorBloqueo.recargarReglas(this)
-        pintarReglas()
-    }
-
-    private fun dp(valor: Int): Int = (valor * resources.displayMetrics.density).toInt()
-
-    private fun colorTema(atributo: Int): Int {
-        val valor = TypedValue()
-        theme.resolveAttribute(atributo, valor, true)
-        if (valor.resourceId != 0) return getColor(valor.resourceId)
-        return valor.data
-    }
 }

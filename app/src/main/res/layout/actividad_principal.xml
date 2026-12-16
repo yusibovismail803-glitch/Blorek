@@ -10,11 +10,12 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingStart="20dp"
-        android:paddingTop="22dp"
-        android:paddingEnd="20dp"
-        android:paddingBottom="26dp">
+        android:paddingStart="24dp"
+        android:paddingTop="24dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="32dp">
 
+        <!-- Barra superior: nombre + ajustes -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -33,28 +34,37 @@
                     android:fontFamily="sans-serif-black"
                     android:text="@string/nombre_app"
                     android:textColor="?attr/blorekTexto"
-                    android:textSize="32sp" />
+                    android:textSize="34sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="sans-serif"
+                    android:text="@string/lema"
+                    android:textColor="?attr/blorekTextoSuave"
+                    android:textSize="13sp" />
             </LinearLayout>
 
             <ImageButton
                 android:id="@+id/botonAjustes"
-                android:layout_width="44dp"
-                android:layout_height="44dp"
-                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@android:color/transparent"
                 android:contentDescription="@string/ajustes"
-                android:padding="9dp"
-                android:src="@drawable/ic_llave"
+                android:padding="12dp"
+                android:src="@drawable/ic_engranaje"
                 android:tint="?attr/blorekAcento" />
         </LinearLayout>
 
+        <!-- Tarjeta principal: estado de protección -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="18dp"
-            android:background="@drawable/fondo_hero"
-            android:elevation="4dp"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/fondo_tarjeta_principal"
             android:orientation="vertical"
-            android:padding="20dp">
+            android:padding="24dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -64,9 +74,9 @@
 
                 <View
                     android:id="@+id/puntoEstado"
-                    android:layout_width="12dp"
-                    android:layout_height="12dp"
-                    android:layout_marginEnd="10dp"
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:layout_marginEnd="12dp"
                     android:background="@drawable/punto_inactivo" />
 
                 <TextView
@@ -77,120 +87,120 @@
                     android:fontFamily="sans-serif-medium"
                     android:text="@string/estado_off"
                     android:textColor="@color/blanco"
-                    android:textSize="20sp" />
+                    android:textSize="22sp" />
             </LinearLayout>
 
             <TextView
                 android:id="@+id/estadoDetalle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:lineSpacingExtra="2dp"
+                android:layout_marginTop="10dp"
+                android:lineSpacingExtra="4dp"
                 android:text="@string/desc_vpn"
                 android:textColor="@color/blanco_70"
                 android:textSize="14sp" />
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
-                android:orientation="horizontal">
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:id="@+id/numConsultas"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="sans-serif-medium"
-                        android:text="0"
-                        android:textColor="@color/blanco"
-                        android:textSize="24sp" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/consultas"
-                        android:textColor="@color/blanco_70"
-                        android:textSize="11sp" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:id="@+id/numBloqueadas"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="sans-serif-medium"
-                        android:text="0"
-                        android:textColor="@color/blanco"
-                        android:textSize="24sp" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/bloqueadas"
-                        android:textColor="@color/blanco_70"
-                        android:textSize="11sp" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:id="@+id/numPorcentaje"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="sans-serif-medium"
-                        android:text="0%"
-                        android:textColor="@color/blanco"
-                        android:textSize="24sp" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/porcentaje"
-                        android:textColor="@color/blanco_70"
-                        android:textSize="11sp" />
-                </LinearLayout>
-            </LinearLayout>
-
+            <!-- Botón grande de encendido/apagado -->
             <Button
                 android:id="@+id/botonPrincipal"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
-                android:background="@drawable/fondo_boton_claro"
+                android:layout_height="56dp"
+                android:layout_marginTop="22dp"
+                android:background="@drawable/fondo_boton_acento"
                 android:fontFamily="sans-serif-medium"
-                android:minHeight="52dp"
                 android:text="@string/btn_on"
-                android:textAllCaps="false"
-                android:textColor="?attr/blorekAcento"
-                android:textSize="16sp" />
+                android:textColor="@color/sobre_acento"
+                android:textSize="17sp" />
+
         </LinearLayout>
 
+        <!-- Estadísticas: dos tarjetas pequeñas lado a lado -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            android:background="@drawable/fondo_tarjeta"
-            android:elevation="1dp"
+            android:layout_marginTop="20dp"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/fondo_tarjeta_principal"
+                android:orientation="vertical"
+                android:padding="18dp">
+
+                <TextView
+                    android:id="@+id/numConsultas"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-black"
+                    android:text="0"
+                    android:textColor="?attr/blorekTexto"
+                    android:textSize="26sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="sans-serif"
+                    android:text="@string/consultas"
+                    android:textColor="?attr/blorekTextoSuave"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/numPorcentaje"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:fontFamily="sans-serif"
+                    android:text="0%"
+                    android:textColor="?attr/blorekTextoSuave"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="8dp"
+                android:layout_height="0dp" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/fondo_tarjeta_principal"
+                android:orientation="vertical"
+                android:padding="18dp">
+
+                <TextView
+                    android:id="@+id/numBloqueadas"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-black"
+                    android:text="0"
+                    android:textColor="?attr/blorekTexto"
+                    android:textSize="26sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="sans-serif"
+                    android:text="@string/bloqueadas"
+                    android:textColor="?attr/blorekTextoSuave"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Tarjeta: modo de protección -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/fondo_tarjeta_principal"
             android:orientation="vertical"
-            android:padding="18dp">
+            android:padding="20dp">
 
             <TextView
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="sans-serif-medium"
                 android:text="@string/modo_titulo"
@@ -201,228 +211,155 @@
                 android:id="@+id/grupoModo"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:orientation="horizontal">
+                android:layout_marginTop="12dp"
+                android:orientation="vertical">
 
                 <RadioButton
                     android:id="@+id/modoVpn"
-                    android:layout_width="0dp"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:buttonTint="?attr/blorekAcento"
+                    android:fontFamily="sans-serif"
                     android:text="@string/modo_vpn"
                     android:textColor="?attr/blorekTexto"
-                    android:textSize="14sp" />
+                    android:textSize="15sp" />
 
                 <RadioButton
                     android:id="@+id/modoDns"
-                    android:layout_width="0dp"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:buttonTint="?attr/blorekAcento"
+                    android:fontFamily="sans-serif"
                     android:text="@string/modo_dns"
                     android:textColor="?attr/blorekTexto"
-                    android:textSize="14sp" />
+                    android:textSize="15sp" />
 
                 <RadioButton
                     android:id="@+id/modoRoot"
-                    android:layout_width="0dp"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:buttonTint="?attr/blorekAcento"
+                    android:fontFamily="sans-serif"
                     android:text="@string/modo_root"
                     android:textColor="?attr/blorekTexto"
-                    android:textSize="14sp" />
+                    android:textSize="15sp" />
             </RadioGroup>
-
-            <TextView
-                android:id="@+id/textoModo"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:lineSpacingExtra="2dp"
-                android:text="@string/desc_vpn"
-                android:textColor="?attr/blorekTextoSuave"
-                android:textSize="13sp" />
-
-            <TextView
-                android:id="@+id/textoRoot"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="@string/root_no"
-                android:textColor="@color/rojo"
-                android:textSize="13sp"
-                android:visibility="gone" />
         </LinearLayout>
 
+        <!-- Tarjeta: acciones rápidas -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            android:background="@drawable/fondo_tarjeta"
-            android:elevation="1dp"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/fondo_tarjeta_principal"
             android:orientation="vertical"
-            android:padding="18dp">
+            android:padding="20dp">
 
             <TextView
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="sans-serif-medium"
-                android:text="@string/listas_titulo"
+                android:text="@string/ajustes_titulo"
                 android:textColor="?attr/blorekTexto"
                 android:textSize="16sp" />
-
-            <TextView
-                android:id="@+id/textoListas"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:textColor="?attr/blorekTextoSuave"
-                android:textSize="14sp" />
-
-            <Button
-                android:id="@+id/botonActualizar"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/fondo_boton_contorno"
-                android:minHeight="46dp"
-                android:text="@string/btn_actualizar"
-                android:textAllCaps="false"
-                android:textColor="?attr/blorekAcento"
-                android:textSize="14sp" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            android:background="@drawable/fondo_tarjeta"
-            android:elevation="1dp"
-            android:orientation="vertical"
-            android:padding="18dp">
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:fontFamily="sans-serif-medium"
-                android:text="@string/reglas_titulo"
-                android:textColor="?attr/blorekTexto"
-                android:textSize="16sp" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="@string/reglas_desc"
-                android:textColor="?attr/blorekTextoSuave"
-                android:textSize="12sp" />
-
-            <EditText
-                android:id="@+id/campoDominio"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/fondo_campo"
-                android:hint="@string/campo_dominio"
-                android:inputType="textUri"
-                android:maxLength="253"
-                android:maxLines="1"
-                android:padding="12dp"
-                android:textColor="?attr/blorekTexto"
-                android:textColorHint="?attr/blorekTextoSuave"
-                android:textSize="14sp" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="12dp"
+                android:orientation="vertical">
+
+                <Button
+                    android:id="@+id/botonActualizar"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:background="@drawable/fondo_boton_claro"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="@string/btn_actualizar"
+                    android:textColor="?attr/blorekTexto"
+                    android:textSize="15sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Descripción del modo actual -->
+        <TextView
+            android:id="@+id/textoModo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:fontFamily="sans-serif"
+            android:textColor="?attr/blorekTextoSuave"
+            android:textSize="13sp" />
+
+        <!-- Root -->
+        <TextView
+            android:id="@+id/textoRoot"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFamily="sans-serif"
+            android:textColor="?attr/blorekTextoSuave"
+            android:textSize="13sp"
+            android:visibility="gone" />
+
+        <!-- Listas -->
+        <TextView
+            android:id="@+id/textoListas"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFamily="sans-serif"
+            android:textColor="?attr/blorekTextoSuave"
+            android:textSize="13sp" />
+
+        <!-- Registro reciente -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/fondo_tarjeta_principal"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
                 android:orientation="horizontal">
 
-                <Button
-                    android:id="@+id/botonPermitir"
+                <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:background="@drawable/fondo_boton_contorno"
-                    android:minHeight="44dp"
-                    android:text="@string/btn_permitir"
-                    android:textAllCaps="false"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="@string/registro_titulo"
+                    android:textColor="?attr/blorekTexto"
+                    android:textSize="16sp" />
+
+                <Button
+                    android:id="@+id/botonLimpiar"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@android:color/transparent"
+                    android:fontFamily="sans-serif"
+                    android:text="@string/btn_limpiar"
                     android:textColor="?attr/blorekAcento"
                     android:textSize="13sp" />
-
-                <Button
-                    android:id="@+id/botonBloquear"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="10dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/fondo_boton_peligro"
-                    android:minHeight="44dp"
-                    android:text="@string/btn_bloquear"
-                    android:textAllCaps="false"
-                    android:textColor="@color/blanco"
-                    android:textSize="13sp" />
             </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/contenedorReglas"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:orientation="vertical" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            android:background="@drawable/fondo_tarjeta"
-            android:elevation="1dp"
-            android:orientation="vertical"
-            android:padding="18dp">
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:fontFamily="sans-serif-medium"
-                android:text="@string/registro_titulo"
-                android:textColor="?attr/blorekTexto"
-                android:textSize="16sp" />
 
             <TextView
                 android:id="@+id/textoRegistro"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:lineSpacingExtra="3dp"
-                android:minHeight="40dp"
-                android:text="@string/registro_vacio"
+                android:fontFamily="sans-serif"
                 android:textColor="?attr/blorekTextoSuave"
                 android:textSize="13sp" />
 
-            <Button
-                android:id="@+id/botonLimpiar"
-                android:layout_width="match_parent"
+            <TextView
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/fondo_boton_contorno"
-                android:minHeight="44dp"
-                android:text="@string/btn_limpiar"
-                android:textAllCaps="false"
-                android:textColor="?attr/blorekAcento"
-                android:textSize="13sp" />
+                android:layout_marginTop="24dp"
+                android:fontFamily="sans-serif"
+                android:text="@string/pie"
+                android:textColor="?attr/blorekTextoSuave"
+                android:textSize="12sp" />
         </LinearLayout>
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="18dp"
-            android:gravity="center"
-            android:lineSpacingExtra="2dp"
-            android:text="@string/pie"
-            android:textColor="?attr/blorekTextoSuave"
-            android:textSize="11sp" />
     </LinearLayout>
 </ScrollView>

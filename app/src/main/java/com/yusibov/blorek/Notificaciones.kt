@@ -1,4 +1,4 @@
-package com.ejemplo.blorek
+package com.yusibov.blorek
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -49,20 +49,35 @@ object Notificaciones {
         )
 
     @Suppress("DEPRECATION")
-    fun activa(contexto: Context, texto: String): Notification {
+    fun activa(contexto: Context, texto: String, pausada: Boolean = false): Notification {
         val ctx = localizado(contexto)
         val constructor = if (Build.VERSION.SDK_INT >= 26) {
             Notification.Builder(ctx, CANAL)
         } else {
             Notification.Builder(ctx)
         }
+        val titulo = if (pausada) ctx.getString(R.string.estado_pausado) else ctx.getString(R.string.estado_on)
+        val accionPausa = if (pausada) {
+            Notification.Action.Builder(
+                android.R.drawable.ic_media_play,
+                ctx.getString(R.string.btn_reanudar),
+                accion(contexto, ReceptorAcciones.ACCION_REANUDAR, 3)
+            ).build()
+        } else {
+            Notification.Action.Builder(
+                android.R.drawable.ic_media_pause,
+                ctx.getString(R.string.btn_pausar),
+                accion(contexto, ReceptorAcciones.ACCION_PAUSAR, 3)
+            ).build()
+        }
         return constructor
-            .setContentTitle(ctx.getString(R.string.estado_on))
+            .setContentTitle(titulo)
             .setContentText(texto)
             .setSmallIcon(R.drawable.ic_escudo)
             .setContentIntent(abrirApp(contexto))
             .setOngoing(true)
             .setOnlyAlertOnce(true)
+            .addAction(accionPausa)
             .addAction(
                 android.R.drawable.ic_menu_close_clear_cancel,
                 ctx.getString(R.string.btn_off),

@@ -35,13 +35,6 @@
     <string name="btn_actualizar">Listen aktualisieren</string>
     <string name="btn_actualizando">Wird geladen…</string>
 
-    <string name="reglas_titulo">Eigene Regeln</string>
-    <string name="reglas_desc">Domains selbst erlauben oder blockieren. Erlauben hat Vorrang.</string>
-    <string name="campo_dominio">beispiel.de</string>
-    <string name="btn_permitir">Erlauben</string>
-    <string name="btn_bloquear">Blockieren</string>
-    <string name="reglas_vacio">Noch keine eigenen Regeln. Die Listen wirken automatisch.</string>
-
     <string name="registro_titulo">Letzte Blockierungen</string>
     <string name="registro_vacio">Noch nichts blockiert.</string>
     <string name="btn_limpiar">Leeren</string>
@@ -95,6 +88,27 @@
     <string name="idioma">Sprache</string>
     <string name="idioma_sistema">Systemsprache</string>
 
+    <string name="estado_pausado">Protection paused</string>
+    <string name="notif_pausada">Filtering paused. DNS passes through.</string>
+    <string name="btn_pausar">Pause</string>
+    <string name="btn_reanudar">Resume</string>
+    <string name="btn_pausar_5">Pause 5 min</string>
+    <string name="toast_pausado">Protection paused</string>
+    <string name="toast_reanudado">Protection resumed</string>
+    <string name="auto_update_wifi_only">Wi-Fi only</string>
+    <string name="auto_update_wifi_only_desc">Download updates only on Wi-Fi.</string>
+    <string name="auto_update_charging_only">Charging only</string>
+    <string name="auto_update_charging_only_desc">Download updates only while charging.</string>
+    <string name="fuente_estado_ok">Updated: %1$s</string>
+    <string name="fuente_estado_error">Error: %1$s</string>
+    <string name="fuente_estado_nunca">Not downloaded yet</string>
+    <string name="backup_titulo">Backup</string>
+    <string name="btn_exportar">Export settings</string>
+    <string name="btn_importar">Import settings</string>
+    <string name="export_ok">Settings exported</string>
+    <string name="export_error">Could not export settings</string>
+    <string name="import_ok">Settings imported</string>
+    <string name="import_error">Could not import settings</string>
     <string name="seccion_fuentes">Blockierquellen</string>
     <string name="fuente_ads">Werbung und Tracker</string>
     <string name="fuente_ads_desc">Hagezi Pro: Werbung, Tracker, Malware und Phishing.</string>

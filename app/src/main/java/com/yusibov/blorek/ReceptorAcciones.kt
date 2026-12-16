@@ -1,4 +1,4 @@
-package com.ejemplo.blorek
+package com.yusibov.blorek
 
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -8,8 +8,10 @@ import android.os.Build
 class ReceptorAcciones : BroadcastReceiver() {
 
     companion object {
-        const val ACCION_ENCENDER = "com.ejemplo.blorek.accion.ENCENDER"
-        const val ACCION_APAGAR = "com.ejemplo.blorek.accion.APAGAR"
+        const val ACCION_ENCENDER = "com.yusibov.blorek.accion.ENCENDER"
+        const val ACCION_APAGAR = "com.yusibov.blorek.accion.APAGAR"
+        const val ACCION_PAUSAR = "com.yusibov.blorek.accion.PAUSAR"
+        const val ACCION_REANUDAR = "com.yusibov.blorek.accion.REANUDAR"
     }
 
     override fun onReceive(contexto: Context, intencion: Intent?) {
@@ -34,6 +36,27 @@ class ReceptorAcciones : BroadcastReceiver() {
                     contexto.startService(
                         Intent(contexto, ServicioBloqueo::class.java)
                             .setAction(ServicioBloqueo.ACCION_PARAR)
+                    )
+                } catch (e: Exception) {
+                    // nada
+                }
+            }
+            ACCION_PAUSAR -> {
+                try {
+                    contexto.startService(
+                        Intent(contexto, ServicioBloqueo::class.java)
+                            .setAction(ServicioBloqueo.ACCION_PAUSAR)
+                            .putExtra("minutos", 5)
+                    )
+                } catch (e: Exception) {
+                    // nada
+                }
+            }
+            ACCION_REANUDAR -> {
+                try {
+                    contexto.startService(
+                        Intent(contexto, ServicioBloqueo::class.java)
+                            .setAction(ServicioBloqueo.ACCION_REANUDAR)
                     )
                 } catch (e: Exception) {
                     // nada

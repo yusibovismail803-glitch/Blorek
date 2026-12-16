@@ -1,10 +1,12 @@
-package com.ejemplo.blorek
+package com.yusibov.blorek
 
 import java.util.concurrent.atomic.AtomicLong
 
 object Estado {
 
     @Volatile var activo = false
+    @Volatile var pausado = false
+    @Volatile var pausaHasta: Long = 0L
     @Volatile var modo = "vpn"
     @Volatile var ultimoError: String? = null
     val consultas = AtomicLong()

@@ -1,4 +1,4 @@
-package com.ejemplo.blorek
+package com.yusibov.blorek
 
 import android.content.Context
 import java.io.File
@@ -81,7 +81,10 @@ object DescargadorListas {
         try {
             val codigo = conexion.responseCode
             if (codigo == 304) {
-                if (destino.isFile && destino.length() > 0L) return destino.length()
+                if (destino.isFile && destino.length() > 0L) {
+                    Ajustes.marcarFuenteOk(contexto, destino.nameWithoutExtension)
+                    return destino.length()
+                }
                 throw IOException("HTTP 304 sin archivo local")
             }
             if (codigo !in 200..299) throw IOException("HTTP $codigo")
@@ -104,8 +107,10 @@ object DescargadorListas {
                 temporal.copyTo(destino, overwrite = true)
                 temporal.delete()
             }
+            Ajustes.marcarFuenteOk(contexto, destino.nameWithoutExtension)
         } catch (e: Exception) {
             temporal.delete()
+            Ajustes.marcarFuenteError(contexto, destino.nameWithoutExtension, e.message ?: e.javaClass.simpleName)
             throw e
         } finally {
             conexion.disconnect()

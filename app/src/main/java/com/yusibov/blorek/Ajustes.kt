@@ -1,4 +1,4 @@
-package com.ejemplo.blorek
+package com.yusibov.blorek
 
 import android.app.Activity
 import android.content.Context
@@ -25,6 +25,7 @@ object Ajustes {
     const val CLAVE_INTRO = "intro_visto"
     const val CLAVE_ROOT_ACTIVO = "root_activo"
     const val CLAVE_RECREAR = "recrear"
+    const val CLAVE_PAUSA_HASTA = "pausa_hasta"
     // Nuevas claves
     const val CLAVE_VPN_IPV6 = "vpn_ipv6_enabled"
     const val CLAVE_IP_BLOCKLIST = "ip_blocklist_enabled"
@@ -34,6 +35,10 @@ object Ajustes {
     const val CLAVE_AUTO_UPDATE = "auto_update_enabled"
     const val CLAVE_AUTO_UPDATE_INTERVAL = "auto_update_interval"
     const val CLAVE_ULTIMA_ACTUALIZACION = "ultima_actualizacion_listas"
+    const val CLAVE_AUTO_UPDATE_WIFI = "auto_update_wifi_only"
+    const val CLAVE_AUTO_UPDATE_CHARGING = "auto_update_charging_only"
+    const val CLAVE_WIDGET_COLOR = "widget_color"
+    const val CLAVE_WIDGET_ALPHA = "widget_alpha"
 
     fun prefs(contexto: Context): SharedPreferences =
         contexto.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -57,6 +62,9 @@ object Ajustes {
     fun autoUpdateInterval(contexto: Context): String =
         prefs(contexto).getString(CLAVE_AUTO_UPDATE_INTERVAL, "24h") ?: "24h"
 
+    fun widgetColor(contexto: Context): Int = prefs(contexto).getInt(CLAVE_WIDGET_COLOR, -16711936) // 0xFF6A1F naranja
+    fun widgetAlpha(contexto: Context): Int = prefs(contexto).getInt(CLAVE_WIDGET_ALPHA, 255)
+
     fun intervaloActualizacionMs(contexto: Context): Long = when (autoUpdateInterval(contexto)) {
         "12h" -> 12L * 60 * 60 * 1000
         "weekly" -> 7L * 24 * 60 * 60 * 1000
@@ -74,6 +82,28 @@ object Ajustes {
         prefs(contexto).edit()
             .putLong(CLAVE_ULTIMA_ACTUALIZACION, System.currentTimeMillis())
             .apply()
+    }
+
+    fun marcarFuenteOk(contexto: Context, id: String) {
+        prefs(contexto).edit()
+            .putLong("fuente_ok_$id", System.currentTimeMillis())
+            .remove("fuente_err_$id")
+            .apply()
+    }
+
+    fun marcarFuenteError(contexto: Context, id: String, mensaje: String) {
+        prefs(contexto).edit()
+            .putLong("fuente_err_t_$id", System.currentTimeMillis())
+            .putString("fuente_err_$id", mensaje.take(120))
+            .apply()
+    }
+
+    fun estadoFuente(contexto: Context, id: String): Pair<Long, String?> {
+        val p = prefs(contexto)
+        val ok = p.getLong("fuente_ok_$id", 0L)
+        val err = p.getString("fuente_err_$id", null)
+        val errT = p.getLong("fuente_err_t_$id", 0L)
+        return if (err != null && errT >= ok) Pair(errT, err) else Pair(ok, null)
     }
 
     fun esOscuro(contexto: Context): Boolean {
@@ -188,5 +218,29 @@ object Ajustes {
 
     fun setAutoUpdateInterval(contexto: Context, intervalo: String) {
         prefs(contexto).edit().putString(CLAVE_AUTO_UPDATE_INTERVAL, intervalo).apply()
+    }
+
+    fun autoUpdateWifiOnly(contexto: Context): Boolean = prefs(contexto).getBoolean(CLAVE_AUTO_UPDATE_WIFI, true)
+    fun autoUpdateChargingOnly(contexto: Context): Boolean = prefs(contexto).getBoolean(CLAVE_AUTO_UPDATE_CHARGING, false)
+    fun setAutoUpdateWifiOnly(contexto: Context, valor: Boolean) {
+        prefs(contexto).edit().putBoolean(CLAVE_AUTO_UPDATE_WIFI, valor).apply()
+    }
+    fun setAutoUpdateChargingOnly(contexto: Context, valor: Boolean) {
+        prefs(contexto).edit().putBoolean(CLAVE_AUTO_UPDATE_CHARGING, valor).apply()
+    }
+
+    fun pausaHasta(contexto: Context): Long =
+        prefs(contexto).getLong(CLAVE_PAUSA_HASTA, 0L)
+
+    fun estaPausado(contexto: Context): Boolean =
+        pausaHasta(contexto) > System.currentTimeMillis()
+
+    fun pausarPor(contexto: Context, minutos: Int) {
+        val hasta = if (minutos <= 0) 0L else System.currentTimeMillis() + minutos * 60_000L
+        prefs(contexto).edit().putLong(CLAVE_PAUSA_HASTA, hasta).apply()
+    }
+
+    fun reanudar(contexto: Context) {
+        prefs(contexto).edit().putLong(CLAVE_PAUSA_HASTA, 0L).apply()
     }
 }

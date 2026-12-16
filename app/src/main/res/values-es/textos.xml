@@ -35,13 +35,6 @@
     <string name="btn_actualizar">Actualizar listas</string>
     <string name="btn_actualizando">Descargando…</string>
 
-    <string name="reglas_titulo">Reglas propias</string>
-    <string name="reglas_desc">Permite o bloquea dominios manualmente. Permitir gana sobre bloquear.</string>
-    <string name="campo_dominio">ejemplo.com</string>
-    <string name="btn_permitir">Permitir</string>
-    <string name="btn_bloquear">Bloquear</string>
-    <string name="reglas_vacio">Aún no hay reglas propias. Las listas funcionan automáticamente.</string>
-
     <string name="registro_titulo">Bloqueos recientes</string>
     <string name="registro_vacio">Aún no se ha bloqueado nada.</string>
     <string name="btn_limpiar">Limpiar</string>
@@ -163,8 +156,36 @@
     <string name="apps_filtrar_count">Apps filtradas: %1$d</string>
     <string name="btn_apps_excluidas">Seleccionar excluidas</string>
     <string name="apps_desc_avanzadas">Excluir apps de la VPN. Pasarán sin filtrar.</string>
-    <string name="acerca_texto">Blorek %1$s\n\nBloqueador de anuncios open source para Android.\nSin rastreo, sin cuentas.\n\nListas DNS: Hagezi, OISD, AdGuard, StevenBlack\nCódigo: github.com/ortiz1022009/Blorek</string>
+    <string name="acerca_texto">Blorek %1$s\n\nBloqueador de anuncios open source para Android.\nSin rastreo, sin cuentas.\n\nListas DNS: Hagezi, OISD, AdGuard, StevenBlack\nCódigo: github.com/yusibovismail803-glitch/Blorek</string>
     <string name="licencias_titulo">Licencias</string>
     <string name="licencias_texto">Blorek usa librerías y listas de bloqueo open source.\n\nListas:\n• Hagezi (MIT)\n• OISD (MIT)\n• AdGuard DNS Filter (MIT)\n• StevenBlack/hosts (MIT)\n\nIconos: Material Design Icons (Apache 2.0)\n\nLibrerías de la plataforma Android.\n\nGracias a todos los contribuyentes.</string>
     <string name="idioma_sistema">Sistema (por defecto)</string>
+
+    <string name="estado_pausado">Protection paused</string>
+    <string name="notif_pausada">Filtering paused. DNS passes through.</string>
+    <string name="btn_pausar">Pause</string>
+    <string name="btn_reanudar">Resume</string>
+    <string name="btn_pausar_5">Pause 5 min</string>
+    <string name="toast_pausado">Protection paused</string>
+    <string name="toast_reanudado">Protection resumed</string>
+    <string name="auto_update_wifi_only">Wi-Fi only</string>
+    <string name="auto_update_wifi_only_desc">Download updates only on Wi-Fi.</string>
+    <string name="auto_update_charging_only">Charging only</string>
+    <string name="auto_update_charging_only_desc">Download updates only while charging.</string>
+    <string name="fuente_estado_ok">Updated: %1$s</string>
+    <string name="fuente_estado_error">Error: %1$s</string>
+    <string name="fuente_estado_nunca">Not downloaded yet</string>
+    <string name="backup_titulo">Backup</string>
+    <string name="btn_exportar">Export settings</string>
+    <string name="btn_importar">Import settings</string>
+    <string name="export_ok">Settings exported</string>
+    <string name="export_error">Could not export settings</string>
+    <string name="import_ok">Settings imported</string>
+    <string name="import_error">Could not import settings</string>
+    <string name="widget_estado_on">Protección activa</string>
+    <string name="widget_estado_off">Protección desactivada</string>
+    <string name="widget_btn_encender">Encender</string>
+    <string name="widget_btn_apagar">Apagar</string>
+    <string name="tile_activo">Blorek: activo</string>
+    <string name="tile_inactivo">Blorek: inactivo</string>
 </resources>

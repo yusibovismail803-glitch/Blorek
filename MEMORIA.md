@@ -2,7 +2,7 @@
 
 ## Qué es
 Bloqueador de anuncios y rastreadores para Android, sin AndroidX/Compose (solo API de Android).
-Paquete `com.ejemplo.blorek`, minSdk 24, target/compile 36, Kotlin 2.0.21, AGP 8.7.2.
+Paquete `com.yusibov.blorek` (antes `com.ejemplo.blorek`), minSdk 24, target/compile 36, Kotlin 2.0.21, AGP 8.7.2.
 
 ## Modos
 - **VPN local**: filtra solo DNS por UDP/53 en `10.101.0.0/24`; sin root; reenvía a DNS configurado,
@@ -97,3 +97,9 @@ Paquete `com.ejemplo.blorek`, minSdk 24, target/compile 36, Kotlin 2.0.21, AGP 8
 - Publicación (13/12/2026): versión 1.0.0 en GitHub
   `yusibovismail803-glitch/Blorek`; release `v1.0.0` con APK y capturas. El repositorio
   incluye README, `.gitignore` con `adjuntos/`, y usa `docs/screenshots/`.
+
+- Ajustes de publicación (13/12/2026): `acerca_texto` apunta a
+  `github.com/yusibovismail803-glitch/Blorek` en todos los locales. Paquete/`applicationId`
+  renombrado a `com.yusibov.blorek` (instalación nueva, no actualiza sobre el paquete viejo).
+  Añadida firma release en `app/build.gradle.kts` vía `keystore.properties` + `release.keystore`
+  (ignorados por git); sin compilar en este turno.

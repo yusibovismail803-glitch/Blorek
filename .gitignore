@@ -13,3 +13,8 @@ captures/
 # Hefesto
 .agent/
 adjuntos/
+
+# Signing
+*.keystore
+*.jks
+keystore.properties

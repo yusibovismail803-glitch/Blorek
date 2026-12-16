@@ -1,10 +1,11 @@
-package com.ejemplo.blorek
+package com.yusibov.blorek
 
 import android.app.Activity
 import android.app.AlertDialog
 import android.content.Context
 import android.content.Intent
 import android.content.res.ColorStateList
+import android.os.Build
 import android.os.Bundle
 import android.util.TypedValue
 import android.view.View
@@ -21,8 +22,16 @@ import android.widget.Spinner
 import android.widget.TextView
 import android.widget.Toast
 import android.widget.SeekBar
+import android.text.format.DateFormat
+import org.json.JSONArray
+import org.json.JSONObject
+import java.io.BufferedReader
+import java.io.InputStreamReader
 
 class ActividadAjustes : Activity() {
+
+    companion object {
+    }
 
     private lateinit var grupoTema: RadioGroup
     private lateinit var temaSistema: RadioButton
@@ -47,6 +56,8 @@ class ActividadAjustes : Activity() {
     private lateinit var checkModoPorApp: CheckBox
     private lateinit var botonElegirAppsFiltrar: Button
     private lateinit var checkAutoUpdate: CheckBox
+    private lateinit var checkAutoUpdateWifi: CheckBox
+    private lateinit var checkAutoUpdateCharging: CheckBox
     private lateinit var selectorAutoUpdateInterval: Spinner
 
     private val opcionesDns = listOf(
@@ -116,6 +127,8 @@ class ActividadAjustes : Activity() {
         checkModoPorApp = findViewById(R.id.checkModoPorApp)
         botonElegirAppsFiltrar = findViewById(R.id.botonElegirAppsFiltrar)
         checkAutoUpdate = findViewById(R.id.checkAutoUpdate)
+        checkAutoUpdateWifi = findViewById(R.id.checkAutoUpdateWifi)
+        checkAutoUpdateCharging = findViewById(R.id.checkAutoUpdateCharging)
         selectorAutoUpdateInterval = findViewById(R.id.selectorAutoUpdateInterval)
     }
 
@@ -181,6 +194,7 @@ class ActividadAjustes : Activity() {
         val prefs = Ajustes.prefs(this)
         contenedorFuentes.removeAllViews()
         for (fuente in DescargadorListas.FUENTES) {
+            val bloque = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
             val casilla = CheckBox(this)
             casilla.text = getString(fuente.nombreRes)
             casilla.setTextColor(colorTema(R.attr.blorekTexto))
@@ -192,7 +206,19 @@ class ActividadAjustes : Activity() {
             casilla.setOnCheckedChangeListener { _, marcado ->
                 prefs.edit().putBoolean("fuente_" + fuente.id, marcado).apply()
             }
-            contenedorFuentes.addView(casilla)
+            val estado = TextView(this)
+            estado.setTextColor(colorTema(R.attr.blorekTextoSuave))
+            estado.textSize = 11f
+            estado.setPadding(64, 0, 0, 10)
+            val (tiempo, error) = Ajustes.estadoFuente(this, fuente.id)
+            estado.text = when {
+                error != null -> getString(R.string.fuente_estado_error, error)
+                tiempo > 0L -> getString(R.string.fuente_estado_ok, android.text.format.DateFormat.format("dd.MM HH:mm", tiempo))
+                else -> getString(R.string.fuente_estado_nunca)
+            }
+            bloque.addView(casilla)
+            bloque.addView(estado)
+            contenedorFuentes.addView(bloque)
         }
     }
 
@@ -316,10 +342,25 @@ class ActividadAjustes : Activity() {
 
     private fun configurarAutoUpdate() {
         checkAutoUpdate.isChecked = Ajustes.autoUpdate(this)
+        checkAutoUpdateWifi.isChecked = Ajustes.autoUpdateWifiOnly(this)
+        checkAutoUpdateCharging.isChecked = Ajustes.autoUpdateChargingOnly(this)
+        val aplicarEstado = {
+            val activo = checkAutoUpdate.isChecked
+            selectorAutoUpdateInterval.isEnabled = activo
+            checkAutoUpdateWifi.isEnabled = activo
+            checkAutoUpdateCharging.isEnabled = activo
+        }
         checkAutoUpdate.setOnCheckedChangeListener { _, marcado ->
             Ajustes.setAutoUpdate(this, marcado)
-            selectorAutoUpdateInterval.isEnabled = marcado
+            aplicarEstado()
         }
+        checkAutoUpdateWifi.setOnCheckedChangeListener { _, marcado ->
+            Ajustes.setAutoUpdateWifiOnly(this, marcado)
+        }
+        checkAutoUpdateCharging.setOnCheckedChangeListener { _, marcado ->
+            Ajustes.setAutoUpdateChargingOnly(this, marcado)
+        }
+        aplicarEstado()
 
         selectorAutoUpdateInterval.adapter = ArrayAdapter(
             this,
@@ -331,7 +372,6 @@ class ActividadAjustes : Activity() {
         val intervaloActual = Ajustes.autoUpdateInterval(this)
         val indiceIntervalo = intervalosAutoUpdate.indexOfFirst { it.first == intervaloActual }.coerceAtLeast(0)
         selectorAutoUpdateInterval.setSelection(indiceIntervalo, false)
-        selectorAutoUpdateInterval.isEnabled = checkAutoUpdate.isChecked
         selectorAutoUpdateInterval.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
             override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
                 val intervalo = intervalosAutoUpdate[position].first
@@ -343,16 +383,7 @@ class ActividadAjustes : Activity() {
         }
     }
 
-    private fun configurarAcerca() {
-        textoAcerca.text = getString(R.string.acerca_texto, "1.0.0")
-        findViewById<Button>(R.id.botonLicencias).setOnClickListener {
-            AlertDialog.Builder(this)
-                .setTitle(R.string.licencias_titulo)
-                .setMessage(R.string.licencias_texto)
-                .setPositiveButton(android.R.string.ok, null)
-                .show()
-        }
-    }
+
 
     private fun avisarReinicioVpn() {
         if (Estado.activo) {
@@ -364,5 +395,14 @@ class ActividadAjustes : Activity() {
         val tv = TypedValue()
         theme.resolveAttribute(attr, tv, true)
         return tv.data
+    }
+
+    private fun configurarAcerca() {
+        val version = try {
+            packageManager.getPackageInfo(packageName, 0).versionName
+        } catch (e: Exception) {
+            "1.0.0"
+        }
+        textoAcerca.text = getString(R.string.acerca_texto, version)
     }
 }

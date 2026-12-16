@@ -1,4 +1,4 @@
-package com.ejemplo.blorek
+package com.yusibov.blorek
 
 import android.app.NotificationManager
 import android.content.Context
@@ -6,6 +6,7 @@ import android.content.Intent
 import android.net.ConnectivityManager
 import android.net.Network
 import android.net.VpnService
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.os.ParcelFileDescriptor
@@ -22,13 +23,16 @@ import java.net.InetSocketAddress
 import java.net.Socket
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
+import java.util.concurrent.ConcurrentHashMap
 
 class ServicioBloqueo : VpnService() {
 
     companion object {
-        const val ACCION_INICIAR = "com.ejemplo.blorek.accion.INICIAR"
-        const val ACCION_PARAR = "com.ejemplo.blorek.accion.PARAR"
-        const val ACCION_RECARGAR = "com.ejemplo.blorek.accion.RECARGAR"
+        const val ACCION_INICIAR = "com.yusibov.blorek.accion.INICIAR"
+        const val ACCION_PARAR = "com.yusibov.blorek.accion.PARAR"
+        const val ACCION_RECARGAR = "com.yusibov.blorek.accion.RECARGAR"
+        const val ACCION_PAUSAR = "com.yusibov.blorek.accion.PAUSAR"
+        const val ACCION_REANUDAR = "com.yusibov.blorek.accion.REANUDAR"
 
         private const val ETIQUETA = "Blorek"
         private const val IP_LOCAL = "10.101.0.2"
@@ -85,6 +89,15 @@ class ServicioBloqueo : VpnService() {
     private var ejecutor: ExecutorService? = null
     private var salida: FileOutputStream? = null
     private val candadoSalida = Any()
+    private data class SesionTcp(
+        val clienteIp: ByteArray,
+        val clientePuerto: Int,
+        val servidorIp: ByteArray,
+        val servidorPuerto: Int,
+        var seqServidor: Long,
+        var ackCliente: Long
+    )
+    private val sesionesTcp = ConcurrentHashMap<String, SesionTcp>()
     private val manejador = Handler(Looper.getMainLooper())
     private val trabajador = Executors.newSingleThreadExecutor()
     private val dnsPool = Executors.newFixedThreadPool(4)
@@ -116,11 +129,37 @@ class ServicioBloqueo : VpnService() {
         }
     }
 
+    private val reanudarPausa = Runnable {
+        if (!activo) return@Runnable
+        Ajustes.reanudar(this)
+        Estado.pausado = false
+        Estado.pausaHasta = 0L
+        actualizarNotificacion()
+    }
+
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         when (intent?.action) {
             ACCION_PARAR -> {
                 detener(true)
                 return START_NOT_STICKY
+            }
+            ACCION_PAUSAR -> {
+                val minutos = intent.getIntExtra("minutos", 5)
+                Ajustes.pausarPor(this, minutos)
+                Estado.pausado = true
+                Estado.pausaHasta = Ajustes.pausaHasta(this)
+                actualizarNotificacion()
+                manejador.removeCallbacks(reanudarPausa)
+                manejador.postDelayed(reanudarPausa, (minutos * 60_000L).coerceAtLeast(1_000L))
+                return START_STICKY
+            }
+            ACCION_REANUDAR -> {
+                Ajustes.reanudar(this)
+                Estado.pausado = false
+                Estado.pausaHasta = 0L
+                manejador.removeCallbacks(reanudarPausa)
+                actualizarNotificacion()
+                return START_STICKY
             }
             ACCION_RECARGAR -> {
                 trabajador.execute {
@@ -172,6 +211,8 @@ class ServicioBloqueo : VpnService() {
 
         if (!solicitado) return
         Estado.reiniciarContadores()
+        Estado.pausado = Ajustes.estaPausado(this)
+        Estado.pausaHasta = Ajustes.pausaHasta(this)
         dotDisponible = true
         dotConfig = null
         dotEnPrueba = false
@@ -190,12 +231,14 @@ class ServicioBloqueo : VpnService() {
 
         val rutas = HashSet<String>()
         agregarRuta(constructor, rutas, IP_DNS, 32)
+        constructor.addRoute("0.0.0.0", 0)
 
         if (ipv6Habilitado) {
             try {
                 constructor.addAddress(IP_LOCAL_V6, 64)
                 constructor.addDnsServer(IP_DNS_V6)
                 agregarRuta(constructor, rutas, IP_DNS_V6, 128)
+                constructor.addRoute("::", 0)
             } catch (e: Exception) {
                 Log.w(ETIQUETA, "IPv6 no soportado en este dispositivo", e)
             }
@@ -306,10 +349,14 @@ class ServicioBloqueo : VpnService() {
         actualizarNotificacion()
         manejador.postDelayed(actualizador, 4000)
         manejador.postDelayed(autoActualizador, 60_000)
+        if (Estado.pausado) {
+            val restante = (Estado.pausaHasta - System.currentTimeMillis()).coerceAtLeast(1_000L)
+            manejador.postDelayed(reanudarPausa, restante)
+        }
     }
 
     private fun actualizarListasSiToca() {
-        if (actualizandoListas || !Ajustes.debeActualizarListas(this) || !esWifi()) return
+        if (actualizandoListas || !Ajustes.debeActualizarListas(this) || !condicionesActualizacionOk()) return
         actualizandoListas = true
         descargas.execute {
             val carpeta = File(filesDir, "listas")
@@ -333,12 +380,26 @@ class ServicioBloqueo : VpnService() {
         }
     }
 
-    private fun esWifi(): Boolean {
+    private fun condicionesActualizacionOk(): Boolean {
         return try {
             val gestor = getSystemService(ConnectivityManager::class.java)
             val red = gestor?.activeNetwork
             val capacidades = if (red != null) gestor?.getNetworkCapabilities(red) else null
-            capacidades?.hasTransport(android.net.NetworkCapabilities.TRANSPORT_WIFI) == true
+            val wifi = capacidades?.hasTransport(android.net.NetworkCapabilities.TRANSPORT_WIFI) == true
+            val redOk = if (Ajustes.autoUpdateWifiOnly(this)) wifi else capacidades != null
+            val cargando = if (Ajustes.autoUpdateChargingOnly(this)) estaCargando() else true
+            redOk && cargando
+        } catch (e: Exception) {
+            false
+        }
+    }
+
+    private fun estaCargando(): Boolean {
+        return try {
+            val intent = registerReceiver(null, android.content.IntentFilter(android.content.Intent.ACTION_BATTERY_CHANGED))
+            val estado = intent?.getIntExtra(android.os.BatteryManager.EXTRA_STATUS, -1) ?: -1
+            estado == android.os.BatteryManager.BATTERY_STATUS_CHARGING ||
+                estado == android.os.BatteryManager.BATTERY_STATUS_FULL
         } catch (e: Exception) {
             false
         }
@@ -364,18 +425,23 @@ class ServicioBloqueo : VpnService() {
         prefijo: Int
     ) {
         if (prefijo <= 0) return
-        val clave = direccion.hostAddress + "/" + prefijo
+        val host = direccion.hostAddress ?: return
+        val clave = "$host/$prefijo"
         if (!vistas.add(clave)) return
         constructor.addRoute(direccion, prefijo)
     }
 
     private fun notificacion(): android.app.Notification {
-        val texto = getString(
-            R.string.notif_stats,
-            Estado.consultas.get(),
-            Estado.bloqueadas.get()
-        )
-        return Notificaciones.activa(this, texto)
+        val texto = if (Estado.pausado) {
+            getString(R.string.notif_pausada)
+        } else {
+            getString(
+                R.string.notif_stats,
+                Estado.consultas.get(),
+                Estado.bloqueadas.get()
+            )
+        }
+        return Notificaciones.activa(this, texto, Estado.pausado)
     }
 
     private fun actualizarNotificacion() {
@@ -437,10 +503,20 @@ class ServicioBloqueo : VpnService() {
             4 -> PaqueteRed.leerUdp(datos, longitud)
             16 -> if (ipv6Habilitado) PaqueteRed.leerUdpIpv6(datos, longitud) else null
             else -> null
-        } ?: return
+        }
+        if (udp != null) {
+            if (udp.destinoPuerto != PUERTO_DNS) return
+            procesarDns(udp)
+            return
+        }
 
-        if (udp.destinoPuerto != PUERTO_DNS) return
-        procesarDns(udp)
+        val tcp = when (ipDestino.size) {
+            4 -> PaqueteRed.leerTcp(datos, longitud)
+            16 -> if (ipv6Habilitado) PaqueteRed.leerTcpIpv6(datos, longitud) else null
+            else -> null
+        } ?: return
+        if (tcp.destinoPuerto != PUERTO_DNS) return
+        procesarDnsTcp(tcp)
     }
 
     private fun esEndpointDoh(ipDestino: ByteArray, puertoDestino: Int): Boolean {
@@ -490,6 +566,19 @@ class ServicioBloqueo : VpnService() {
         val consulta = PaqueteDns.leerConsulta(udp.datos) ?: return
         Estado.consultas.incrementAndGet()
 
+        if (Estado.pausado) {
+            if (Estado.pausaHasta > 0 && System.currentTimeMillis() >= Estado.pausaHasta) {
+                Ajustes.reanudar(this)
+                Estado.pausado = false
+                Estado.pausaHasta = 0L
+                manejador.removeCallbacks(reanudarPausa)
+                manejador.post { actualizarNotificacion() }
+            } else {
+                reenviarDns(udp, consulta)
+                return
+            }
+        }
+
         if (MotorBloqueo.enBlanca(consulta.dominio)) {
             reenviarDns(udp, consulta)
             return
@@ -517,6 +606,114 @@ class ServicioBloqueo : VpnService() {
         }
 
         reenviarDns(udp, consulta)
+    }
+
+    private fun procesarDnsTcp(tcp: PaqueteRed.Tcp) {
+        val flags = tcp.flags
+        val syn = (flags and 0x02) != 0
+        val fin = (flags and 0x01) != 0
+        val ackFlag = (flags and 0x10) != 0
+        val rst = (flags and 0x04) != 0
+        val psh = (flags and 0x08) != 0
+        val clave = tcp.origenIp.contentToString() + ":" + tcp.origenPuerto
+
+        if (rst) {
+            sesionesTcp.remove(clave)
+            return
+        }
+        if (syn && !ackFlag) {
+            val seqServidor = (System.nanoTime() and 0x7FFFFFFFL)
+            sesionesTcp[clave] = SesionTcp(tcp.origenIp, tcp.origenPuerto, tcp.destinoIp, tcp.destinoPuerto, seqServidor + 1, tcp.seq + 1)
+            enviarTcp(tcp, seqServidor, tcp.seq + 1, 0x12)
+            return
+        }
+
+        val sesion = sesionesTcp[clave]
+        if (fin) {
+            val seq = sesion?.seqServidor ?: 0L
+            val ackNum = (tcp.seq + tcp.datos.size.toLong() + 1L) and 0xFFFFFFFFL
+            enviarTcp(tcp, seq, ackNum, 0x11)
+            sesionesTcp.remove(clave)
+            return
+        }
+
+        if (!psh || tcp.datos.isEmpty()) {
+            if (ackFlag && sesion != null && tcp.datos.isEmpty()) {
+                // ACK final, ignorar
+            }
+            return
+        }
+
+        val payload = tcp.datos
+        if (payload.size < 2) return
+        val largo = ((payload[0].toInt() and 0xFF) shl 8) or (payload[1].toInt() and 0xFF)
+        if (largo <= 0 || payload.size < 2 + largo) return
+        val consultaBytes = payload.copyOfRange(2, 2 + largo)
+        val consulta = PaqueteDns.leerConsulta(consultaBytes) ?: return
+        Estado.consultas.incrementAndGet()
+
+        val seqServidor = sesion?.seqServidor ?: 1L
+        val ackNum = (tcp.seq + tcp.datos.size.toLong()) and 0xFFFFFFFFL
+        dnsPool.execute {
+            if (!activo) return@execute
+            val respuestaDns = resolverConsultaTcp(consulta, consultaBytes)
+            val respuestaTcp = ByteArray(2 + respuestaDns.size)
+            respuestaTcp[0] = ((respuestaDns.size ushr 8) and 0xFF).toByte()
+            respuestaTcp[1] = (respuestaDns.size and 0xFF).toByte()
+            respuestaDns.copyInto(respuestaTcp, 2)
+
+            enviarTcp(tcp, seqServidor, ackNum, 0x10)
+            enviarTcp(tcp, seqServidor, ackNum, 0x18, respuestaTcp)
+            val seqFin = (seqServidor + respuestaTcp.size.toLong()) and 0xFFFFFFFFL
+            enviarTcp(tcp, seqFin, ackNum, 0x11)
+            sesionesTcp[clave] = SesionTcp(tcp.origenIp, tcp.origenPuerto, tcp.destinoIp, tcp.destinoPuerto, (seqFin + 1) and 0xFFFFFFFFL, ackNum)
+        }
+    }
+
+    private fun resolverConsultaTcp(consulta: PaqueteDns.Consulta, pregunta: ByteArray): ByteArray {
+        if (Estado.pausado) {
+            if (Estado.pausaHasta > 0 && System.currentTimeMillis() >= Estado.pausaHasta) {
+                Ajustes.reanudar(this)
+                Estado.pausado = false
+                Estado.pausaHasta = 0L
+                manejador.removeCallbacks(reanudarPausa)
+                manejador.post { actualizarNotificacion() }
+            } else {
+                return consultarDnsNormal(pregunta) ?: PaqueteDns.respuestaError(consulta)
+            }
+        }
+        if (MotorBloqueo.enBlanca(consulta.dominio)) {
+            return consultarDnsNormal(pregunta) ?: PaqueteDns.respuestaError(consulta)
+        }
+        if (MotorBloqueo.enNegra(consulta.dominio) || MotorBloqueo.coincide(consulta.dominio)) {
+            Estado.bloqueadas.incrementAndGet()
+            Estado.registrar(consulta.dominio)
+            return PaqueteDns.respuestaBloqueada(consulta)
+        }
+        val claveCache = CacheDns.clave(consulta.dominio, consulta.tipo)
+        val cacheada = CacheDns.obtener(claveCache)
+        if (cacheada != null) return CacheDns.conId(cacheada, consulta.id)
+
+        val respuesta = consultarDnsNormal(pregunta) ?: return PaqueteDns.respuestaError(consulta)
+        if (!PaqueteDns.respuestaTruncada(respuesta)) {
+            val ttl = PaqueteDns.ttlMinimo(respuesta)
+            if (ttl > 0) CacheDns.guardar(claveCache, respuesta, consulta.tipo, ttl)
+        }
+        return respuesta
+    }
+
+    private fun enviarTcp(tcp: PaqueteRed.Tcp, seq: Long, ack: Long, flags: Int, datos: ByteArray = ByteArray(0)) {
+        val paquete = PaqueteRed.construirTcp(
+            tcp.destinoIp,
+            tcp.origenIp,
+            tcp.destinoPuerto,
+            tcp.origenPuerto,
+            seq,
+            ack,
+            flags,
+            datos
+        )
+        escribirTun(paquete)
     }
 
     private fun reenviarDns(udp: PaqueteRed.Udp, consulta: PaqueteDns.Consulta) {
@@ -670,8 +867,11 @@ class ServicioBloqueo : VpnService() {
     private fun detenidoLimpio() {
         activo = false
         Estado.activo = false
+        Estado.pausado = false
+        Estado.pausaHasta = 0L
         manejador.removeCallbacks(actualizador)
         manejador.removeCallbacks(autoActualizador)
+        manejador.removeCallbacks(reanudarPausa)
         hilo = null
         CacheDns.guardarCache(this)
         try {
@@ -692,8 +892,14 @@ class ServicioBloqueo : VpnService() {
             // nada
         }
         tun = null
+        sesionesTcp.clear()
         try {
-            stopForeground(true)
+            if (Build.VERSION.SDK_INT >= 24) {
+                stopForeground(STOP_FOREGROUND_REMOVE)
+            } else {
+                @Suppress("DEPRECATION")
+                stopForeground(true)
+            }
         } catch (e: Exception) {
             // nada
         }
@@ -703,6 +909,8 @@ class ServicioBloqueo : VpnService() {
 
     private fun detener(notificacion: Boolean) {
         solicitado = false
+        Ajustes.reanudar(this)
+        manejador.removeCallbacks(reanudarPausa)
         CacheDns.guardarCache(this)
         if (activo) {
             detenidoLimpio()
