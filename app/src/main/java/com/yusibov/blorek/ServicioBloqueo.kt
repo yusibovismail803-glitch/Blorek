@@ -494,7 +494,7 @@ class ServicioBloqueo : VpnService() {
             return
         }
 
-        if (bloqueoIpHabilitado && BloqueadorIp.coincidir(ipDestino)) {
+        if (bloqueoIpHabilitado && BloqueadorIp.coincidir(ipDestino) && !esIpGoogleYoutube(ipDestino)) {
             Estado.bloqueadas.incrementAndGet()
             return
         }
@@ -930,5 +930,53 @@ class ServicioBloqueo : VpnService() {
         cargas.shutdownNow()
         manejador.removeCallbacks(actualizador)
         manejador.removeCallbacks(autoActualizador)
+    }
+
+    private fun esIpGoogleYoutube(ip: ByteArray?): Boolean {
+        if (ip == null) return false
+        if (ip.size == 4) {
+            val rangos = listOf(
+                "64.233.160.0" to 19,
+                "66.102.0.0" to 20,
+                "66.249.64.0" to 19,
+                "72.14.192.0" to 19,
+                "74.125.0.0" to 16,
+                "208.65.152.0" to 22,
+                "209.85.128.0" to 17,
+                "216.58.192.0" to 19,
+                "216.239.32.0" to 19
+            )
+            for ((ipStr, prefijo) in rangos) {
+                val red = parsearIpGoogle(ipStr) ?: continue
+                if (coincidePrefijoIp(ip, red, prefijo)) return true
+            }
+            return false
+        }
+        if (ip.size == 16) {
+            return ip[0].toInt() == 0x20 && ip[1].toInt() == 0x01 &&
+                ip[2].toInt() == 0x48 && ip[3].toInt() == 0x60
+        }
+        return false
+    }
+
+    private fun parsearIpGoogle(texto: String): ByteArray? {
+        return try {
+            java.net.InetAddress.getByName(texto).address
+        } catch (e: Exception) {
+            null
+        }
+    }
+
+    private fun coincidePrefijoIp(ip: ByteArray, red: ByteArray, prefijo: Int): Boolean {
+        val bytesCompletos = prefijo / 8
+        for (i in 0 until bytesCompletos) {
+            if (ip[i] != red[i]) return false
+        }
+        val bitsRestantes = prefijo % 8
+        if (bitsRestantes == 0) return true
+        if (bytesCompletos >= ip.size) return true
+        val mascara = (0xFF shl (8 - bitsRestantes)) and 0xFF
+        return (ip[bytesCompletos].toInt() and mascara) ==
+            (red[bytesCompletos].toInt() and mascara)
     }
 }

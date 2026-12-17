@@ -218,6 +218,7 @@ object MotorBloqueo {
     fun estaBloqueado(host: String): Boolean {
         val h = normalizarHost(host)
         if (h.isEmpty()) return false
+        if (esGoogleYoutube(h)) return false
         if (enBlanca(h)) return false
         if (enNegra(h)) return true
         return coincide(h)
@@ -227,6 +228,22 @@ object MotorBloqueo {
         val h = normalizarHost(host)
         val lista = blanca
         return lista.isNotEmpty() && coincide(h, lista)
+    }
+
+    private fun esGoogleYoutube(host: String): Boolean {
+        val h = host.lowercase()
+        return h.endsWith(".google.com") ||
+            h.endsWith(".google.") ||
+            h.endsWith("google.com") ||
+            h.endsWith("googleapis.com") ||
+            h.endsWith("gstatic.com") ||
+            h.endsWith("googleusercontent.com") ||
+            h.endsWith("googlevideo.com") ||
+            h.endsWith("youtube.com") ||
+            h.endsWith("youtube-nocookie.com") ||
+            h.endsWith("ytimg.com") ||
+            h.endsWith("googlevideo.com") ||
+            h.contains("googlevideo")
     }
 
     fun enNegra(host: String): Boolean {
