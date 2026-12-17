@@ -100,7 +100,7 @@ class ServicioBloqueo : VpnService() {
     private val sesionesTcp = ConcurrentHashMap<String, SesionTcp>()
     private val manejador = Handler(Looper.getMainLooper())
     private val trabajador = Executors.newSingleThreadExecutor()
-    private val dnsPool = Executors.newFixedThreadPool(4)
+    private val dnsPool = Executors.newFixedThreadPool(2)
     private val descargas = Executors.newSingleThreadExecutor()
     private val cargas = Executors.newSingleThreadExecutor()
     @Volatile private var actualizandoListas = false
@@ -115,7 +115,7 @@ class ServicioBloqueo : VpnService() {
         override fun run() {
             if (!activo) return
             actualizarNotificacion()
-            manejador.postDelayed(this, 4000)
+            manejador.postDelayed(this, 60000)
         }
     }
 
@@ -332,7 +332,7 @@ class ServicioBloqueo : VpnService() {
             // nada
         }
         salida = FileOutputStream(descriptor.fileDescriptor)
-        ejecutor = Executors.newFixedThreadPool(8)
+        ejecutor = Executors.newFixedThreadPool(4)
         activo = true
         Estado.activo = true
         Estado.ultimoError = null
@@ -924,6 +924,7 @@ class ServicioBloqueo : VpnService() {
         super.onDestroy()
         detener(false)
         trabajador.shutdown()
+        ejecutor?.shutdownNow()
         dnsPool.shutdownNow()
         descargas.shutdownNow()
         cargas.shutdownNow()

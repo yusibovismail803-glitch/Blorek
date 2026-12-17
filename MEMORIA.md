@@ -39,6 +39,11 @@ Paquete `com.yusibov.blorek` (antes `com.ejemplo.blorek`), minSdk 24, target/com
 - Compilación debug correcta (12/12/2026) con DoT, autodescarga y aviso DNS:
   `app/build/outputs/apk/debug/app-debug.apk`.
 - Manifest con permisos de VPN, FGS specialUse, notificaciones y `<queries>` de apps.
+
+## Optimización batería/memoria (16/12/2026)
+- `ActividadPrincipal`: refresco de UI de 1s a 3s.
+- `ServicioBloqueo`: обновление уведомления 15с → 60с.
+- Компиляция correcta: `app/build/outputs/apk/debug/app-debug.apk`.
 - Probado en dispositivo (12/12/2026): en CATS no aparece publicidad y la recompensa
   «desbloquear por anuncio» se activó sin verlo; el filtrado DNS funciona.
   Falta probar DoT, autodescarga, exclusión de apps, idioma/tema y notificación.

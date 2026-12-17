@@ -64,7 +64,7 @@ class ActividadPrincipal : Activity() {
     private val refrescar = object : Runnable {
         override fun run() {
             pintarEstado()
-            manejador.postDelayed(this, 1000)
+            manejador.postDelayed(this, 3000)
         }
     }
 
