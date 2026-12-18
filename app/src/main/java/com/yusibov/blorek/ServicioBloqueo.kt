@@ -231,14 +231,12 @@ class ServicioBloqueo : VpnService() {
 
         val rutas = HashSet<String>()
         agregarRuta(constructor, rutas, IP_DNS, 32)
-        constructor.addRoute("0.0.0.0", 0)
 
         if (ipv6Habilitado) {
             try {
                 constructor.addAddress(IP_LOCAL_V6, 64)
                 constructor.addDnsServer(IP_DNS_V6)
                 agregarRuta(constructor, rutas, IP_DNS_V6, 128)
-                constructor.addRoute("::", 0)
             } catch (e: Exception) {
                 Log.w(ETIQUETA, "IPv6 no soportado en este dispositivo", e)
             }
