@@ -158,4 +158,5 @@ Paquete `com.ejemplo.blorek` (vuelto al original el 20/12/2026), minSdk 24, targ
   звезду на GitHub» → `github.com/yusibovismail803-glitch/Blorek`; textos en los 8 locales.
 - Publicación 1.0.5 (20/12/2026): compilación correcta (4m22s y 2m04s incremental, APK debug
   `com.ejemplo.blorek` v1.0.5, `versionCode = 5`, 1,243,481 bytes, SHA-256
-  `23caafe8...`).
+  `23caafe8...`). Commit `09e2db0`, tag `v1.0.5`, release GitHub con asset
+  `Blorek.1.0.5.apk`, subido a `main`.
