@@ -141,3 +141,5 @@ Paquete `com.ejemplo.blorek` (vuelto al original el 20/12/2026), minSdk 24, targ
   `com.ejemplo.blorek` v1.0.4, 1,137,453 bytes); commit `5b3da7b`, tag `v1.0.4`, release
   GitHub con assets `Blorek.1.0.4.apk`. Actualizada la issue #5068 de Orion con el payload
   de v1.0.4 y el paquete `com.ejemplo.blorek`.
+- Orion #5068 (20/12/2026): a petición del usuario se cerró la issue «App Update - Blorek
+  (Android)» como `not planned`; borrarla no es posible con permisos de lectura.
