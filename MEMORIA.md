@@ -2,7 +2,7 @@
 
 ## Qué es
 Bloqueador de anuncios y rastreadores para Android, sin AndroidX/Compose (solo API de Android).
-Paquete `com.yusibov.blorek` (antes `com.ejemplo.blorek`), minSdk 24, target/compile 36, Kotlin 2.0.21, AGP 8.7.2.
+Paquete `com.ejemplo.blorek` (vuelto al original el 20/12/2026), minSdk 24, target/compile 36, Kotlin 2.0.21, AGP 8.7.2.
 
 ## Modos
 - **VPN local**: filtra solo DNS por UDP/53 en `10.101.0.0/24`; sin root; reenvía a DNS configurado,
@@ -108,3 +108,32 @@ Paquete `com.yusibov.blorek` (antes `com.ejemplo.blorek`), minSdk 24, target/com
   renombrado a `com.yusibov.blorek` (instalación nueva, no actualiza sobre el paquete viejo).
   Añadida firma release en `app/build.gradle.kts` vía `keystore.properties` + `release.keystore`
   (ignorados por git); sin compilar en este turno.
+- Tienda Orion (20/12/2026): el listado de Blorek mostraba versión `Latest` y tamaño `Varies`.
+  La entrada en `RookieEnough/Orion-Data` (`apps.json`) tenía paquete viejo
+  `com.ejemplo.blorek`, URL de v1.0.0 y datos sin resolver; el builder no bajaba los releases
+  de `yusibovismail803-glitch/blorek` por el bug de ETags en la cola fría. El PR #4950 quedó
+  cerrado a petición del usuario; abierta la issue #5068 «App Update - Blorek (Android)» con
+  el JSON de la entrada corregida (v1.0.3 / 1.2 MB / `com.yusibov.blorek` / APK v1.0.3) y la
+  nota del bug del builder. Camino de Orion: issue «App Update» + label `approved` + batch
+  diario (~03:42 UTC), no PRs. Releases v1.0.2 y v1.0.3 ya publicadas.
+- Paquete original (20/12/2026), a petición del usuario: se revirtió el paquete de
+  `com.yusibov.blorek` a `com.ejemplo.blorek` (namespace, applicationId, fuentes movidas a
+  `java/com/ejemplo/blorek`, acciones de intents) y se subió la versión a 1.0.4
+  (`versionCode = 4`). La issue #5068 de Orion aún tiene `com.yusibov.blorek`; hay que
+  actualizarla o cerrarla cuando se publique el APK 1.0.4. Sin compilar en este turno.
+- YouTube/TikTok (20/12/2026): el servicio bloqueaba con `MotorBloqueo.coincide` y saltaba
+  la lista de protección; además esta solo cubría parte de Google/YouTube y nada de TikTok,
+  y los modificadores `$` de AdGuard se ignoraban. Ahora DNS y TCP usan
+  `estaBloqueado`/`esProtegido` (Google/YouTube y dominios de TikTok/ByteDance), se saltan
+  reglas `||...^$...`, se quitó la sección `TikTok Ads` de `ip_blocklist.txt`, se ampliaron
+  los rangos IP protegidos, el pool DNS sube a 8 hilos y los tiempos de DoT/DNS a 2,5–4 s.
+  Sin compilar en este turno.
+- Causa general YouTube/TikTok (20/12/2026): el parser de listas ignoraba las reglas de
+  excepción `@@`, y las reglas con ruta (`||dominio^/ruta`) bloqueaban el dominio entero;
+  además el DoT por defecto era AdGuard DNS, que también filtra (incluía reglas de TikTok),
+  así que la lista blanca local no podía desbloquear nada. Se añadieron excepciones `@@`,
+  se descartan reglas con ruta/modificadores tras `^`, el proveedor DoT por defecto pasa a
+  Cloudflare sin filtro, se añade NextDNS que faltaba en `ClienteDot`, el fallo de DoT se
+  reintenta cada 60 s en vez de quedar desactivado para siempre, y el servicio vigila cambios
+  de red (`NetworkCallback` + `setUnderlyingNetworks`). `TIEMPO_DNS_MS` baja a 2,5 s.
+  Sin compilar en este turno.

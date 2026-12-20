@@ -1,4 +1,4 @@
-package com.yusibov.blorek
+package com.ejemplo.blorek
 
 import android.app.Activity
 import android.content.Context
@@ -50,7 +50,7 @@ object Ajustes {
     fun dns(contexto: Context): String = prefs(contexto).getString(CLAVE_DNS, "1.1.1.1") ?: "1.1.1.1"
     fun dot(contexto: Context): Boolean = prefs(contexto).getBoolean(CLAVE_DOT, true)
     fun dotProveedor(contexto: Context): String =
-        prefs(contexto).getString(CLAVE_DOT_PROVEEDOR, "adguard") ?: "adguard"
+        prefs(contexto).getString(CLAVE_DOT_PROVEEDOR, "cloudflare") ?: "cloudflare"
     
     // Nuevas opciones
     fun vpnIpv6(contexto: Context): Boolean = prefs(contexto).getBoolean(CLAVE_VPN_IPV6, false)

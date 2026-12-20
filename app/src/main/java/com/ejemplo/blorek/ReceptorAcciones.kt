@@ -1,4 +1,4 @@
-package com.yusibov.blorek
+package com.ejemplo.blorek
 
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -8,10 +8,10 @@ import android.os.Build
 class ReceptorAcciones : BroadcastReceiver() {
 
     companion object {
-        const val ACCION_ENCENDER = "com.yusibov.blorek.accion.ENCENDER"
-        const val ACCION_APAGAR = "com.yusibov.blorek.accion.APAGAR"
-        const val ACCION_PAUSAR = "com.yusibov.blorek.accion.PAUSAR"
-        const val ACCION_REANUDAR = "com.yusibov.blorek.accion.REANUDAR"
+        const val ACCION_ENCENDER = "com.ejemplo.blorek.accion.ENCENDER"
+        const val ACCION_APAGAR = "com.ejemplo.blorek.accion.APAGAR"
+        const val ACCION_PAUSAR = "com.ejemplo.blorek.accion.PAUSAR"
+        const val ACCION_REANUDAR = "com.ejemplo.blorek.accion.REANUDAR"
     }
 
     override fun onReceive(contexto: Context, intencion: Intent?) {

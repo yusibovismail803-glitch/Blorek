@@ -40,13 +40,6 @@
 18.244.87.87/32 Mintegral
 18.244.87.106/32 Mintegral
 
-# TikTok Ads
-2.19.193.144/32 TikTokAds
-2.19.193.145/32 TikTokAds
-2.19.193.147/32 TikTokAds
-2.19.193.163/32 TikTokAds
-2.19.193.170/32 TikTokAds
-
 # AdTheorent / The Trade Desk
 65.8.131.15/32 AdTheorent
 65.8.131.28/32 AdTheorent

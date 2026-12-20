@@ -1,4 +1,4 @@
-package com.yusibov.blorek
+package com.ejemplo.blorek
 
 import android.content.Intent
 import android.service.quicksettings.TileService

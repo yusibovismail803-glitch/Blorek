@@ -1,10 +1,12 @@
-package com.yusibov.blorek
+package com.ejemplo.blorek
 
 import android.app.NotificationManager
 import android.content.Context
 import android.content.Intent
 import android.net.ConnectivityManager
 import android.net.Network
+import android.net.NetworkCapabilities
+import android.net.NetworkRequest
 import android.net.VpnService
 import android.os.Build
 import android.os.Handler
@@ -28,11 +30,11 @@ import java.util.concurrent.ConcurrentHashMap
 class ServicioBloqueo : VpnService() {
 
     companion object {
-        const val ACCION_INICIAR = "com.yusibov.blorek.accion.INICIAR"
-        const val ACCION_PARAR = "com.yusibov.blorek.accion.PARAR"
-        const val ACCION_RECARGAR = "com.yusibov.blorek.accion.RECARGAR"
-        const val ACCION_PAUSAR = "com.yusibov.blorek.accion.PAUSAR"
-        const val ACCION_REANUDAR = "com.yusibov.blorek.accion.REANUDAR"
+        const val ACCION_INICIAR = "com.ejemplo.blorek.accion.INICIAR"
+        const val ACCION_PARAR = "com.ejemplo.blorek.accion.PARAR"
+        const val ACCION_RECARGAR = "com.ejemplo.blorek.accion.RECARGAR"
+        const val ACCION_PAUSAR = "com.ejemplo.blorek.accion.PAUSAR"
+        const val ACCION_REANUDAR = "com.ejemplo.blorek.accion.REANUDAR"
 
         private const val ETIQUETA = "Blorek"
         private const val IP_LOCAL = "10.101.0.2"
@@ -71,6 +73,37 @@ class ServicioBloqueo : VpnService() {
                 }
             }
         }
+
+        private val rangosIpProtegidos: List<Pair<ByteArray, Int>> by lazy {
+            listOf(
+                "64.233.160.0" to 19,
+                "66.102.0.0" to 20,
+                "66.249.64.0" to 19,
+                "72.14.192.0" to 19,
+                "74.125.0.0" to 16,
+                "108.177.0.0" to 17,
+                "142.250.0.0" to 15,
+                "172.217.0.0" to 16,
+                "173.194.0.0" to 16,
+                "192.178.0.0" to 15,
+                "208.65.152.0" to 22,
+                "209.85.128.0" to 17,
+                "216.58.192.0" to 19,
+                "216.239.32.0" to 19,
+                "2.19.192.0" to 18,
+                "2001:4860::" to 32,
+                "2607:f8b0::" to 32,
+                "2a00:1450::" to 32,
+                "2404:6800::" to 32,
+                "2401:fa00::" to 32
+            ).mapNotNull { (texto, prefijo) ->
+                try {
+                    InetAddress.getByName(texto).address to prefijo
+                } catch (e: Exception) {
+                    null
+                }
+            }
+        }
     }
 
     override fun attachBaseContext(newBase: Context) {
@@ -79,11 +112,10 @@ class ServicioBloqueo : VpnService() {
 
     @Volatile private var activo = false
     @Volatile private var solicitado = false
-    @Volatile private var dotDisponible = true
-    @Volatile private var dotConfig: String? = null
+    @Volatile private var dotReintentarEn = 0L
     private val candadoDot = Any()
-    private var dotEnPrueba = false
-    private var redFisica: Network? = null
+    @Volatile private var redFisica: Network? = null
+    private var registroRed: ConnectivityManager.NetworkCallback? = null
     private var tun: ParcelFileDescriptor? = null
     private var hilo: Thread? = null
     private var ejecutor: ExecutorService? = null
@@ -100,7 +132,7 @@ class ServicioBloqueo : VpnService() {
     private val sesionesTcp = ConcurrentHashMap<String, SesionTcp>()
     private val manejador = Handler(Looper.getMainLooper())
     private val trabajador = Executors.newSingleThreadExecutor()
-    private val dnsPool = Executors.newFixedThreadPool(2)
+    private val dnsPool = Executors.newFixedThreadPool(8)
     private val descargas = Executors.newSingleThreadExecutor()
     private val cargas = Executors.newSingleThreadExecutor()
     @Volatile private var actualizandoListas = false
@@ -213,9 +245,7 @@ class ServicioBloqueo : VpnService() {
         Estado.reiniciarContadores()
         Estado.pausado = Ajustes.estaPausado(this)
         Estado.pausaHasta = Ajustes.pausaHasta(this)
-        dotDisponible = true
-        dotConfig = null
-        dotEnPrueba = false
+        dotReintentarEn = 0L
         redFisica = try {
             getSystemService(ConnectivityManager::class.java)?.activeNetwork
         } catch (e: Exception) {
@@ -323,12 +353,8 @@ class ServicioBloqueo : VpnService() {
         }
 
         tun = descriptor
-        try {
-            val red = redFisica
-            setUnderlyingNetworks(if (red != null) arrayOf(red) else null)
-        } catch (e: Exception) {
-            // nada
-        }
+        aplicarRedSubyacente()
+        registrarRed()
         salida = FileOutputStream(descriptor.fileDescriptor)
         ejecutor = Executors.newFixedThreadPool(4)
         activo = true
@@ -577,19 +603,7 @@ class ServicioBloqueo : VpnService() {
             }
         }
 
-        if (MotorBloqueo.enBlanca(consulta.dominio)) {
-            reenviarDns(udp, consulta)
-            return
-        }
-
-        if (MotorBloqueo.enNegra(consulta.dominio)) {
-            Estado.bloqueadas.incrementAndGet()
-            Estado.registrar(consulta.dominio)
-            enviarBloqueada(udp, consulta)
-            return
-        }
-
-        if (MotorBloqueo.coincide(consulta.dominio)) {
+        if (MotorBloqueo.estaBloqueado(consulta.dominio)) {
             Estado.bloqueadas.incrementAndGet()
             Estado.registrar(consulta.dominio)
             enviarBloqueada(udp, consulta)
@@ -680,10 +694,7 @@ class ServicioBloqueo : VpnService() {
                 return consultarDnsNormal(pregunta) ?: PaqueteDns.respuestaError(consulta)
             }
         }
-        if (MotorBloqueo.enBlanca(consulta.dominio)) {
-            return consultarDnsNormal(pregunta) ?: PaqueteDns.respuestaError(consulta)
-        }
-        if (MotorBloqueo.enNegra(consulta.dominio) || MotorBloqueo.coincide(consulta.dominio)) {
+        if (MotorBloqueo.estaBloqueado(consulta.dominio)) {
             Estado.bloqueadas.incrementAndGet()
             Estado.registrar(consulta.dominio)
             return PaqueteDns.respuestaBloqueada(consulta)
@@ -721,17 +732,14 @@ class ServicioBloqueo : VpnService() {
             var respuesta: ByteArray? = null
 
             val dotActivo = Ajustes.dot(this@ServicioBloqueo)
-            if (dotActivo && dotDisponible && !dotEnPrueba) {
+            if (dotActivo && System.currentTimeMillis() >= dotReintentarEn) {
                 val proveedorId = Ajustes.dotProveedor(this@ServicioBloqueo)
                 val proveedor = ClienteDot.proveedor(proveedorId)
                 respuesta = ClienteDot.consultar(this@ServicioBloqueo, redFisica, proveedor, pregunta)
                 if (respuesta == null) {
                     synchronized(candadoDot) {
-                        if (dotDisponible) {
-                            dotDisponible = false
-                            dotConfig = proveedorId
-                            Log.i(ETIQUETA, "DoT falló para $proveedorId, cayendo a DNS normal")
-                        }
+                        dotReintentarEn = System.currentTimeMillis() + 60_000L
+                        Log.i(ETIQUETA, "DoT falló para $proveedorId, cayendo a DNS normal 60 s")
                     }
                 }
             }
@@ -862,11 +870,72 @@ class ServicioBloqueo : VpnService() {
         }
     }
 
+    private fun aplicarRedSubyacente() {
+        try {
+            val red = redFisica
+            setUnderlyingNetworks(if (red != null) arrayOf(red) else null)
+        } catch (e: Exception) {
+            Log.w(ETIQUETA, "No se pudo fijar la red subyacente", e)
+        }
+    }
+
+    private fun registrarRed() {
+        if (registroRed != null) return
+        try {
+            val gestor = getSystemService(ConnectivityManager::class.java) ?: return
+            val callback = object : ConnectivityManager.NetworkCallback() {
+                override fun onAvailable(network: Network) {
+                    val activa = try {
+                        gestor.activeNetwork ?: network
+                    } catch (e: Exception) {
+                        network
+                    }
+                    if (activa != redFisica) {
+                        redFisica = activa
+                        dotReintentarEn = 0L
+                        if (activo) aplicarRedSubyacente()
+                    }
+                }
+
+                override fun onLost(network: Network) {
+                    if (redFisica != network) return
+                    val activa = try {
+                        gestor.activeNetwork?.takeIf { it != network }
+                    } catch (e: Exception) {
+                        null
+                    }
+                    redFisica = activa
+                    dotReintentarEn = 0L
+                    if (activo) aplicarRedSubyacente()
+                }
+            }
+            val solicitud = NetworkRequest.Builder()
+                .addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+                .build()
+            gestor.registerNetworkCallback(solicitud, callback)
+            registroRed = callback
+        } catch (e: Exception) {
+            Log.w(ETIQUETA, "No se pudo vigilar la red", e)
+        }
+    }
+
+    private fun quitarRegistroRed() {
+        val callback = registroRed ?: return
+        registroRed = null
+        try {
+            getSystemService(ConnectivityManager::class.java)
+                ?.unregisterNetworkCallback(callback)
+        } catch (e: Exception) {
+            // nada
+        }
+    }
+
     private fun detenidoLimpio() {
         activo = false
         Estado.activo = false
         Estado.pausado = false
         Estado.pausaHasta = 0L
+        quitarRegistroRed()
         manejador.removeCallbacks(actualizador)
         manejador.removeCallbacks(autoActualizador)
         manejador.removeCallbacks(reanudarPausa)
@@ -932,37 +1001,11 @@ class ServicioBloqueo : VpnService() {
 
     private fun esIpGoogleYoutube(ip: ByteArray?): Boolean {
         if (ip == null) return false
-        if (ip.size == 4) {
-            val rangos = listOf(
-                "64.233.160.0" to 19,
-                "66.102.0.0" to 20,
-                "66.249.64.0" to 19,
-                "72.14.192.0" to 19,
-                "74.125.0.0" to 16,
-                "208.65.152.0" to 22,
-                "209.85.128.0" to 17,
-                "216.58.192.0" to 19,
-                "216.239.32.0" to 19
-            )
-            for ((ipStr, prefijo) in rangos) {
-                val red = parsearIpGoogle(ipStr) ?: continue
-                if (coincidePrefijoIp(ip, red, prefijo)) return true
-            }
-            return false
-        }
-        if (ip.size == 16) {
-            return ip[0].toInt() == 0x20 && ip[1].toInt() == 0x01 &&
-                ip[2].toInt() == 0x48 && ip[3].toInt() == 0x60
+        for ((red, prefijo) in rangosIpProtegidos) {
+            if (red.size != ip.size) continue
+            if (coincidePrefijoIp(ip, red, prefijo)) return true
         }
         return false
-    }
-
-    private fun parsearIpGoogle(texto: String): ByteArray? {
-        return try {
-            java.net.InetAddress.getByName(texto).address
-        } catch (e: Exception) {
-            null
-        }
     }
 
     private fun coincidePrefijoIp(ip: ByteArray, red: ByteArray, prefijo: Int): Boolean {

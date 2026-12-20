@@ -12,15 +12,15 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    namespace = "com.yusibov.blorek"
+    namespace = "com.ejemplo.blorek"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.yusibov.blorek"
+        applicationId = "com.ejemplo.blorek"
         minSdk = 24
         targetSdk = 36
-        versionCode = 3
-        versionName = "1.0.3"
+        versionCode = 4
+        versionName = "1.0.4"
     }
 
     signingConfigs {

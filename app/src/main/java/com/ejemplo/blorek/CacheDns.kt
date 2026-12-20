@@ -1,4 +1,4 @@
-package com.yusibov.blorek
+package com.ejemplo.blorek
 
 import android.content.Context
 import android.util.Base64

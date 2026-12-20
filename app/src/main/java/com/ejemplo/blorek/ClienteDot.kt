@@ -1,4 +1,4 @@
-package com.yusibov.blorek
+package com.ejemplo.blorek
 
 import android.net.Network
 import android.net.VpnService
@@ -42,6 +42,12 @@ object ClienteDot {
             "8.8.8.8",
             "dns.google",
             listOf("8.8.8.8", "8.8.4.4")
+        ),
+        Proveedor(
+            "nextdns",
+            "NextDNS",
+            "dns.nextdns.io",
+            listOf("45.90.28.0", "45.90.30.0")
         )
     )
 
@@ -70,12 +76,12 @@ object ClienteDot {
                 } catch (e: Exception) {
                     // Se usa la red por defecto.
                 }
-                socket.connect(InetSocketAddress(ip, 853), 1500)
+                socket.connect(InetSocketAddress(ip, 853), 2500)
 
                 tls = contexto.socketFactory
                     .createSocket(socket, proveedor.host, 853, true) as SSLSocket
                 tls.useClientMode = true
-                tls.soTimeout = 2500
+                tls.soTimeout = 3500
                 val parametros = tls.sslParameters
                 parametros.endpointIdentificationAlgorithm = "HTTPS"
                 tls.sslParameters = parametros

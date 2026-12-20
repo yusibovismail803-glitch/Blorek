@@ -1,4 +1,4 @@
-package com.yusibov.blorek
+package com.ejemplo.blorek
 
 import android.content.Context
 import java.io.File
@@ -6,6 +6,7 @@ import java.io.File
 object MotorBloqueo {
 
     @Volatile private var dominios: Set<String> = emptySet()
+    @Volatile private var excepciones: Set<String> = emptySet()
     @Volatile private var negra: Set<String> = emptySet()
     @Volatile private var blanca: Set<String> = emptySet()
     @Volatile private var totalCargados = 0
@@ -176,6 +177,7 @@ object MotorBloqueo {
         if (cargado && !forzar) return
         val conjunto = HashSet<String>(integrados.size + 4096)
         conjunto.addAll(integrados)
+        val permitidos = HashSet<String>()
 
         val carpeta = File(contexto.filesDir, "listas")
         val prefs = Ajustes.prefs(contexto)
@@ -186,7 +188,7 @@ object MotorBloqueo {
             if (!archivo.isFile || archivo.length() == 0L) continue
             try {
                 archivo.bufferedReader().useLines { lineas ->
-                    lineas.forEach { linea -> anadirLinea(linea, conjunto) }
+                    lineas.forEach { linea -> anadirLinea(linea, conjunto, permitidos) }
                 }
             } catch (e: Exception) {
                 // Un archivo dañado no debe impedir usar el resto de listas.
@@ -194,6 +196,7 @@ object MotorBloqueo {
         }
 
         dominios = conjunto
+        excepciones = permitidos
         totalCargados = conjunto.size
         recargarReglas(contexto)
         cargado = true
@@ -215,12 +218,53 @@ object MotorBloqueo {
         return salida
     }
 
+    private val dominiosProtegidos: Set<String> = setOf(
+        "google.com",
+        "googleapis.com",
+        "googleapis.cn",
+        "gstatic.com",
+        "googleusercontent.com",
+        "googlevideo.com",
+        "gvt1.com",
+        "gvt2.com",
+        "gvt3.com",
+        "youtube.com",
+        "youtube-nocookie.com",
+        "youtu.be",
+        "yt.be",
+        "ytimg.com",
+        "ggpht.com",
+        "tiktok.com",
+        "tiktokv.com",
+        "tiktokcdn.com",
+        "tiktokcdn-us.com",
+        "tiktokv.us",
+        "tiktokw.us",
+        "tiktokce.com",
+        "ttwstatic.com",
+        "musical.ly",
+        "muscdn.com",
+        "byteoversea.com",
+        "ibytedtos.com",
+        "ibyteimg.com",
+        "byteimg.com",
+        "byteacctimg.com",
+        "bytedance.com",
+        "bytedance.net",
+        "isnssdk.com",
+        "snssdk.com",
+        "pstatp.com",
+        "bytecdn.com",
+        "amemv.com"
+    )
+
     fun estaBloqueado(host: String): Boolean {
         val h = normalizarHost(host)
         if (h.isEmpty()) return false
-        if (esGoogleYoutube(h)) return false
+        if (esProtegido(h)) return false
         if (enBlanca(h)) return false
         if (enNegra(h)) return true
+        if (coincide(h, excepciones)) return false
         return coincide(h)
     }
 
@@ -230,20 +274,14 @@ object MotorBloqueo {
         return lista.isNotEmpty() && coincide(h, lista)
     }
 
-    private fun esGoogleYoutube(host: String): Boolean {
-        val h = host.lowercase()
-        return h.endsWith(".google.com") ||
-            h.endsWith(".google.") ||
-            h.endsWith("google.com") ||
-            h.endsWith("googleapis.com") ||
-            h.endsWith("gstatic.com") ||
-            h.endsWith("googleusercontent.com") ||
-            h.endsWith("googlevideo.com") ||
-            h.endsWith("youtube.com") ||
-            h.endsWith("youtube-nocookie.com") ||
-            h.endsWith("ytimg.com") ||
-            h.endsWith("googlevideo.com") ||
-            h.contains("googlevideo")
+    fun esProtegido(host: String): Boolean {
+        val h = normalizarHost(host)
+        if (h.isEmpty()) return false
+        if (h == "google" || h.startsWith("google.") || h.contains(".google.")) return true
+        for (dominio in dominiosProtegidos) {
+            if (h == dominio || h.endsWith(".$dominio")) return true
+        }
+        return false
     }
 
     fun enNegra(host: String): Boolean {
@@ -272,21 +310,25 @@ object MotorBloqueo {
         return false
     }
 
-    private fun anadirLinea(lineaOriginal: String, destino: MutableSet<String>) {
+    private fun anadirLinea(
+        lineaOriginal: String,
+        destino: MutableSet<String>,
+        permitidos: MutableSet<String>
+    ) {
         var linea = lineaOriginal.trim()
         if (linea.isEmpty()) return
         if (linea.startsWith("!") || linea.startsWith("#")) return
-        if (linea.startsWith("@@")) return
         if (linea.contains("##") || linea.contains("#@#") || linea.contains("#?#")) return
         if (linea.startsWith("/") && linea.endsWith("/")) return
 
+        if (linea.startsWith("@@")) {
+            val dominio = extraerDominioRegla(linea.removePrefix("@@"), true)
+            if (dominio != null) anadirDominio(dominio, permitidos)
+            return
+        }
         if (linea.startsWith("||")) {
-            var dominio = linea.removePrefix("||")
-            val fin = dominio.indexOf('^')
-            if (fin >= 0) dominio = dominio.substring(0, fin)
-            val modificador = dominio.indexOf('$')
-            if (modificador >= 0) dominio = dominio.substring(0, modificador)
-            anadirDominio(dominio, destino)
+            val dominio = extraerDominioRegla(linea.removePrefix("||"), false)
+            if (dominio != null) anadirDominio(dominio, destino)
             return
         }
         if (linea.startsWith("|")) return
@@ -301,6 +343,23 @@ object MotorBloqueo {
         } else if (partes.size == 1 && !partes[0].contains('$')) {
             anadirDominio(partes[0], destino)
         }
+    }
+
+    private fun extraerDominioRegla(regla: String, esExcepcion: Boolean): String? {
+        var texto = regla.trim()
+        if (texto.isEmpty()) return null
+        val finHost = texto.indexOf('^')
+        if (finHost >= 0) {
+            val resto = texto.substring(finHost + 1)
+            if (resto.isNotEmpty()) {
+                if (!esExcepcion || !resto.startsWith("$")) return null
+            }
+            texto = texto.substring(0, finHost)
+        }
+        val modificador = texto.indexOf('$')
+        if (modificador >= 0) texto = texto.substring(0, modificador)
+        if (texto.contains('/')) return null
+        return texto
     }
 
     private fun anadirDominio(origen: String, destino: MutableSet<String>) {
@@ -327,16 +386,20 @@ object MotorBloqueo {
     fun generarHosts(contexto: Context): File {
         val archivo = File(contexto.filesDir, "hosts_blorek")
         val listaBlanca = blanca
+        val listaExcepciones = excepciones
         archivo.bufferedWriter().use { escritor ->
             escritor.write("# Blorek\n")
             escritor.write("127.0.0.1 localhost\n")
             escritor.write("::1 localhost\n")
             val vistos = HashSet<String>()
             for (d in dominios) {
+                if (esProtegido(d)) continue
                 if (listaBlanca.isNotEmpty() && coincide(d, listaBlanca)) continue
+                if (!enNegra(d) && listaExcepciones.isNotEmpty() && coincide(d, listaExcepciones)) continue
                 if (vistos.add(d)) escritor.write("0.0.0.0 $d\n")
             }
             for (d in negra) {
+                if (esProtegido(d)) continue
                 if (listaBlanca.isNotEmpty() && coincide(d, listaBlanca)) continue
                 if (vistos.add(d)) escritor.write("0.0.0.0 $d\n")
             }

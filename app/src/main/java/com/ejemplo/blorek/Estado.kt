@@ -1,4 +1,4 @@
-package com.yusibov.blorek
+package com.ejemplo.blorek
 
 import java.util.concurrent.atomic.AtomicLong
 

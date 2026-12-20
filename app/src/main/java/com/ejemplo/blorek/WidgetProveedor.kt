@@ -1,4 +1,4 @@
-package com.yusibov.blorek
+package com.ejemplo.blorek
 
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
@@ -10,7 +10,7 @@ import android.widget.RemoteViews
 class WidgetProveedor : AppWidgetProvider() {
 
     companion object {
-        const val ACCION_CAMBIAR = "com.yusibov.blorek.widget.CAMBIAR"
+        const val ACCION_CAMBIAR = "com.ejemplo.blorek.widget.CAMBIAR"
         const val EXTRA_ID = "widgetId"
     }
 
