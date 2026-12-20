@@ -23,7 +23,6 @@ import java.net.DatagramSocket
 import java.net.InetAddress
 import java.net.InetSocketAddress
 import java.net.Socket
-import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 import java.util.concurrent.ConcurrentHashMap
 
@@ -46,6 +45,7 @@ class ServicioBloqueo : VpnService() {
         private const val PUERTO_DOT = 853
         private const val TIEMPO_DNS_MS = 2500
         private const val MAX_DNS = 65535
+        private const val INTERVALO_NOTIFICACION_MS = 5 * 60_000L
 
         private data class Endpoint(val ip: ByteArray, val esIpv6: Boolean)
 
@@ -118,9 +118,11 @@ class ServicioBloqueo : VpnService() {
     private var registroRed: ConnectivityManager.NetworkCallback? = null
     private var tun: ParcelFileDescriptor? = null
     private var hilo: Thread? = null
-    private var ejecutor: ExecutorService? = null
     private var salida: FileOutputStream? = null
     private val candadoSalida = Any()
+    private var ultimaNotifConsultas = -1L
+    private var ultimaNotifBloqueadas = -1L
+    private var ultimaNotifPausado = false
     private data class SesionTcp(
         val clienteIp: ByteArray,
         val clientePuerto: Int,
@@ -132,9 +134,12 @@ class ServicioBloqueo : VpnService() {
     private val sesionesTcp = ConcurrentHashMap<String, SesionTcp>()
     private val manejador = Handler(Looper.getMainLooper())
     private val trabajador = Executors.newSingleThreadExecutor()
-    private val dnsPool = Executors.newFixedThreadPool(8)
+    private val dnsPool = Executors.newFixedThreadPool(4)
     private val descargas = Executors.newSingleThreadExecutor()
     private val cargas = Executors.newSingleThreadExecutor()
+    private val bufferDns = object : ThreadLocal<ByteArray>() {
+        override fun initialValue(): ByteArray = ByteArray(MAX_DNS)
+    }
     @Volatile private var actualizandoListas = false
 
     @Volatile private var ipv6Habilitado = false
@@ -147,7 +152,7 @@ class ServicioBloqueo : VpnService() {
         override fun run() {
             if (!activo) return
             actualizarNotificacion()
-            manejador.postDelayed(this, 60000)
+            manejador.postDelayed(this, INTERVALO_NOTIFICACION_MS)
         }
     }
 
@@ -173,6 +178,7 @@ class ServicioBloqueo : VpnService() {
         when (intent?.action) {
             ACCION_PARAR -> {
                 detener(true)
+                stopSelf()
                 return START_NOT_STICKY
             }
             ACCION_PAUSAR -> {
@@ -206,9 +212,13 @@ class ServicioBloqueo : VpnService() {
             }
             else -> {
                 solicitado = true
-                cargarConfiguracion()
                 mostrarNotificacionInicial()
-                trabajador.execute { iniciar() }
+                trabajador.execute {
+                    if (!activo) {
+                        cargarConfiguracion()
+                        iniciar()
+                    }
+                }
             }
         }
         return START_STICKY
@@ -340,6 +350,7 @@ class ServicioBloqueo : VpnService() {
             Estado.ultimoError = getString(R.string.err_vpn)
             Estado.activo = false
             detener(false)
+            stopSelf()
             return
         }
 
@@ -356,7 +367,9 @@ class ServicioBloqueo : VpnService() {
         aplicarRedSubyacente()
         registrarRed()
         salida = FileOutputStream(descriptor.fileDescriptor)
-        ejecutor = Executors.newFixedThreadPool(4)
+        ultimaNotifConsultas = -1L
+        ultimaNotifBloqueadas = -1L
+        ultimaNotifPausado = false
         activo = true
         Estado.activo = true
         Estado.ultimoError = null
@@ -371,7 +384,7 @@ class ServicioBloqueo : VpnService() {
             cargas.execute { MotorBloqueo.cargar(this) }
         }
         actualizarNotificacion()
-        manejador.postDelayed(actualizador, 4000)
+        manejador.postDelayed(actualizador, INTERVALO_NOTIFICACION_MS)
         manejador.postDelayed(autoActualizador, 60_000)
         if (Estado.pausado) {
             val restante = (Estado.pausaHasta - System.currentTimeMillis()).coerceAtLeast(1_000L)
@@ -468,11 +481,24 @@ class ServicioBloqueo : VpnService() {
         return Notificaciones.activa(this, texto, Estado.pausado)
     }
 
+    @Synchronized
     private fun actualizarNotificacion() {
         if (!activo) return
+        val consultas = Estado.consultas.get()
+        val bloqueadas = Estado.bloqueadas.get()
+        val pausado = Estado.pausado
+        if (consultas == ultimaNotifConsultas &&
+            bloqueadas == ultimaNotifBloqueadas &&
+            pausado == ultimaNotifPausado
+        ) {
+            return
+        }
         try {
             getSystemService(NotificationManager::class.java)
                 .notify(Notificaciones.ID_ACTIVA, notificacion())
+            ultimaNotifConsultas = consultas
+            ultimaNotifBloqueadas = bloqueadas
+            ultimaNotifPausado = pausado
         } catch (e: Exception) {
             // nada
         }
@@ -507,83 +533,89 @@ class ServicioBloqueo : VpnService() {
             // nada
         }
         detenidoLimpio()
+        stopSelf()
     }
 
     private fun procesarPaquete(datos: ByteArray, longitud: Int) {
-        val ipDestino = extraerIpDestino(datos, longitud) ?: return
-        val puertoDestino = extraerPuertoDestino(datos, longitud)
+        if (longitud < 20) return
+        val version = (datos[0].toInt() ushr 4) and 0x0F
+        val ipInicio: Int
+        val ipLongitud: Int
+        val protocolo: Int
+        val transporteInicio: Int
 
-        if (bloqueoDoHabilitado && esEndpointDoh(ipDestino, puertoDestino)) {
+        when (version) {
+            4 -> {
+                val ihl = (datos[0].toInt() and 0x0F) * 4
+                if (ihl < 20 || longitud < ihl + 4) return
+                protocolo = datos[9].toInt() and 0xFF
+                if (protocolo != 6 && protocolo != 17) return
+                ipInicio = 12
+                ipLongitud = 4
+                transporteInicio = ihl
+            }
+            6 -> {
+                if (longitud < 44) return
+                protocolo = datos[6].toInt() and 0xFF
+                if (protocolo != 6 && protocolo != 17) return
+                ipInicio = 8
+                ipLongitud = 16
+                transporteInicio = 40
+            }
+            else -> return
+        }
+
+        val puertoDestino = PaqueteRed.u16(datos, transporteInicio + 2)
+
+        if (bloqueoDoHabilitado &&
+            (puertoDestino == PUERTO_DOH || puertoDestino == PUERTO_DOT) &&
+            esEndpointDoh(datos, ipInicio, ipLongitud)
+        ) {
             Estado.bloqueadas.incrementAndGet()
             return
         }
 
-        if (bloqueoIpHabilitado && BloqueadorIp.coincidir(ipDestino) && !esIpGoogleYoutube(ipDestino)) {
+        if (bloqueoIpHabilitado &&
+            BloqueadorIp.coincidir(datos, ipInicio, ipLongitud) &&
+            !esIpGoogleYoutube(datos, ipInicio, ipLongitud)
+        ) {
             Estado.bloqueadas.incrementAndGet()
             return
         }
 
-        val udp = when (ipDestino.size) {
-            4 -> PaqueteRed.leerUdp(datos, longitud)
-            16 -> if (ipv6Habilitado) PaqueteRed.leerUdpIpv6(datos, longitud) else null
-            else -> null
-        }
-        if (udp != null) {
-            if (udp.destinoPuerto != PUERTO_DNS) return
-            procesarDns(udp)
-            return
-        }
+        if (puertoDestino != PUERTO_DNS) return
+        if (ipLongitud == 16 && !ipv6Habilitado) return
 
-        val tcp = when (ipDestino.size) {
-            4 -> PaqueteRed.leerTcp(datos, longitud)
-            16 -> if (ipv6Habilitado) PaqueteRed.leerTcpIpv6(datos, longitud) else null
-            else -> null
-        } ?: return
-        if (tcp.destinoPuerto != PUERTO_DNS) return
-        procesarDnsTcp(tcp)
-    }
-
-    private fun esEndpointDoh(ipDestino: ByteArray, puertoDestino: Int): Boolean {
-        if (puertoDestino != PUERTO_DOH && puertoDestino != PUERTO_DOT) return false
-        return endpointsDoh.any { it.ip.contentEquals(ipDestino) }
-    }
-
-    private fun extraerIpDestino(datos: ByteArray, longitud: Int): ByteArray? {
-        if (longitud < 20) return null
-        val version = (datos[0].toInt() ushr 4) and 0x0F
-        return when (version) {
-            4 -> {
-                val ihl = (datos[0].toInt() and 0x0F) * 4
-                if (ihl < 20 || longitud < ihl) return null
-                datos.copyOfRange(16, 20)
+        if (protocolo == 17) {
+            val udp = if (ipLongitud == 4) {
+                PaqueteRed.leerUdp(datos, longitud)
+            } else {
+                PaqueteRed.leerUdpIpv6(datos, longitud)
             }
-            6 -> {
-                if (longitud < 40) return null
-                datos.copyOfRange(24, 40)
+            if (udp != null) procesarDns(udp)
+        } else {
+            val tcp = if (ipLongitud == 4) {
+                PaqueteRed.leerTcp(datos, longitud)
+            } else {
+                PaqueteRed.leerTcpIpv6(datos, longitud)
             }
-            else -> null
+            if (tcp != null) procesarDnsTcp(tcp)
         }
     }
 
-    private fun extraerPuertoDestino(datos: ByteArray, longitud: Int): Int {
-        if (longitud < 20) return -1
-        val version = (datos[0].toInt() ushr 4) and 0x0F
-        return when (version) {
-            4 -> {
-                val ihl = (datos[0].toInt() and 0x0F) * 4
-                if (ihl < 20 || longitud < ihl + 4) return -1
-                val protocolo = datos[9].toInt() and 0xFF
-                if (protocolo != 6 && protocolo != 17) return -1
-                PaqueteRed.u16(datos, ihl + 2)
+    private fun esEndpointDoh(datos: ByteArray, inicio: Int, longitud: Int): Boolean {
+        for (endpoint in endpointsDoh) {
+            if (endpoint.ip.size != longitud) continue
+            var igual = true
+            for (i in 0 until longitud) {
+                if (datos[inicio + i] != endpoint.ip[i]) {
+                    igual = false
+                    break
+                }
             }
-            6 -> {
-                if (longitud < 44) return -1
-                val nextHeader = datos[6].toInt() and 0xFF
-                if (nextHeader != 6 && nextHeader != 17) return -1
-                PaqueteRed.u16(datos, 42)
-            }
-            else -> -1
+            if (igual) return true
         }
+        return false
     }
 
     private fun procesarDns(udp: PaqueteRed.Udp) {
@@ -764,34 +796,43 @@ class ServicioBloqueo : VpnService() {
     }
 
     private fun consultarDnsNormal(pregunta: ByteArray): ByteArray? {
-        val servidores = linkedSetOf(Ajustes.dns(this), "1.1.1.1", "8.8.8.8")
-        for (texto in servidores) {
+        val principal = Ajustes.dns(this)
+        consultarServidorDns(principal, pregunta)?.let { return it }
+        if (principal != "1.1.1.1") {
+            consultarServidorDns("1.1.1.1", pregunta)?.let { return it }
+        }
+        if (principal != "8.8.8.8") {
+            consultarServidorDns("8.8.8.8", pregunta)?.let { return it }
+        }
+        return null
+    }
+
+    private fun consultarServidorDns(texto: String, pregunta: ByteArray): ByteArray? {
+        try {
+            val servidor = InetAddress.getByName(texto)
+            val socket = DatagramSocket()
             try {
-                val servidor = InetAddress.getByName(texto)
-                val socket = DatagramSocket()
+                if (!protect(socket)) return null
                 try {
-                    if (!protect(socket)) continue
-                    try {
-                        redFisica?.bindSocket(socket)
-                    } catch (e: Exception) {
-                        // Se usa la red por defecto.
-                    }
-                    socket.soTimeout = TIEMPO_DNS_MS
-                    val paquete = DatagramPacket(pregunta, pregunta.size, servidor, PUERTO_DNS)
-                    socket.send(paquete)
-                    val buffer = ByteArray(MAX_DNS)
-                    val respuestaPaquete = DatagramPacket(buffer, buffer.size)
-                    socket.receive(respuestaPaquete)
-                    val respuesta = buffer.copyOfRange(0, respuestaPaquete.length)
-                    if (!PaqueteDns.respuestaTruncada(respuesta)) return respuesta
-                    val completa = consultarDnsTcp(pregunta, servidor)
-                    if (completa != null) return completa
-                } finally {
-                    socket.close()
+                    redFisica?.bindSocket(socket)
+                } catch (e: Exception) {
+                    // Se usa la red por defecto.
                 }
-            } catch (e: Exception) {
-                // Probar el siguiente servidor.
+                socket.soTimeout = TIEMPO_DNS_MS
+                val paquete = DatagramPacket(pregunta, pregunta.size, servidor, PUERTO_DNS)
+                socket.send(paquete)
+                val buffer = bufferDns.get() ?: ByteArray(MAX_DNS)
+                val respuestaPaquete = DatagramPacket(buffer, buffer.size)
+                socket.receive(respuestaPaquete)
+                val respuesta = buffer.copyOfRange(0, respuestaPaquete.length)
+                if (!PaqueteDns.respuestaTruncada(respuesta)) return respuesta
+                val completa = consultarDnsTcp(pregunta, servidor)
+                if (completa != null) return completa
+            } finally {
+                socket.close()
             }
+        } catch (e: Exception) {
+            // Probar el siguiente servidor.
         }
         return null
     }
@@ -871,6 +912,7 @@ class ServicioBloqueo : VpnService() {
     }
 
     private fun aplicarRedSubyacente() {
+        ClienteDot.limpiar()
         try {
             val red = redFisica
             setUnderlyingNetworks(if (red != null) arrayOf(red) else null)
@@ -930,7 +972,9 @@ class ServicioBloqueo : VpnService() {
         }
     }
 
+    @Synchronized
     private fun detenidoLimpio() {
+        if (!activo) return
         activo = false
         Estado.activo = false
         Estado.pausado = false
@@ -940,19 +984,17 @@ class ServicioBloqueo : VpnService() {
         manejador.removeCallbacks(autoActualizador)
         manejador.removeCallbacks(reanudarPausa)
         hilo = null
+        ClienteDot.limpiar()
         CacheDns.guardarCache(this)
+        ultimaNotifConsultas = -1L
+        ultimaNotifBloqueadas = -1L
+        ultimaNotifPausado = false
         try {
             salida?.close()
         } catch (e: Exception) {
             // nada
         }
         salida = null
-        try {
-            ejecutor?.shutdownNow()
-        } catch (e: Exception) {
-            // nada
-        }
-        ejecutor = null
         try {
             tun?.close()
         } catch (e: Exception) {
@@ -978,7 +1020,6 @@ class ServicioBloqueo : VpnService() {
         solicitado = false
         Ajustes.reanudar(this)
         manejador.removeCallbacks(reanudarPausa)
-        CacheDns.guardarCache(this)
         if (activo) {
             detenidoLimpio()
         } else if (notificacion) {
@@ -990,8 +1031,8 @@ class ServicioBloqueo : VpnService() {
     override fun onDestroy() {
         super.onDestroy()
         detener(false)
+        ClienteDot.limpiar()
         trabajador.shutdown()
-        ejecutor?.shutdownNow()
         dnsPool.shutdownNow()
         descargas.shutdownNow()
         cargas.shutdownNow()
@@ -999,25 +1040,29 @@ class ServicioBloqueo : VpnService() {
         manejador.removeCallbacks(autoActualizador)
     }
 
-    private fun esIpGoogleYoutube(ip: ByteArray?): Boolean {
-        if (ip == null) return false
+    private fun esIpGoogleYoutube(datos: ByteArray, inicio: Int, longitud: Int): Boolean {
         for ((red, prefijo) in rangosIpProtegidos) {
-            if (red.size != ip.size) continue
-            if (coincidePrefijoIp(ip, red, prefijo)) return true
+            if (red.size != longitud) continue
+            if (coincidePrefijoIp(datos, inicio, red, prefijo)) return true
         }
         return false
     }
 
-    private fun coincidePrefijoIp(ip: ByteArray, red: ByteArray, prefijo: Int): Boolean {
+    private fun coincidePrefijoIp(
+        datos: ByteArray,
+        inicio: Int,
+        red: ByteArray,
+        prefijo: Int
+    ): Boolean {
         val bytesCompletos = prefijo / 8
         for (i in 0 until bytesCompletos) {
-            if (ip[i] != red[i]) return false
+            if (datos[inicio + i] != red[i]) return false
         }
         val bitsRestantes = prefijo % 8
         if (bitsRestantes == 0) return true
-        if (bytesCompletos >= ip.size) return true
+        if (bytesCompletos >= red.size) return true
         val mascara = (0xFF shl (8 - bitsRestantes)) and 0xFF
-        return (ip[bytesCompletos].toInt() and mascara) ==
+        return (datos[inicio + bytesCompletos].toInt() and mascara) ==
             (red[bytesCompletos].toInt() and mascara)
     }
 }

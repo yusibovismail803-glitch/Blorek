@@ -2,6 +2,7 @@ package com.ejemplo.blorek
 
 import android.content.Context
 import java.io.File
+import java.util.concurrent.ConcurrentHashMap
 
 object MotorBloqueo {
 
@@ -11,6 +12,9 @@ object MotorBloqueo {
     @Volatile private var blanca: Set<String> = emptySet()
     @Volatile private var totalCargados = 0
     @Volatile private var cargado = false
+    @Volatile private var versionReglas = 0
+    private val cacheDecisiones = ConcurrentHashMap<String, Boolean>()
+    private const val MAX_CACHE_DECISIONES = 2048
     private val separador = Regex("\\s+")
 
     private val integrados: Set<String> = setOf(
@@ -206,6 +210,8 @@ object MotorBloqueo {
         val prefs = Ajustes.prefs(contexto)
         blanca = normalizar(prefs.getStringSet(Ajustes.CLAVE_BLANCA, emptySet()))
         negra = normalizar(prefs.getStringSet(Ajustes.CLAVE_NEGRA, emptySet()))
+        versionReglas++
+        cacheDecisiones.clear()
     }
 
     private fun normalizar(origen: Set<String>?): Set<String> {
@@ -261,38 +267,53 @@ object MotorBloqueo {
     fun estaBloqueado(host: String): Boolean {
         val h = normalizarHost(host)
         if (h.isEmpty()) return false
-        if (esProtegido(h)) return false
-        if (enBlanca(h)) return false
-        if (enNegra(h)) return true
+        cacheDecisiones[h]?.let { return it }
+        val version = versionReglas
+        val resultado = decidir(h)
+        if (version == versionReglas) {
+            if (cacheDecisiones.size >= MAX_CACHE_DECISIONES) cacheDecisiones.clear()
+            cacheDecisiones[h] = resultado
+        }
+        return resultado
+    }
+
+    private fun decidir(h: String): Boolean {
+        if (esProtegidoNormalizado(h)) return false
+        if (coincide(h, blanca)) return false
+        if (coincide(h, negra)) return true
         if (coincide(h, excepciones)) return false
-        return coincide(h)
+        return coincide(h, dominios)
     }
 
     fun enBlanca(host: String): Boolean {
         val h = normalizarHost(host)
-        val lista = blanca
-        return lista.isNotEmpty() && coincide(h, lista)
+        return h.isNotEmpty() && coincide(h, blanca)
     }
 
     fun esProtegido(host: String): Boolean {
         val h = normalizarHost(host)
-        if (h.isEmpty()) return false
+        return h.isNotEmpty() && esProtegidoNormalizado(h)
+    }
+
+    private fun esProtegidoNormalizado(h: String): Boolean {
         if (h == "google" || h.startsWith("google.") || h.contains(".google.")) return true
-        for (dominio in dominiosProtegidos) {
-            if (h == dominio || h.endsWith(".$dominio")) return true
+        if (dominiosProtegidos.contains(h)) return true
+        var punto = h.indexOf('.')
+        while (punto >= 0) {
+            if (dominiosProtegidos.contains(h.substring(punto + 1))) return true
+            punto = h.indexOf('.', punto + 1)
         }
         return false
     }
 
     fun enNegra(host: String): Boolean {
         val h = normalizarHost(host)
-        val lista = negra
-        return lista.isNotEmpty() && coincide(h, lista)
+        return h.isNotEmpty() && coincide(h, negra)
     }
 
     fun coincide(host: String): Boolean {
         val h = normalizarHost(host)
-        return coincide(h, dominios)
+        return h.isNotEmpty() && coincide(h, dominios)
     }
 
     private fun normalizarHost(host: String): String =

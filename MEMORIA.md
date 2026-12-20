@@ -143,3 +143,19 @@ Paquete `com.ejemplo.blorek` (vuelto al original el 20/12/2026), minSdk 24, targ
   de v1.0.4 y el paquete `com.ejemplo.blorek`.
 - Orion #5068 (20/12/2026): a petición del usuario se cerró la issue «App Update - Blorek
   (Android)» como `not planned`; borrarla no es posible con permisos de lectura.
+- Preferencia del usuario (20/12/2026): suele escribir por dictado de voz; puede haber
+  errores/typos o cifras imprecisas de memoria. Interpretar por contexto y no corregir de más.
+- Optimización 1.0.5 (20/12/2026): `ClienteDot` reutiliza hasta 4 conexiones DoT/TLS
+  persistentes (se limpian al cambiar de red o parar); pool DNS baja de 8 a 4 hilos y se
+  elimina un executor de 4 hilos sin uso; `procesarPaquete` lee cabeceras IP/puerto sin
+  copiar IP y solo crea objetos UDP/TCP para DNS; `BloqueadorIp.coincidir` admite offset;
+  buffer UDP reciclado por hilo; decisiones de `MotorBloqueo` en caché de 2048 entradas
+  invalidada al recargar reglas; notificación cada 5 min y solo si cambian los contadores;
+  `cargarConfiguracion()` sale del hilo principal; el servicio se detiene con `stopSelf()`
+  al apagarse/fallar; se quitó el doble guardado de caché al detener.
+- Ajustes 1.0.5 (20/12/2026): en «О приложении» dos botones nuevos: «Другие проекты
+  разработчика» → `github.com/yusibovismail803-glitch?tab=repositories` y «Поставить
+  звезду на GitHub» → `github.com/yusibovismail803-glitch/Blorek`; textos en los 8 locales.
+- Publicación 1.0.5 (20/12/2026): compilación correcta (4m22s y 2m04s incremental, APK debug
+  `com.ejemplo.blorek` v1.0.5, `versionCode = 5`, 1,243,481 bytes, SHA-256
+  `23caafe8...`).

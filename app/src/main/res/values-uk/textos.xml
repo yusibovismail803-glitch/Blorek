@@ -138,4 +138,7 @@
 
     <string name="notif_stats">%1$d запитів · %2$d заблоковано</string>
     <string name="toast_apps_guardadas">Застосунки поза VPN оновлено</string>
+    <string name="otros_proyectos">Інші проєкти розробника</string>
+    <string name="estrella_github">Поставити зірку на GitHub</string>
+    <string name="enlace_error">Не вдалося відкрити посилання</string>
 </resources>

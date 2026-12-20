@@ -198,4 +198,7 @@
     <string name="widget_btn_apagar">Выключить</string>
     <string name="tile_activo">Blorek: активно</string>
     <string name="tile_inactivo">Blorek: неактивно</string>
+    <string name="otros_proyectos">Другие проекты разработчика</string>
+    <string name="estrella_github">Поставить звезду на GitHub</string>
+    <string name="enlace_error">Не удалось открыть ссылку</string>
 </resources>

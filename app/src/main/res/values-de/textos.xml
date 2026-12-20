@@ -138,4 +138,7 @@
 
     <string name="notif_stats">%1$d Anfragen · %2$d blockiert</string>
     <string name="toast_apps_guardadas">Apps außerhalb des VPN aktualisiert</string>
+    <string name="otros_proyectos">Weitere Projekte des Entwicklers</string>
+    <string name="estrella_github">Auf GitHub einen Stern geben</string>
+    <string name="enlace_error">Link konnte nicht geöffnet werden</string>
 </resources>

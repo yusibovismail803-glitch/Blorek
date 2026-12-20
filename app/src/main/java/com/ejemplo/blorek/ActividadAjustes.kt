@@ -5,6 +5,7 @@ import android.app.AlertDialog
 import android.content.Context
 import android.content.Intent
 import android.content.res.ColorStateList
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.util.TypedValue
@@ -31,6 +32,8 @@ import java.io.InputStreamReader
 class ActividadAjustes : Activity() {
 
     companion object {
+        private const val URL_PROYECTOS = "https://github.com/yusibovismail803-glitch?tab=repositories"
+        private const val URL_REPO = "https://github.com/yusibovismail803-glitch/Blorek"
     }
 
     private lateinit var grupoTema: RadioGroup
@@ -59,6 +62,8 @@ class ActividadAjustes : Activity() {
     private lateinit var checkAutoUpdateWifi: CheckBox
     private lateinit var checkAutoUpdateCharging: CheckBox
     private lateinit var selectorAutoUpdateInterval: Spinner
+    private lateinit var botonOtrosProyectos: Button
+    private lateinit var botonEstrellaGithub: Button
 
     private val opcionesDns = listOf(
         "Cloudflare · 1.1.1.1" to "1.1.1.1",
@@ -130,6 +135,8 @@ class ActividadAjustes : Activity() {
         checkAutoUpdateWifi = findViewById(R.id.checkAutoUpdateWifi)
         checkAutoUpdateCharging = findViewById(R.id.checkAutoUpdateCharging)
         selectorAutoUpdateInterval = findViewById(R.id.selectorAutoUpdateInterval)
+        botonOtrosProyectos = findViewById(R.id.botonOtrosProyectos)
+        botonEstrellaGithub = findViewById(R.id.botonEstrellaGithub)
     }
 
     private fun configurarApariencia() {
@@ -404,5 +411,15 @@ class ActividadAjustes : Activity() {
             "1.0.0"
         }
         textoAcerca.text = getString(R.string.acerca_texto, version)
+        botonOtrosProyectos.setOnClickListener { abrirEnlace(URL_PROYECTOS) }
+        botonEstrellaGithub.setOnClickListener { abrirEnlace(URL_REPO) }
+    }
+
+    private fun abrirEnlace(url: String) {
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+        } catch (e: Exception) {
+            Toast.makeText(this, R.string.enlace_error, Toast.LENGTH_SHORT).show()
+        }
     }
 }

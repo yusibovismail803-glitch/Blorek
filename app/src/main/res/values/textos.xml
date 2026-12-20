@@ -197,4 +197,7 @@
     <string name="widget_btn_apagar">Turn off</string>
     <string name="tile_activo">Blorek: active</string>
     <string name="tile_inactivo">Blorek: inactive</string>
+    <string name="otros_proyectos">Other projects by the developer</string>
+    <string name="estrella_github">Star Blorek on GitHub</string>
+    <string name="enlace_error">Could not open the link</string>
 </resources>

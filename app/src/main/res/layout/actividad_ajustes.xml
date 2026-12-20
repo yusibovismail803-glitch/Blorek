@@ -521,6 +521,30 @@
                 android:textSize="13sp" />
 
             <Button
+                android:id="@+id/botonOtrosProyectos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/fondo_boton_contorno"
+                android:minHeight="44dp"
+                android:text="@string/otros_proyectos"
+                android:textAllCaps="false"
+                android:textColor="?attr/blorekAcento"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/botonEstrellaGithub"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/fondo_boton_contorno"
+                android:minHeight="44dp"
+                android:text="@string/estrella_github"
+                android:textAllCaps="false"
+                android:textColor="?attr/blorekAcento"
+                android:textSize="14sp" />
+
+            <Button
                 android:id="@+id/botonLicencias"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

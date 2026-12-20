@@ -39,27 +39,29 @@ object BloqueadorIp {
 
     fun coincidir(ipDestino: ByteArray?): Boolean {
         if (ipDestino == null) return false
-        return coincideAlguno(ipDestino, rangos)
+        return coincidir(ipDestino, 0, ipDestino.size)
     }
 
-    private fun coincideAlguno(ipDestino: ByteArray, lista: List<Cidr>): Boolean {
+    fun coincidir(ipDestino: ByteArray, inicio: Int, longitud: Int): Boolean {
+        if (inicio < 0 || longitud <= 0 || inicio + longitud > ipDestino.size) return false
+        val lista = rangos
         for (rango in lista) {
-            if (rango.red.size != ipDestino.size) continue
-            if (coincidePrefijo(ipDestino, rango.red, rango.prefijo)) return true
+            if (rango.red.size != longitud) continue
+            if (coincidePrefijo(ipDestino, inicio, rango.red, rango.prefijo)) return true
         }
         return false
     }
 
-    private fun coincidePrefijo(ip: ByteArray, red: ByteArray, prefijo: Int): Boolean {
+    private fun coincidePrefijo(ip: ByteArray, inicio: Int, red: ByteArray, prefijo: Int): Boolean {
         val bytesCompletos = prefijo / 8
         for (i in 0 until bytesCompletos) {
-            if (ip[i] != red[i]) return false
+            if (ip[inicio + i] != red[i]) return false
         }
         val bitsRestantes = prefijo % 8
         if (bitsRestantes == 0) return true
-        if (bytesCompletos >= ip.size) return true
+        if (bytesCompletos >= red.size) return true
         val mascara = (0xFF shl (8 - bitsRestantes)) and 0xFF
-        return (ip[bytesCompletos].toInt() and mascara) ==
+        return (ip[inicio + bytesCompletos].toInt() and mascara) ==
             (red[bytesCompletos].toInt() and mascara)
     }
 
