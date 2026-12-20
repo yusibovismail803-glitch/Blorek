@@ -137,3 +137,7 @@ Paquete `com.ejemplo.blorek` (vuelto al original el 20/12/2026), minSdk 24, targ
   reintenta cada 60 s en vez de quedar desactivado para siempre, y el servicio vigila cambios
   de red (`NetworkCallback` + `setUnderlyingNetworks`). `TIEMPO_DNS_MS` baja a 2,5 s.
   Sin compilar en este turno.
+- Publicación 1.0.4 (20/12/2026): compilación correcta (4m15s, APK debug
+  `com.ejemplo.blorek` v1.0.4, 1,137,453 bytes); commit `5b3da7b`, tag `v1.0.4`, release
+  GitHub con assets `Blorek.1.0.4.apk`. Actualizada la issue #5068 de Orion con el payload
+  de v1.0.4 y el paquete `com.ejemplo.blorek`.
