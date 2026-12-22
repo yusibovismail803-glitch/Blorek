@@ -185,3 +185,4 @@ Paquete `com.ejemplo.blorek` (vuelto al original el 20/12/2026), minSdk 24, targ
   настройки, основная кнопка в этом режиме всегда «Открыть Private DNS». Удалены неиспользуемые
   строки `desc_dns_dot`/`dot_dns_*`. Без компиляции; версия 1.0.5.
 - Сборка 1.0.5 (21/12/2026): восстановлен главный экран (`ActividadPrincipal` и layout) после потери части кода; сборка успешна, APK debug `app/build/outputs/apk/debug/app-debug.apk`, 1 367 000 байт, SHA-256 `7dbd3d69...`; версия 1.0.5, без публикации.
+- Publicación 1.0.6 (22/12/2026): compilación correcta (1m59s), APK debug `com.ejemplo.blorek` v1.0.6, `versionCode = 6`, 1 192 899 bytes, SHA-256 `bd631968...`; commit `8ee1a6f`, tag `v1.0.6`, release GitHub «Blorek 1.0.6» с asset `Blorek.1.0.6.apk`, subido a `main`.
