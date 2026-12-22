@@ -160,3 +160,28 @@ Paquete `com.ejemplo.blorek` (vuelto al original el 20/12/2026), minSdk 24, targ
   `com.ejemplo.blorek` v1.0.5, `versionCode = 5`, 1,243,481 bytes, SHA-256
   `23caafe8...`). Commit `09e2db0`, tag `v1.0.5`, release GitHub con asset
   `Blorek.1.0.5.apk`, subido a `main`.
+- Расписание (21/12/2026), a petición del usuario y sin publicar versión: nueva tarjeta
+  «Расписание» en Ajustes para desactivar el filtrado cada día en un intervalo (incluye
+  cruce de medianoche); claves `horario_activo`/`horario_inicio`/`horario_fin`,
+  `Ajustes.enHorarioSilencio`, estado separado `Estado.horarioSilencio`, comprobación por
+  minuto en el servicio, notificación y estado principal «Пауза по расписанию», textos en
+  los 8 locales. La versión sigue en 1.0.5. Compilación correcta (21/12/2026, 3m15s):
+  `app/build/outputs/apk/debug/app-debug.apk` (1.2 MB, SHA-256 `8df8214a...`); sin publicar.
+- Диагностика (21/12/2026), a petición del usuario y sin publicar versión: nueva pantalla
+  «Диагностика» (`ActividadDiagnostico`, acceso desde inicio y Ajustes) con comprobación
+  real de modo de protección, pausa/расписание, listas de bloqueo, bloqueo de anuncios,
+  red, DoT/Private DNS/DNS UDP y resumen con errores y avisos; textos en los 8 locales.
+  La versión sigue en 1.0.5. Sin compilar en este turno.
+- Исправления по замечаниям (21/12/2026): DNS/DoT — карточка перестроена (сначала DoT-сервер,
+  затем резервный обычный DNS), добавлены понятные описания, строка «сейчас используется»,
+  переключатель `dot_fallback` (по умолчанию включён) и отказ от скрытых резервных
+  1.1.1.1/8.8.8.8; TCP-запросы тоже идут через DoT. Главный экран показывает блокировку
+  IP/DoH/DoT в описании VPN; подписи расширенных блоков уточнены. Процент считается с
+  десятичной и подписан «от запросов», последние блокировки группируются с `×N`.
+  Расписание переформулировано: указано, что в интервале фильтрация выключена. Тексты
+  обновлены в 8 локалях. Без компиляции; версия 1.0.5.
+- Режим DNS (21/12/2026): убран показ «DoT включён для VPN / перейти в VPN» при выборе DNS;
+  при переключении на DNS открывается окно Private DNS с кнопкой перехода в системные
+  настройки, основная кнопка в этом режиме всегда «Открыть Private DNS». Удалены неиспользуемые
+  строки `desc_dns_dot`/`dot_dns_*`. Без компиляции; версия 1.0.5.
+- Сборка 1.0.5 (21/12/2026): восстановлен главный экран (`ActividadPrincipal` и layout) после потери части кода; сборка успешна, APK debug `app/build/outputs/apk/debug/app-debug.apk`, 1 367 000 байт, SHA-256 `7dbd3d69...`; версия 1.0.5, без публикации.

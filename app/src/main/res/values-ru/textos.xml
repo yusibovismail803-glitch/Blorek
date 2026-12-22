@@ -18,12 +18,6 @@
     <string name="modo_root">Root</string>
     <string name="desc_vpn">Локальный VPN без root. Перехватывает DNS-запросы, сверяет их со списками и блокирует рекламу и трекеры. Остальной трафик идёт напрямую.</string>
     <string name="desc_dns">Системный Private DNS (Android 9+). Шифрует и фильтрует DNS для всех приложений. Root не нужен, настройка вручную.</string>
-    <string name="desc_dns_dot">DoT включён для VPN-режима. Чтобы он работал, переключитесь на VPN.</string>
-    <string name="btn_dns_dot">Перейти в VPN</string>
-    <string name="dot_dns_titulo">DoT уже включён</string>
-    <string name="dot_dns_msg">Шифрованный DNS (DoT) включён в Blorek. Он работает в VPN-режиме. Переключиться на VPN и включить защиту?</string>
-    <string name="dot_dns_ir">Переключиться</string>
-    <string name="dot_dns_sistema">Системный DNS</string>
     <string name="desc_root">Меняет /system/etc/hosts через root. Работает даже для приложений в обход VPN. Нужен root; без него останьтесь на VPN.</string>
 
     <string name="consultas">запросов</string>
@@ -48,10 +42,10 @@
 
     <string name="root_si">Root-доступ найден.</string>
     <string name="root_no">Root не найден. Режим VPN работает без него.</string>
-    <string name="dns_servidor">DNS-сервер</string>
+    <string name="dns_servidor">Обычный DNS (резерв)</string>
     <string name="dot_titulo">Шифрованный DNS (DoT)</string>
-    <string name="dot_desc">DNS-запросы шифруются по TLS (порт 853). Если сервер недоступен, используется обычный DNS.</string>
-    <string name="dot_servidor">DoT-сервер</string>
+    <string name="dot_desc">Шифрует DNS через TLS (порт 853). Если TLS недоступен, запросы до 60 секунд идут через обычный DNS — без шифрования (это можно отключить ниже).</string>
+    <string name="dot_servidor">DoT-сервер (шифрованный DNS)</string>
     <string name="listas_sin_descargar">Списки не загружены — нажмите «Обновить списки».</string>
     <string name="listas_error_auto">Не удалось загрузить списки. Проверьте интернет.</string>
 
@@ -89,7 +83,7 @@
 
     <string name="seccion_fuentes">Источники блоклистов</string>
     <string name="seccion_dns">DNS</string>
-    <string name="dns_desc">Вышестоящий сервер для разрешённых запросов.</string>
+    <string name="dns_desc">Обычный DNS без шифрования. Используется, когда DoT выключен, или как резерв при сбое TLS.</string>
 
     <string name="seccion_apps">Приложения вне VPN</string>
     <string name="apps_desc">Выбранные приложения обходят VPN и не фильтруются.</string>
@@ -131,7 +125,7 @@
 
     <!-- Блокировка по IP/CIDR -->
     <string name="ip_blocklist">Блокировать SDK рекламы по IP</string>
-    <string name="ip_blocklist_desc">Блокирует известные адреса рекламных SDK по IP.</string>
+    <string name="ip_blocklist_desc">Направляет IP-адреса рекламных SDK в локальный VPN и отбрасывает соединения. Работает только при активном VPN.</string>
 
     <!-- Кэш DNS -->
     <string name="dns_cache">Кэш DNS</string>
@@ -142,7 +136,7 @@
 
     <!-- Блокировка DoH/DoT -->
     <string name="doh_block">Блокировать известные DoH/DoT</string>
-    <string name="doh_block_desc">Блокировать зашифрованный DNS известных резолверов (Cloudflare, Quad9, AdGuard и др.). Требует активный VPN.</string>
+    <string name="doh_block_desc">Направляет подключения к известным DoH/DoT-серверам (порты 443 и 853) в локальный VPN и блокирует их. Требует активный VPN.</string>
 
     <!-- Режим по приложениям -->
     <string name="mode_per_app">Фильтровать только выбранные приложения</string>
@@ -201,4 +195,68 @@
     <string name="otros_proyectos">Другие проекты разработчика</string>
     <string name="estrella_github">Поставить звезду на GitHub</string>
     <string name="enlace_error">Не удалось открыть ссылку</string>
+    <string name="horario_titulo">Расписание</string>
+    <string name="horario_desc">Каждый день в указанный интервал фильтрация выключена: реклама и трекеры не блокируются. В остальное время защита работает.</string>
+    <string name="horario_activo">Включить расписание</string>
+    <string name="horario_desde">Выключить с</string>
+    <string name="horario_hasta">Выключить до</string>
+    <string name="horario_separador">–</string>
+    <string name="horario_resumen">Фильтрация выключена каждый день: %1$s – %2$s</string>
+    <string name="horario_resumen_off">Расписание выключено</string>
+    <string name="horario_igual">Время начала и конца должно отличаться</string>
+    <string name="estado_pausado_horario">Пауза по расписанию</string>
+    <string name="notif_horario">Фильтрация отключена по расписанию. DNS проходит без блокировки.</string>
+    <string name="btn_horario">Расписание</string>
+    <string name="diagnostico_titulo">Диагностика</string>
+    <string name="diagnostico_subtitulo">Проверка защиты Blorek</string>
+    <string name="diagnostico_btn">Диагностика</string>
+    <string name="diagnostico_repetir">Проверить снова</string>
+    <string name="diagnostico_verificando">Проверяем списки, сеть и DNS-сервер…</string>
+    <string name="diagnostico_resumen_ok">Защита работает</string>
+    <string name="diagnostico_resumen_warn">Есть замечания</string>
+    <string name="diagnostico_resumen_error">Обнаружены проблемы</string>
+    <string name="diagnostico_resumen_checking">Проверка…</string>
+    <string name="diagnostico_resumen_detalle">Проверок: %1$d · ошибок: %2$d · замечаний: %3$d</string>
+    <string name="diagnostico_modo_titulo">Режим защиты</string>
+    <string name="diagnostico_modo_vpn_on">VPN включён</string>
+    <string name="diagnostico_modo_vpn_off">VPN выключен. Включите защиту на главном экране.</string>
+    <string name="diagnostico_modo_root_on">Root-режим включён</string>
+    <string name="diagnostico_modo_root_off">Root-режим выключен. Включите его на главном экране.</string>
+    <string name="diagnostico_modo_dns">Режим DNS использует системный Private DNS</string>
+    <string name="diagnostico_pausa_titulo">Пауза и расписание</string>
+    <string name="diagnostico_pausa_manual">Ручная пауза до %1$s</string>
+    <string name="diagnostico_pausa_manual_sin_hora">Действует ручная пауза</string>
+    <string name="diagnostico_pausa_horario">Фильтрация отключена по расписанию</string>
+    <string name="diagnostico_horario_activo">Расписание: фильтрация выключена %1$s – %2$s</string>
+    <string name="diagnostico_horario_off">Расписание выключено</string>
+    <string name="diagnostico_listas_titulo">Списки блокировки</string>
+    <string name="diagnostico_listas_ok">Загружено доменов: %1$d</string>
+    <string name="diagnostico_listas_sin">Скачанные списки не найдены; используются встроенные правила (%1$d)</string>
+    <string name="diagnostico_bloqueo_titulo">Блокировка рекламы</string>
+    <string name="diagnostico_bloqueo_ok">Рекламный домен блокируется, обычный домен проходит</string>
+    <string name="diagnostico_bloqueo_ads_fail">Домен %1$s не блокируется. Проверьте белый список.</string>
+    <string name="diagnostico_bloqueo_normal_fail">Обычный домен %1$s заблокирован. Проверьте чёрный список.</string>
+    <string name="diagnostico_red_titulo">Подключение к интернету</string>
+    <string name="diagnostico_red_ok">Сеть активна</string>
+    <string name="diagnostico_red_sin_validar">Сеть есть, но доступ в интернет не подтверждён</string>
+    <string name="diagnostico_red_off">Нет подключения к интернету</string>
+    <string name="diagnostico_dns_titulo">DNS-сервер</string>
+    <string name="diagnostico_dot_ok">DoT · %1$s отвечает · %2$d мс</string>
+    <string name="diagnostico_dot_fail">DoT · %1$s не отвечает: %2$s</string>
+    <string name="diagnostico_dns_ok">DNS %1$s отвечает · %2$d мс</string>
+    <string name="diagnostico_dns_fail">DNS %1$s не отвечает: %2$s</string>
+    <string name="diagnostico_dns_privado_ok">Системный Private DNS: %1$s</string>
+    <string name="diagnostico_dns_privado_auto">Системный Private DNS: автоматически</string>
+    <string name="diagnostico_dns_privado_off">Системный Private DNS выключен</string>
+    <string name="diagnostico_dns_privado_unknown">Не удалось проверить системный Private DNS</string>
+    <string name="diagnostico_dns_omitido">Проверка пропущена: нет сети</string>
+    <string name="diagnostico_fallo_tiempo">таймаут</string>
+    <string name="diagnostico_fallo_red">ошибка сети</string>
+    <string name="desc_vpn_extra">Локальный VPN без root. Перехватывает DNS-запросы, сверяет их со списками и блокирует рекламу и трекеры. Включённые блокировки по IP и DoH/DoT также направляют соответствующие соединения через VPN; остальной трафик идёт напрямую.</string>
+    <string name="dot_fallback">При сбое DoT разрешать обычный DNS</string>
+    <string name="dot_fallback_desc">Если выключено, при недоступности TLS DNS-запросы временно блокируются, а не отправляются без шифрования.</string>
+    <string name="dns_resumen_plain">Сейчас: обычный DNS %1$s, без шифрования.</string>
+    <string name="dns_resumen_dot">Сейчас: шифрованный DoT %1$s. Резерв при сбое TLS: обычный DNS %2$s (без шифрования).</string>
+    <string name="dns_resumen_dot_sin_reserva">Сейчас: шифрованный DoT %1$s. При сбое TLS обычный DNS не используется.</string>
+    <string name="porcentaje_bloqueadas">%1$s от запросов</string>
 </resources>

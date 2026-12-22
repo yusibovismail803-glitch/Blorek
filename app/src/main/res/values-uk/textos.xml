@@ -18,12 +18,6 @@
     <string name="modo_root">Root</string>
     <string name="desc_vpn">Локальний VPN без root. Перехоплює DNS-запити, звіряє їх зі списками та блокує рекламу й трекери. Інший трафік іде напряму.</string>
     <string name="desc_dns">Системний Private DNS (Android 9+). Шифрує й фільтрує DNS для всіх застосунків. Root не потрібен, налаштування вручну.</string>
-    <string name="desc_dns_dot">DoT увімкнено для VPN-режиму. Щоб він працював, перейдіть на VPN.</string>
-    <string name="btn_dns_dot">Перейти на VPN</string>
-    <string name="dot_dns_titulo">DoT уже ввімкнено</string>
-    <string name="dot_dns_msg">Шифрований DNS (DoT) увімкнено в Blorek. Він працює у VPN-режимі. Перейти на VPN і ввімкнути захист?</string>
-    <string name="dot_dns_ir">Перейти</string>
-    <string name="dot_dns_sistema">Системний DNS</string>
     <string name="desc_root">Змінює /system/etc/hosts через root. Працює навіть для застосунків в обхід VPN. Потрібен root; без нього залиштеся на VPN.</string>
 
     <string name="consultas">запитів</string>
@@ -48,10 +42,10 @@
 
     <string name="root_si">Root-доступ знайдено.</string>
     <string name="root_no">Root не знайдено. Режим VPN працює без нього.</string>
-    <string name="dns_servidor">DNS-сервер</string>
+    <string name="dns_servidor">Звичайний DNS (резерв)</string>
     <string name="dot_titulo">Шифрований DNS (DoT)</string>
-    <string name="dot_desc">DNS-запити шифруються через TLS (порт 853). Якщо сервер недоступний, використовується звичайний DNS.</string>
-    <string name="dot_servidor">DoT-сервер</string>
+    <string name="dot_desc">Шифрує DNS через TLS (порт 853). Якщо TLS недоступний, запити до 60 секунд ідуть через звичайний DNS без шифрування (це можна вимкнути нижче).</string>
+    <string name="dot_servidor">DoT-сервер (шифрований DNS)</string>
     <string name="listas_sin_descargar">Списки не завантажені — натисніть «Оновити списки».</string>
     <string name="listas_error_auto">Не вдалося завантажити списки. Перевірте інтернет.</string>
 
@@ -118,7 +112,7 @@
     <string name="fuente_extra_desc">StevenBlack hosts: ще рекламні домени.</string>
 
     <string name="seccion_dns">DNS</string>
-    <string name="dns_desc">Сервер для дозволених запитів.</string>
+    <string name="dns_desc">Звичайний DNS без шифрування. Використовується, коли DoT вимкнено, або як резерв при збої TLS.</string>
 
     <string name="seccion_apps">Застосунки поза VPN</string>
     <string name="apps_desc">Вибрані застосунки обходять VPN і не фільтруються.</string>
@@ -141,4 +135,70 @@
     <string name="otros_proyectos">Інші проєкти розробника</string>
     <string name="estrella_github">Поставити зірку на GitHub</string>
     <string name="enlace_error">Не вдалося відкрити посилання</string>
+    <string name="horario_titulo">Розклад</string>
+    <string name="horario_desc">Щодня в цей інтервал фільтрація вимкнена: реклама й трекери не блокуються. В решту часу захист працює.</string>
+    <string name="horario_activo">Увімкнути розклад</string>
+    <string name="horario_desde">Вимкнути з</string>
+    <string name="horario_hasta">Вимкнути до</string>
+    <string name="horario_separador">–</string>
+    <string name="horario_resumen">Фільтрація вимкнена щодня: %1$s – %2$s</string>
+    <string name="horario_resumen_off">Розклад вимкнено</string>
+    <string name="horario_igual">Час початку й кінця має відрізнятися</string>
+    <string name="estado_pausado_horario">Пауза за розкладом</string>
+    <string name="notif_horario">Фільтрація вимкнена за розкладом. DNS проходить без блокування.</string>
+    <string name="btn_horario">Розклад</string>
+    <string name="diagnostico_titulo">Діагностика</string>
+    <string name="diagnostico_subtitulo">Перевірка захисту Blorek</string>
+    <string name="diagnostico_btn">Діагностика</string>
+    <string name="diagnostico_repetir">Перевірити знову</string>
+    <string name="diagnostico_verificando">Перевіряємо списки, мережу та DNS-сервер…</string>
+    <string name="diagnostico_resumen_ok">Захист працює</string>
+    <string name="diagnostico_resumen_warn">Є зауваження</string>
+    <string name="diagnostico_resumen_error">Виявлено проблеми</string>
+    <string name="diagnostico_resumen_checking">Перевірка…</string>
+    <string name="diagnostico_resumen_detalle">Перевірок: %1$d · помилок: %2$d · зауважень: %3$d</string>
+    <string name="diagnostico_modo_titulo">Режим захисту</string>
+    <string name="diagnostico_modo_vpn_on">VPN увімкнено</string>
+    <string name="diagnostico_modo_vpn_off">VPN вимкнено. Увімкніть захист на головному екрані.</string>
+    <string name="diagnostico_modo_root_on">Root-режим увімкнено</string>
+    <string name="diagnostico_modo_root_off">Root-режим вимкнено. Увімкніть його на головному екрані.</string>
+    <string name="diagnostico_modo_dns">Режим DNS використовує системний Private DNS</string>
+    <string name="diagnostico_pausa_titulo">Пауза та розклад</string>
+    <string name="diagnostico_pausa_manual">Ручна пауза до %1$s</string>
+    <string name="diagnostico_pausa_manual_sin_hora">Діє ручна пауза</string>
+    <string name="diagnostico_pausa_horario">Фільтрацію вимкнено за розкладом</string>
+    <string name="diagnostico_horario_activo">Розклад: фільтрація вимкнена %1$s – %2$s</string>
+    <string name="diagnostico_horario_off">Розклад вимкнено</string>
+    <string name="diagnostico_listas_titulo">Списки блокування</string>
+    <string name="diagnostico_listas_ok">Завантажено доменів: %1$d</string>
+    <string name="diagnostico_listas_sin">Завантажені списки не знайдено; використовуються вбудовані правила (%1$d)</string>
+    <string name="diagnostico_bloqueo_titulo">Блокування реклами</string>
+    <string name="diagnostico_bloqueo_ok">Рекламний домен блокується, звичайний домен проходить</string>
+    <string name="diagnostico_bloqueo_ads_fail">Домен %1$s не блокується. Перевірте білий список.</string>
+    <string name="diagnostico_bloqueo_normal_fail">Звичайний домен %1$s заблоковано. Перевірте чорний список.</string>
+    <string name="diagnostico_red_titulo">Підключення до інтернету</string>
+    <string name="diagnostico_red_ok">Мережа активна</string>
+    <string name="diagnostico_red_sin_validar">Мережа є, але доступ до інтернету не підтверджено</string>
+    <string name="diagnostico_red_off">Немає підключення до інтернету</string>
+    <string name="diagnostico_dns_titulo">DNS-сервер</string>
+    <string name="diagnostico_dot_ok">DoT · %1$s відповідає · %2$d мс</string>
+    <string name="diagnostico_dot_fail">DoT · %1$s не відповідає: %2$s</string>
+    <string name="diagnostico_dns_ok">DNS %1$s відповідає · %2$d мс</string>
+    <string name="diagnostico_dns_fail">DNS %1$s не відповідає: %2$s</string>
+    <string name="diagnostico_dns_privado_ok">Системний Private DNS: %1$s</string>
+    <string name="diagnostico_dns_privado_auto">Системний Private DNS: автоматично</string>
+    <string name="diagnostico_dns_privado_off">Системний Private DNS вимкнено</string>
+    <string name="diagnostico_dns_privado_unknown">Не вдалося перевірити системний Private DNS</string>
+    <string name="diagnostico_dns_omitido">Перевірку пропущено: немає мережі</string>
+    <string name="diagnostico_fallo_tiempo">тайм-аут</string>
+    <string name="diagnostico_fallo_red">помилка мережі</string>
+    <string name="desc_vpn_extra">Локальний VPN без root. Перехоплює DNS-запити, звіряє їх зі списками та блокує рекламу й трекери. Увімкнені блокування за IP і DoH/DoT також спрямовують відповідні з’єднання через VPN; інший трафік іде напряму.</string>
+    <string name="dot_fallback">Дозволяти звичайний DNS при збої DoT</string>
+    <string name="dot_fallback_desc">Якщо вимкнено, DNS-запити тимчасово блокуються, а не надсилаються без шифрування, коли TLS недоступний.</string>
+    <string name="dns_resumen_plain">Зараз: звичайний DNS %1$s, без шифрування.</string>
+    <string name="dns_resumen_dot">Зараз: шифрований DoT %1$s. Резерв при збої TLS: звичайний DNS %2$s (без шифрування).</string>
+    <string name="dns_resumen_dot_sin_reserva">Зараз: шифрований DoT %1$s. При збої TLS звичайний DNS не використовується.</string>
+    <string name="ip_blocklist_desc">Спрямовує IP-адреси рекламних SDK у локальний VPN і відкидає з’єднання. Працює лише при активному VPN.</string>
+    <string name="doh_block_desc">Спрямовує з’єднання до відомих DoH/DoT-серверів (порти 443 і 853) у локальний VPN і блокує їх. Потрібен активний VPN.</string>
+    <string name="porcentaje_bloqueadas">%1$s запитів</string>
 </resources>

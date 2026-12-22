@@ -34,6 +34,7 @@ class ServicioBloqueo : VpnService() {
         const val ACCION_RECARGAR = "com.ejemplo.blorek.accion.RECARGAR"
         const val ACCION_PAUSAR = "com.ejemplo.blorek.accion.PAUSAR"
         const val ACCION_REANUDAR = "com.ejemplo.blorek.accion.REANUDAR"
+        const val ACCION_REVISAR_HORARIO = "com.ejemplo.blorek.accion.REVISAR_HORARIO"
 
         private const val ETIQUETA = "Blorek"
         private const val IP_LOCAL = "10.101.0.2"
@@ -123,6 +124,7 @@ class ServicioBloqueo : VpnService() {
     private var ultimaNotifConsultas = -1L
     private var ultimaNotifBloqueadas = -1L
     private var ultimaNotifPausado = false
+    private var ultimaNotifPorHorario = false
     private data class SesionTcp(
         val clienteIp: ByteArray,
         val clientePuerto: Int,
@@ -174,6 +176,26 @@ class ServicioBloqueo : VpnService() {
         actualizarNotificacion()
     }
 
+    private val comprobarHorario = object : Runnable {
+        override fun run() {
+            if (!activo) return
+            val silencio = Ajustes.enHorarioSilencio(this@ServicioBloqueo)
+            if (silencio != Estado.horarioSilencio) {
+                Estado.horarioSilencio = silencio
+                actualizarNotificacion()
+            }
+            programarComprobarHorario()
+        }
+    }
+
+    private fun programarComprobarHorario() {
+        manejador.removeCallbacks(comprobarHorario)
+        if (!activo) return
+        val ahora = System.currentTimeMillis()
+        val espera = 60_000L - (ahora % 60_000L) + 250L
+        manejador.postDelayed(comprobarHorario, espera)
+    }
+
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         when (intent?.action) {
             ACCION_PARAR -> {
@@ -198,6 +220,16 @@ class ServicioBloqueo : VpnService() {
                 manejador.removeCallbacks(reanudarPausa)
                 actualizarNotificacion()
                 return START_STICKY
+            }
+            ACCION_REVISAR_HORARIO -> {
+                if (activo) {
+                    Estado.horarioSilencio = Ajustes.enHorarioSilencio(this)
+                    actualizarNotificacion()
+                    programarComprobarHorario()
+                    return START_STICKY
+                }
+                stopSelf()
+                return START_NOT_STICKY
             }
             ACCION_RECARGAR -> {
                 trabajador.execute {
@@ -254,6 +286,7 @@ class ServicioBloqueo : VpnService() {
         if (!solicitado) return
         Estado.reiniciarContadores()
         Estado.pausado = Ajustes.estaPausado(this)
+        Estado.horarioSilencio = Ajustes.enHorarioSilencio(this)
         Estado.pausaHasta = Ajustes.pausaHasta(this)
         dotReintentarEn = 0L
         redFisica = try {
@@ -370,6 +403,7 @@ class ServicioBloqueo : VpnService() {
         ultimaNotifConsultas = -1L
         ultimaNotifBloqueadas = -1L
         ultimaNotifPausado = false
+        ultimaNotifPorHorario = false
         activo = true
         Estado.activo = true
         Estado.ultimoError = null
@@ -390,6 +424,7 @@ class ServicioBloqueo : VpnService() {
             val restante = (Estado.pausaHasta - System.currentTimeMillis()).coerceAtLeast(1_000L)
             manejador.postDelayed(reanudarPausa, restante)
         }
+        programarComprobarHorario()
     }
 
     private fun actualizarListasSiToca() {
@@ -469,16 +504,18 @@ class ServicioBloqueo : VpnService() {
     }
 
     private fun notificacion(): android.app.Notification {
-        val texto = if (Estado.pausado) {
-            getString(R.string.notif_pausada)
-        } else {
-            getString(
+        val pausado = Estado.pausado || Estado.horarioSilencio
+        val porHorario = Estado.horarioSilencio && !Estado.pausado
+        val texto = when {
+            Estado.pausado -> getString(R.string.notif_pausada)
+            Estado.horarioSilencio -> getString(R.string.notif_horario)
+            else -> getString(
                 R.string.notif_stats,
                 Estado.consultas.get(),
                 Estado.bloqueadas.get()
             )
         }
-        return Notificaciones.activa(this, texto, Estado.pausado)
+        return Notificaciones.activa(this, texto, pausado, porHorario)
     }
 
     @Synchronized
@@ -486,10 +523,12 @@ class ServicioBloqueo : VpnService() {
         if (!activo) return
         val consultas = Estado.consultas.get()
         val bloqueadas = Estado.bloqueadas.get()
-        val pausado = Estado.pausado
+        val pausado = Estado.pausado || Estado.horarioSilencio
+        val porHorario = Estado.horarioSilencio && !Estado.pausado
         if (consultas == ultimaNotifConsultas &&
             bloqueadas == ultimaNotifBloqueadas &&
-            pausado == ultimaNotifPausado
+            pausado == ultimaNotifPausado &&
+            porHorario == ultimaNotifPorHorario
         ) {
             return
         }
@@ -499,6 +538,7 @@ class ServicioBloqueo : VpnService() {
             ultimaNotifConsultas = consultas
             ultimaNotifBloqueadas = bloqueadas
             ultimaNotifPausado = pausado
+            ultimaNotifPorHorario = porHorario
         } catch (e: Exception) {
             // nada
         }
@@ -634,6 +674,10 @@ class ServicioBloqueo : VpnService() {
                 return
             }
         }
+        if (Estado.horarioSilencio) {
+            reenviarDns(udp, consulta)
+            return
+        }
 
         if (MotorBloqueo.estaBloqueado(consulta.dominio)) {
             Estado.bloqueadas.incrementAndGet()
@@ -723,8 +767,11 @@ class ServicioBloqueo : VpnService() {
                 manejador.removeCallbacks(reanudarPausa)
                 manejador.post { actualizarNotificacion() }
             } else {
-                return consultarDnsNormal(pregunta) ?: PaqueteDns.respuestaError(consulta)
+                return resolverConDot(pregunta) ?: PaqueteDns.respuestaError(consulta)
             }
+        }
+        if (Estado.horarioSilencio) {
+            return resolverConDot(pregunta) ?: PaqueteDns.respuestaError(consulta)
         }
         if (MotorBloqueo.estaBloqueado(consulta.dominio)) {
             Estado.bloqueadas.incrementAndGet()
@@ -735,7 +782,7 @@ class ServicioBloqueo : VpnService() {
         val cacheada = CacheDns.obtener(claveCache)
         if (cacheada != null) return CacheDns.conId(cacheada, consulta.id)
 
-        val respuesta = consultarDnsNormal(pregunta) ?: return PaqueteDns.respuestaError(consulta)
+        val respuesta = resolverConDot(pregunta) ?: return PaqueteDns.respuestaError(consulta)
         if (!PaqueteDns.respuestaTruncada(respuesta)) {
             val ttl = PaqueteDns.ttlMinimo(respuesta)
             if (ttl > 0) CacheDns.guardar(claveCache, respuesta, consulta.tipo, ttl)
@@ -761,24 +808,7 @@ class ServicioBloqueo : VpnService() {
         val pregunta = udp.datos
         dnsPool.execute {
             if (!activo) return@execute
-            var respuesta: ByteArray? = null
-
-            val dotActivo = Ajustes.dot(this@ServicioBloqueo)
-            if (dotActivo && System.currentTimeMillis() >= dotReintentarEn) {
-                val proveedorId = Ajustes.dotProveedor(this@ServicioBloqueo)
-                val proveedor = ClienteDot.proveedor(proveedorId)
-                respuesta = ClienteDot.consultar(this@ServicioBloqueo, redFisica, proveedor, pregunta)
-                if (respuesta == null) {
-                    synchronized(candadoDot) {
-                        dotReintentarEn = System.currentTimeMillis() + 60_000L
-                        Log.i(ETIQUETA, "DoT falló para $proveedorId, cayendo a DNS normal 60 s")
-                    }
-                }
-            }
-
-            if (respuesta == null) {
-                respuesta = consultarDnsNormal(pregunta)
-            }
+            val respuesta = resolverConDot(pregunta)
 
             if (respuesta != null) {
                 if (!PaqueteDns.respuestaTruncada(respuesta)) {
@@ -795,16 +825,33 @@ class ServicioBloqueo : VpnService() {
         }
     }
 
+    private fun resolverConDot(pregunta: ByteArray): ByteArray? {
+        var respuesta: ByteArray? = null
+        val dotActivo = Ajustes.dot(this)
+        if (dotActivo && System.currentTimeMillis() >= dotReintentarEn) {
+            val proveedorId = Ajustes.dotProveedor(this)
+            val proveedor = ClienteDot.proveedor(proveedorId)
+            respuesta = ClienteDot.consultar(this, redFisica, proveedor, pregunta)
+            if (respuesta == null) {
+                synchronized(candadoDot) {
+                    dotReintentarEn = System.currentTimeMillis() + 60_000L
+                }
+                val detalle = if (Ajustes.dotFallback(this)) {
+                    "cayendo a DNS normal 60 s"
+                } else {
+                    "reintento en 60 s sin DNS normal"
+                }
+                Log.i(ETIQUETA, "DoT falló para $proveedorId, $detalle")
+            }
+        }
+        if (respuesta == null && (!dotActivo || Ajustes.dotFallback(this))) {
+            respuesta = consultarDnsNormal(pregunta)
+        }
+        return respuesta
+    }
+
     private fun consultarDnsNormal(pregunta: ByteArray): ByteArray? {
-        val principal = Ajustes.dns(this)
-        consultarServidorDns(principal, pregunta)?.let { return it }
-        if (principal != "1.1.1.1") {
-            consultarServidorDns("1.1.1.1", pregunta)?.let { return it }
-        }
-        if (principal != "8.8.8.8") {
-            consultarServidorDns("8.8.8.8", pregunta)?.let { return it }
-        }
-        return null
+        return consultarServidorDns(Ajustes.dns(this), pregunta)
     }
 
     private fun consultarServidorDns(texto: String, pregunta: ByteArray): ByteArray? {
@@ -978,17 +1025,20 @@ class ServicioBloqueo : VpnService() {
         activo = false
         Estado.activo = false
         Estado.pausado = false
+        Estado.horarioSilencio = false
         Estado.pausaHasta = 0L
         quitarRegistroRed()
         manejador.removeCallbacks(actualizador)
         manejador.removeCallbacks(autoActualizador)
         manejador.removeCallbacks(reanudarPausa)
+        manejador.removeCallbacks(comprobarHorario)
         hilo = null
         ClienteDot.limpiar()
         CacheDns.guardarCache(this)
         ultimaNotifConsultas = -1L
         ultimaNotifBloqueadas = -1L
         ultimaNotifPausado = false
+        ultimaNotifPorHorario = false
         try {
             salida?.close()
         } catch (e: Exception) {

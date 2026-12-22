@@ -18,12 +18,6 @@
     <string name="modo_root">Root</string>
     <string name="desc_vpn">VPN local sin root. Intercepta las consultas DNS, las compara con las listas y bloquea anuncios y rastreadores. El resto del tráfico va directo.</string>
     <string name="desc_dns">DNS privado del sistema (Android 9+). Cifra y filtra el DNS de todas las apps. Sin root; se configura a mano.</string>
-    <string name="desc_dns_dot">DoT está activado para el modo VPN. Cambia a VPN para usarlo.</string>
-    <string name="btn_dns_dot">Cambiar a VPN</string>
-    <string name="dot_dns_titulo">DoT ya está activado</string>
-    <string name="dot_dns_msg">El DNS cifrado (DoT) está activado en Blorek. Funciona en el modo VPN. ¿Cambiar a VPN y activar la protección?</string>
-    <string name="dot_dns_ir">Cambiar</string>
-    <string name="dot_dns_sistema">DNS del sistema</string>
     <string name="desc_root">Reescribe /system/etc/hosts con root. Funciona incluso en apps que evitan la VPN. Requiere root; sin él, usa VPN.</string>
 
     <string name="consultas">consultas</string>
@@ -48,10 +42,10 @@
 
     <string name="root_si">Acceso root disponible.</string>
     <string name="root_no">No se encontró root. El modo VPN funciona sin él.</string>
-    <string name="dns_servidor">Servidor DNS</string>
+    <string name="dns_servidor">DNS normal (reserva)</string>
     <string name="dot_titulo">DNS cifrado (DoT)</string>
-    <string name="dot_desc">Las consultas DNS se cifran por TLS (puerto 853). Si el servidor no responde, se usa DNS normal.</string>
-    <string name="dot_servidor">Servidor DoT</string>
+    <string name="dot_desc">Cifra DNS por TLS (puerto 853). Si TLS falla, las consultas usan DNS normal durante hasta 60 segundos, sin cifrado (puedes desactivarlo abajo).</string>
+    <string name="dot_servidor">Servidor DoT (DNS cifrado)</string>
     <string name="listas_sin_descargar">Listas no descargadas: pulsa «Actualizar listas».</string>
     <string name="listas_error_auto">No se pudieron descargar las listas. Comprueba la conexión.</string>
 
@@ -88,7 +82,7 @@
     <string name="idioma">Idioma</string>
 
     <string name="seccion_dns">DNS</string>
-    <string name="dns_desc">Servidor usado para las consultas permitidas.</string>
+    <string name="dns_desc">DNS normal sin cifrar. Se usa cuando DoT está desactivado o como reserva si falla TLS.</string>
 
     <string name="seccion_apps">Apps fuera de la VPN</string>
     <string name="apps_desc">Las apps elegidas evitan la VPN y no se filtran.</string>
@@ -122,7 +116,7 @@
 
     <!-- Bloqueo por IP/CIDR -->
     <string name="ip_blocklist">Bloquear SDKs de anuncios por IP</string>
-    <string name="ip_blocklist_desc">Bloquear rangos IP conocidos de SDK publicitarios (IronSource, Unity, AppLovin, Vungle, etc.).</string>
+    <string name="ip_blocklist_desc">Dirige las direcciones IP de SDK publicitarios a la VPN local y descarta las conexiones. Solo funciona con la VPN activa.</string>
 
     <!-- Caché DNS -->
     <string name="dns_cache">Caché DNS</string>
@@ -133,7 +127,7 @@
 
     <!-- Bloqueo DoH/DoT -->
     <string name="doh_block">Bloquear DoH/DoT del sistema</string>
-    <string name="doh_block_desc">Impedir que apps eviten Blorek usando su propio DNS cifrado (Chrome, Firefox, etc.). Requiere VPN activa.</string>
+    <string name="doh_block_desc">Dirige las conexiones a servidores DoH/DoT conocidos (puertos 443 y 853) a la VPN local y las bloquea. Requiere VPN activa.</string>
 
     <!-- Modo por app -->
     <string name="mode_per_app">Filtrar solo apps seleccionadas</string>
@@ -191,4 +185,68 @@
     <string name="otros_proyectos">Otros proyectos del desarrollador</string>
     <string name="estrella_github">Dar una estrella en GitHub</string>
     <string name="enlace_error">No se pudo abrir el enlace</string>
+    <string name="horario_titulo">Horario</string>
+    <string name="horario_desc">Cada día, durante este intervalo el filtrado está desactivado: no se bloquean anuncios ni rastreadores. El resto del día la protección funciona.</string>
+    <string name="horario_activo">Activar horario</string>
+    <string name="horario_desde">Desactivar desde</string>
+    <string name="horario_hasta">Desactivar hasta</string>
+    <string name="horario_separador">–</string>
+    <string name="horario_resumen">Filtrado desactivado cada día: %1$s – %2$s</string>
+    <string name="horario_resumen_off">Horario desactivado</string>
+    <string name="horario_igual">La hora de inicio y fin deben ser distintas</string>
+    <string name="estado_pausado_horario">Pausado por horario</string>
+    <string name="notif_horario">Filtrado desactivado por horario. El DNS pasa sin bloqueo.</string>
+    <string name="btn_horario">Horario</string>
+    <string name="diagnostico_titulo">Diagnóstico</string>
+    <string name="diagnostico_subtitulo">Comprobación de la protección de Blorek</string>
+    <string name="diagnostico_btn">Diagnóstico</string>
+    <string name="diagnostico_repetir">Comprobar de nuevo</string>
+    <string name="diagnostico_verificando">Comprobando listas, red y servidor DNS…</string>
+    <string name="diagnostico_resumen_ok">La protección funciona</string>
+    <string name="diagnostico_resumen_warn">Hay observaciones</string>
+    <string name="diagnostico_resumen_error">Se han detectado problemas</string>
+    <string name="diagnostico_resumen_checking">Comprobando…</string>
+    <string name="diagnostico_resumen_detalle">Comprobaciones: %1$d · errores: %2$d · avisos: %3$d</string>
+    <string name="diagnostico_modo_titulo">Modo de protección</string>
+    <string name="diagnostico_modo_vpn_on">VPN activada</string>
+    <string name="diagnostico_modo_vpn_off">VPN desactivada. Activa la protección en la pantalla principal.</string>
+    <string name="diagnostico_modo_root_on">Modo root activado</string>
+    <string name="diagnostico_modo_root_off">Modo root desactivado. Actívalo en la pantalla principal.</string>
+    <string name="diagnostico_modo_dns">El modo DNS usa el DNS privado del sistema</string>
+    <string name="diagnostico_pausa_titulo">Pausa y horario</string>
+    <string name="diagnostico_pausa_manual">Pausa manual hasta las %1$s</string>
+    <string name="diagnostico_pausa_manual_sin_hora">Pausa manual activa</string>
+    <string name="diagnostico_pausa_horario">Filtrado desactivado por horario</string>
+    <string name="diagnostico_horario_activo">Horario: filtrado desactivado %1$s – %2$s</string>
+    <string name="diagnostico_horario_off">Horario desactivado</string>
+    <string name="diagnostico_listas_titulo">Listas de bloqueo</string>
+    <string name="diagnostico_listas_ok">Dominios cargados: %1$d</string>
+    <string name="diagnostico_listas_sin">No se encontraron listas descargadas; se usan las reglas integradas (%1$d)</string>
+    <string name="diagnostico_bloqueo_titulo">Bloqueo de anuncios</string>
+    <string name="diagnostico_bloqueo_ok">El dominio de anuncios se bloquea y el dominio normal pasa</string>
+    <string name="diagnostico_bloqueo_ads_fail">El dominio %1$s no se bloquea. Revisa la lista blanca.</string>
+    <string name="diagnostico_bloqueo_normal_fail">El dominio normal %1$s está bloqueado. Revisa la lista negra.</string>
+    <string name="diagnostico_red_titulo">Conexión a internet</string>
+    <string name="diagnostico_red_ok">La red está activa</string>
+    <string name="diagnostico_red_sin_validar">Hay red, pero no se confirma el acceso a internet</string>
+    <string name="diagnostico_red_off">Sin conexión a internet</string>
+    <string name="diagnostico_dns_titulo">Servidor DNS</string>
+    <string name="diagnostico_dot_ok">DoT · %1$s responde · %2$d ms</string>
+    <string name="diagnostico_dot_fail">DoT · %1$s no responde: %2$s</string>
+    <string name="diagnostico_dns_ok">DNS %1$s responde · %2$d ms</string>
+    <string name="diagnostico_dns_fail">DNS %1$s no responde: %2$s</string>
+    <string name="diagnostico_dns_privado_ok">DNS privado del sistema: %1$s</string>
+    <string name="diagnostico_dns_privado_auto">DNS privado del sistema: automático</string>
+    <string name="diagnostico_dns_privado_off">El DNS privado del sistema está desactivado</string>
+    <string name="diagnostico_dns_privado_unknown">No se pudo comprobar el DNS privado del sistema</string>
+    <string name="diagnostico_dns_omitido">Comprobación omitida: sin red</string>
+    <string name="diagnostico_fallo_tiempo">tiempo agotado</string>
+    <string name="diagnostico_fallo_red">error de red</string>
+    <string name="desc_vpn_extra">VPN local sin root. Intercepta las consultas DNS, las compara con las listas y bloquea anuncios y rastreadores. El bloqueo por IP y DoH/DoT activado también dirige esas conexiones por la VPN; el resto del tráfico va directo.</string>
+    <string name="dot_fallback">Permitir DNS normal si falla DoT</string>
+    <string name="dot_fallback_desc">Si está desactivado, las consultas DNS se bloquean temporalmente en vez de enviarse sin cifrar cuando TLS no está disponible.</string>
+    <string name="dns_resumen_plain">Ahora: DNS normal %1$s, sin cifrar.</string>
+    <string name="dns_resumen_dot">Ahora: DoT cifrado %1$s. Reserva si falla TLS: DNS normal %2$s (sin cifrar).</string>
+    <string name="dns_resumen_dot_sin_reserva">Ahora: DoT cifrado %1$s. Si falla TLS no se usa DNS normal.</string>
+    <string name="porcentaje_bloqueadas">%1$s de las consultas</string>
 </resources>

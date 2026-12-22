@@ -48,23 +48,44 @@ object Notificaciones {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
+    private fun abrirAjustes(contexto: Context): PendingIntent =
+        PendingIntent.getActivity(
+            contexto,
+            4,
+            Intent(contexto, ActividadAjustes::class.java),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+
     @Suppress("DEPRECATION")
-    fun activa(contexto: Context, texto: String, pausada: Boolean = false): Notification {
+    fun activa(
+        contexto: Context,
+        texto: String,
+        pausada: Boolean = false,
+        porHorario: Boolean = false
+    ): Notification {
         val ctx = localizado(contexto)
         val constructor = if (Build.VERSION.SDK_INT >= 26) {
             Notification.Builder(ctx, CANAL)
         } else {
             Notification.Builder(ctx)
         }
-        val titulo = if (pausada) ctx.getString(R.string.estado_pausado) else ctx.getString(R.string.estado_on)
-        val accionPausa = if (pausada) {
-            Notification.Action.Builder(
+        val titulo = when {
+            porHorario -> ctx.getString(R.string.estado_pausado_horario)
+            pausada -> ctx.getString(R.string.estado_pausado)
+            else -> ctx.getString(R.string.estado_on)
+        }
+        val accionPausa = when {
+            porHorario -> Notification.Action.Builder(
+                android.R.drawable.ic_menu_more,
+                ctx.getString(R.string.btn_horario),
+                abrirAjustes(contexto)
+            ).build()
+            pausada -> Notification.Action.Builder(
                 android.R.drawable.ic_media_play,
                 ctx.getString(R.string.btn_reanudar),
                 accion(contexto, ReceptorAcciones.ACCION_REANUDAR, 3)
             ).build()
-        } else {
-            Notification.Action.Builder(
+            else -> Notification.Action.Builder(
                 android.R.drawable.ic_media_pause,
                 ctx.getString(R.string.btn_pausar),
                 accion(contexto, ReceptorAcciones.ACCION_PAUSAR, 3)

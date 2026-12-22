@@ -18,12 +18,6 @@
     <string name="modo_root">Root</string>
     <string name="desc_vpn">Lokales VPN ohne Root. Fängt DNS-Anfragen ab, prüft sie gegen die Listen und blockiert Werbung und Tracker. Anderer Verkehr geht direkt.</string>
     <string name="desc_dns">System-Private-DNS (Android 9+). Verschlüsselt und filtert DNS für alle Apps. Kein Root; manuell einrichten.</string>
-    <string name="desc_dns_dot">DoT ist für den VPN-Modus aktiviert. Wechsle zu VPN, um es zu nutzen.</string>
-    <string name="btn_dns_dot">Zu VPN wechseln</string>
-    <string name="dot_dns_titulo">DoT ist bereits aktiv</string>
-    <string name="dot_dns_msg">Verschlüsseltes DNS (DoT) ist in Blorek aktiviert. Es funktioniert im VPN-Modus. Zu VPN wechseln und Schutz einschalten?</string>
-    <string name="dot_dns_ir">Wechseln</string>
-    <string name="dot_dns_sistema">System-DNS</string>
     <string name="desc_root">Ändert /system/etc/hosts per Root. Wirkt auch bei Apps, die VPN umgehen. Root nötig; ohne Root VPN nutzen.</string>
 
     <string name="consultas">Anfragen</string>
@@ -48,10 +42,10 @@
 
     <string name="root_si">Root-Zugriff vorhanden.</string>
     <string name="root_no">Kein Root gefunden. Der VPN-Modus funktioniert ohne.</string>
-    <string name="dns_servidor">DNS-Server</string>
+    <string name="dns_servidor">Normales DNS (Rückfall)</string>
     <string name="dot_titulo">Verschlüsseltes DNS (DoT)</string>
-    <string name="dot_desc">DNS-Anfragen werden über TLS (Port 853) verschlüsselt. Ist der Server nicht erreichbar, wird normales DNS verwendet.</string>
-    <string name="dot_servidor">DoT-Server</string>
+    <string name="dot_desc">Verschlüsselt DNS über TLS (Port 853). Scheitert TLS, nutzen Anfragen bis zu 60 Sekunden normales DNS ohne Verschlüsselung (unten abschaltbar).</string>
+    <string name="dot_servidor">DoT-Server (verschlüsseltes DNS)</string>
     <string name="listas_sin_descargar">Listen nicht geladen – tippe auf „Listen aktualisieren“.</string>
     <string name="listas_error_auto">Listen konnten nicht geladen werden. Prüfe die Internetverbindung.</string>
 
@@ -118,7 +112,7 @@
     <string name="fuente_extra_desc">StevenBlack hosts: weitere Werbedomains.</string>
 
     <string name="seccion_dns">DNS</string>
-    <string name="dns_desc">Server für erlaubte Anfragen.</string>
+    <string name="dns_desc">Unverschlüsseltes normales DNS. Wird verwendet, wenn DoT aus ist, oder als Rückfall bei TLS-Fehlern.</string>
 
     <string name="seccion_apps">Apps außerhalb des VPN</string>
     <string name="apps_desc">Gewählte Apps umgehen das VPN und werden nicht gefiltert.</string>
@@ -141,4 +135,70 @@
     <string name="otros_proyectos">Weitere Projekte des Entwicklers</string>
     <string name="estrella_github">Auf GitHub einen Stern geben</string>
     <string name="enlace_error">Link konnte nicht geöffnet werden</string>
+    <string name="horario_titulo">Zeitplan</string>
+    <string name="horario_desc">Jeden Tag ist die Filterung in diesem Zeitraum aus: Werbung und Tracker werden nicht blockiert. Außerhalb dieses Zeitraums ist der Schutz aktiv.</string>
+    <string name="horario_activo">Zeitplan aktivieren</string>
+    <string name="horario_desde">Aus ab</string>
+    <string name="horario_hasta">Aus bis</string>
+    <string name="horario_separador">–</string>
+    <string name="horario_resumen">Filterung täglich aus: %1$s – %2$s</string>
+    <string name="horario_resumen_off">Zeitplan ist aus</string>
+    <string name="horario_igual">Start- und Endzeit müssen sich unterscheiden</string>
+    <string name="estado_pausado_horario">Durch Zeitplan pausiert</string>
+    <string name="notif_horario">Filterung nach Zeitplan aus. DNS wird durchgelassen.</string>
+    <string name="btn_horario">Zeitplan</string>
+    <string name="diagnostico_titulo">Diagnose</string>
+    <string name="diagnostico_subtitulo">Schutzprüfung für Blorek</string>
+    <string name="diagnostico_btn">Diagnose</string>
+    <string name="diagnostico_repetir">Erneut prüfen</string>
+    <string name="diagnostico_verificando">Listen, Netzwerk und DNS-Server werden geprüft…</string>
+    <string name="diagnostico_resumen_ok">Schutz funktioniert</string>
+    <string name="diagnostico_resumen_warn">Hinweise vorhanden</string>
+    <string name="diagnostico_resumen_error">Probleme gefunden</string>
+    <string name="diagnostico_resumen_checking">Prüfung…</string>
+    <string name="diagnostico_resumen_detalle">Prüfungen: %1$d · Fehler: %2$d · Hinweise: %3$d</string>
+    <string name="diagnostico_modo_titulo">Schutzmodus</string>
+    <string name="diagnostico_modo_vpn_on">VPN ist aktiv</string>
+    <string name="diagnostico_modo_vpn_off">VPN ist aus. Aktiviere den Schutz auf dem Hauptbildschirm.</string>
+    <string name="diagnostico_modo_root_on">Root-Modus ist aktiv</string>
+    <string name="diagnostico_modo_root_off">Root-Modus ist aus. Aktiviere ihn auf dem Hauptbildschirm.</string>
+    <string name="diagnostico_modo_dns">DNS-Modus nutzt systemweites Private DNS</string>
+    <string name="diagnostico_pausa_titulo">Pause und Zeitplan</string>
+    <string name="diagnostico_pausa_manual">Manuelle Pause bis %1$s</string>
+    <string name="diagnostico_pausa_manual_sin_hora">Manuelle Pause ist aktiv</string>
+    <string name="diagnostico_pausa_horario">Filterung ist per Zeitplan aus</string>
+    <string name="diagnostico_horario_activo">Zeitplan: Filterung aus %1$s – %2$s</string>
+    <string name="diagnostico_horario_off">Zeitplan ist aus</string>
+    <string name="diagnostico_listas_titulo">Sperrlisten</string>
+    <string name="diagnostico_listas_ok">Geladene Domains: %1$d</string>
+    <string name="diagnostico_listas_sin">Keine heruntergeladenen Listen gefunden; integrierte Regeln werden genutzt (%1$d)</string>
+    <string name="diagnostico_bloqueo_titulo">Werbeblockierung</string>
+    <string name="diagnostico_bloqueo_ok">Werbedomain wird blockiert, normale Domain wird durchgelassen</string>
+    <string name="diagnostico_bloqueo_ads_fail">Domain %1$s wird nicht blockiert. Prüfe die Positivliste.</string>
+    <string name="diagnostico_bloqueo_normal_fail">Normale Domain %1$s wird blockiert. Prüfe die Sperrliste.</string>
+    <string name="diagnostico_red_titulo">Internetverbindung</string>
+    <string name="diagnostico_red_ok">Netzwerk ist aktiv</string>
+    <string name="diagnostico_red_sin_validar">Netzwerk vorhanden, Internetzugang ist aber nicht bestätigt</string>
+    <string name="diagnostico_red_off">Keine Internetverbindung</string>
+    <string name="diagnostico_dns_titulo">DNS-Server</string>
+    <string name="diagnostico_dot_ok">DoT · %1$s antwortet · %2$d ms</string>
+    <string name="diagnostico_dot_fail">DoT · %1$s antwortet nicht: %2$s</string>
+    <string name="diagnostico_dns_ok">DNS %1$s antwortet · %2$d ms</string>
+    <string name="diagnostico_dns_fail">DNS %1$s antwortet nicht: %2$s</string>
+    <string name="diagnostico_dns_privado_ok">Systemweites Private DNS: %1$s</string>
+    <string name="diagnostico_dns_privado_auto">Systemweites Private DNS: automatisch</string>
+    <string name="diagnostico_dns_privado_off">Systemweites Private DNS ist aus</string>
+    <string name="diagnostico_dns_privado_unknown">Systemweites Private DNS konnte nicht geprüft werden</string>
+    <string name="diagnostico_dns_omitido">Prüfung übersprungen: kein Netzwerk</string>
+    <string name="diagnostico_fallo_tiempo">Zeitüberschreitung</string>
+    <string name="diagnostico_fallo_red">Netzwerkfehler</string>
+    <string name="desc_vpn_extra">Lokales VPN ohne Root. Fängt DNS-Anfragen ab, prüft sie gegen die Listen und blockiert Werbung und Tracker. Aktivierte IP- und DoH/DoT-Sperren leiten passende Verbindungen ebenfalls durchs VPN; anderer Verkehr geht direkt.</string>
+    <string name="dot_fallback">Normales DNS bei DoT-Fehler erlauben</string>
+    <string name="dot_fallback_desc">Wenn aus, werden DNS-Anfragen bei nicht verfügbarem TLS vorübergehend blockiert statt unverschlüsselt gesendet.</string>
+    <string name="dns_resumen_plain">Jetzt: normales DNS %1$s, unverschlüsselt.</string>
+    <string name="dns_resumen_dot">Jetzt: verschlüsseltes DoT %1$s. Rückfall bei TLS-Fehler: normales DNS %2$s (unverschlüsselt).</string>
+    <string name="dns_resumen_dot_sin_reserva">Jetzt: verschlüsseltes DoT %1$s. Bei TLS-Fehler wird kein normales DNS verwendet.</string>
+    <string name="ip_blocklist_desc">Leitet IP-Adressen von Werbe-SDKs ins lokale VPN und verwirft die Verbindungen. Funktioniert nur bei aktivem VPN.</string>
+    <string name="doh_block_desc">Leitet Verbindungen zu bekannten DoH/DoT-Servern (Ports 443 und 853) ins lokale VPN und blockiert sie. Erfordert aktives VPN.</string>
+    <string name="porcentaje_bloqueadas">%1$s der Anfragen</string>
 </resources>

@@ -18,12 +18,6 @@
     <string name="modo_root">Root</string>
     <string name="desc_vpn">本地 VPN，无需 root。拦截 DNS 查询，与列表比对并阻止广告和跟踪器。其他流量直接连接。</string>
     <string name="desc_dns">系统私人 DNS（Android 9+）。为所有应用加密并过滤 DNS。无需 root，需手动设置。</string>
-    <string name="desc_dns_dot">DoT 已为 VPN 模式启用。切换到 VPN 即可使用。</string>
-    <string name="btn_dns_dot">切换到 VPN</string>
-    <string name="dot_dns_titulo">DoT 已启用</string>
-    <string name="dot_dns_msg">Blorek 中的加密 DNS（DoT）已启用，它在 VPN 模式下工作。切换到 VPN 并开启保护？</string>
-    <string name="dot_dns_ir">切换</string>
-    <string name="dot_dns_sistema">系统 DNS</string>
     <string name="desc_root">通过 root 修改 /system/etc/hosts。对绕过 VPN 的应用也有效。需要 root；没有就继续用 VPN。</string>
 
     <string name="consultas">查询</string>
@@ -48,10 +42,10 @@
 
     <string name="root_si">已获得 root 权限。</string>
     <string name="root_no">未找到 root。VPN 模式无需 root。</string>
-    <string name="dns_servidor">DNS 服务器</string>
+    <string name="dns_servidor">普通 DNS（备用）</string>
     <string name="dot_titulo">加密 DNS (DoT)</string>
-    <string name="dot_desc">DNS 查询通过 TLS 加密（端口 853）。如果服务器不可用，将使用普通 DNS。</string>
-    <string name="dot_servidor">DoT 服务器</string>
+    <string name="dot_desc">通过 TLS 加密 DNS（端口 853）。如果 TLS 失败，查询会在最多 60 秒内使用未加密的普通 DNS（可在下方关闭）。</string>
+    <string name="dot_servidor">DoT 服务器（加密 DNS）</string>
     <string name="listas_sin_descargar">列表尚未下载——点按“更新列表”。</string>
     <string name="listas_error_auto">无法下载列表。请检查网络连接。</string>
 
@@ -118,7 +112,7 @@
     <string name="fuente_extra_desc">StevenBlack hosts：更多广告域名。</string>
 
     <string name="seccion_dns">DNS</string>
-    <string name="dns_desc">用于被允许查询的上游服务器。</string>
+    <string name="dns_desc">未加密的普通 DNS。在 DoT 关闭时使用，或在 TLS 失败时作为备用。</string>
 
     <string name="seccion_apps">VPN 外的应用</string>
     <string name="apps_desc">选中的应用会绕过 VPN，不会被过滤。</string>
@@ -141,4 +135,70 @@
     <string name="otros_proyectos">开发者的其他项目</string>
     <string name="estrella_github">在 GitHub 上点星</string>
     <string name="enlace_error">无法打开链接</string>
+    <string name="horario_titulo">时间表</string>
+    <string name="horario_desc">每天在此时间段内关闭过滤：不拦截广告和跟踪器。其余时间保护正常生效。</string>
+    <string name="horario_activo">启用时间表</string>
+    <string name="horario_desde">关闭从</string>
+    <string name="horario_hasta">关闭至</string>
+    <string name="horario_separador">–</string>
+    <string name="horario_resumen">每天关闭过滤：%1$s – %2$s</string>
+    <string name="horario_resumen_off">时间表已关闭</string>
+    <string name="horario_igual">开始和结束时间不能相同</string>
+    <string name="estado_pausado_horario">已按时间表暂停</string>
+    <string name="notif_horario">时间表期间已关闭过滤，DNS 正常通过。</string>
+    <string name="btn_horario">时间表</string>
+    <string name="diagnostico_titulo">诊断</string>
+    <string name="diagnostico_subtitulo">Blorek 保护检查</string>
+    <string name="diagnostico_btn">诊断</string>
+    <string name="diagnostico_repetir">重新检查</string>
+    <string name="diagnostico_verificando">正在检查列表、网络和 DNS 服务器…</string>
+    <string name="diagnostico_resumen_ok">保护正常</string>
+    <string name="diagnostico_resumen_warn">有提示</string>
+    <string name="diagnostico_resumen_error">发现问题</string>
+    <string name="diagnostico_resumen_checking">检查中…</string>
+    <string name="diagnostico_resumen_detalle">检查：%1$d · 错误：%2$d · 警告：%3$d</string>
+    <string name="diagnostico_modo_titulo">保护模式</string>
+    <string name="diagnostico_modo_vpn_on">VPN 已开启</string>
+    <string name="diagnostico_modo_vpn_off">VPN 已关闭。请在主屏幕开启保护。</string>
+    <string name="diagnostico_modo_root_on">Root 模式已开启</string>
+    <string name="diagnostico_modo_root_off">Root 模式已关闭。请在主屏幕开启。</string>
+    <string name="diagnostico_modo_dns">DNS 模式使用系统私人 DNS</string>
+    <string name="diagnostico_pausa_titulo">暂停和时间表</string>
+    <string name="diagnostico_pausa_manual">手动暂停至 %1$s</string>
+    <string name="diagnostico_pausa_manual_sin_hora">手动暂停已启用</string>
+    <string name="diagnostico_pausa_horario">已按时间表关闭过滤</string>
+    <string name="diagnostico_horario_activo">时间表：过滤关闭 %1$s – %2$s</string>
+    <string name="diagnostico_horario_off">时间表已关闭</string>
+    <string name="diagnostico_listas_titulo">封锁列表</string>
+    <string name="diagnostico_listas_ok">已加载域名：%1$d</string>
+    <string name="diagnostico_listas_sin">未找到已下载列表，正在使用内置规则（%1$d）</string>
+    <string name="diagnostico_bloqueo_titulo">广告拦截</string>
+    <string name="diagnostico_bloqueo_ok">广告域名已被拦截，普通域名可正常通过</string>
+    <string name="diagnostico_bloqueo_ads_fail">域名 %1$s 未被拦截。请检查白名单。</string>
+    <string name="diagnostico_bloqueo_normal_fail">普通域名 %1$s 被拦截。请检查黑名单。</string>
+    <string name="diagnostico_red_titulo">互联网连接</string>
+    <string name="diagnostico_red_ok">网络正常</string>
+    <string name="diagnostico_red_sin_validar">有网络，但尚未确认互联网访问</string>
+    <string name="diagnostico_red_off">无互联网连接</string>
+    <string name="diagnostico_dns_titulo">DNS 服务器</string>
+    <string name="diagnostico_dot_ok">DoT · %1$s 响应 · %2$d 毫秒</string>
+    <string name="diagnostico_dot_fail">DoT · %1$s 无响应：%2$s</string>
+    <string name="diagnostico_dns_ok">DNS %1$s 响应 · %2$d 毫秒</string>
+    <string name="diagnostico_dns_fail">DNS %1$s 无响应：%2$s</string>
+    <string name="diagnostico_dns_privado_ok">系统私人 DNS：%1$s</string>
+    <string name="diagnostico_dns_privado_auto">系统私人 DNS：自动</string>
+    <string name="diagnostico_dns_privado_off">系统私人 DNS 已关闭</string>
+    <string name="diagnostico_dns_privado_unknown">无法检查系统私人 DNS</string>
+    <string name="diagnostico_dns_omitido">已跳过检查：无网络</string>
+    <string name="diagnostico_fallo_tiempo">超时</string>
+    <string name="diagnostico_fallo_red">网络错误</string>
+    <string name="desc_vpn_extra">本地 VPN，无需 root。拦截 DNS 查询，与列表比对并阻止广告和跟踪器。启用 IP 和 DoH/DoT 拦截后，相应连接也会经 VPN 路由；其他流量直接连接。</string>
+    <string name="dot_fallback">DoT 失败时允许普通 DNS</string>
+    <string name="dot_fallback_desc">关闭后，TLS 不可用时 DNS 查询会暂时被阻止，而不是以未加密方式发送。</string>
+    <string name="dns_resumen_plain">当前：普通 DNS %1$s，未加密。</string>
+    <string name="dns_resumen_dot">当前：加密 DoT %1$s。TLS 失败时备用：普通 DNS %2$s（未加密）。</string>
+    <string name="dns_resumen_dot_sin_reserva">当前：加密 DoT %1$s。TLS 失败时不使用普通 DNS。</string>
+    <string name="ip_blocklist_desc">将广告 SDK 的 IP 地址路由到本地 VPN 并丢弃连接。仅在 VPN 开启时生效。</string>
+    <string name="doh_block_desc">将发往已知 DoH/DoT 服务器（端口 443 和 853）的连接路由到本地 VPN 并阻止。需要 VPN 开启。</string>
+    <string name="porcentaje_bloqueadas">占查询 %1$s</string>
 </resources>

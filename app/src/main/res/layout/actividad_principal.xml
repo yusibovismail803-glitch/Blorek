@@ -147,15 +147,6 @@
                     android:textColor="?attr/blorekTextoSuave"
                     android:textSize="12sp" />
 
-                <TextView
-                    android:id="@+id/numPorcentaje"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:fontFamily="sans-serif"
-                    android:text="0%"
-                    android:textColor="?attr/blorekTextoSuave"
-                    android:textSize="11sp" />
             </LinearLayout>
 
             <View
@@ -187,6 +178,16 @@
                     android:text="@string/bloqueadas"
                     android:textColor="?attr/blorekTextoSuave"
                     android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/numPorcentaje"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:fontFamily="sans-serif"
+                    android:text="0%"
+                    android:textColor="?attr/blorekTextoSuave"
+                    android:textSize="11sp" />
             </LinearLayout>
         </LinearLayout>
 
@@ -273,6 +274,17 @@
                     android:background="@drawable/fondo_boton_claro"
                     android:fontFamily="sans-serif-medium"
                     android:text="@string/btn_actualizar"
+                    android:textColor="?attr/blorekTexto"
+                    android:textSize="15sp" />
+
+                <Button
+                    android:id="@+id/botonDiagnostico"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/fondo_boton_claro"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="@string/diagnostico_btn"
                     android:textColor="?attr/blorekTexto"
                     android:textSize="15sp" />
             </LinearLayout>

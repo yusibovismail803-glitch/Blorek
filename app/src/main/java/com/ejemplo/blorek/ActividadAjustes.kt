@@ -2,6 +2,7 @@ package com.ejemplo.blorek
 
 import android.app.Activity
 import android.app.AlertDialog
+import android.app.TimePickerDialog
 import android.content.Context
 import android.content.Intent
 import android.content.res.ColorStateList
@@ -28,6 +29,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.io.BufferedReader
 import java.io.InputStreamReader
+import java.util.Calendar
 
 class ActividadAjustes : Activity() {
 
@@ -47,7 +49,9 @@ class ActividadAjustes : Activity() {
     private lateinit var contenedorFuentes: LinearLayout
     private lateinit var selectorDns: Spinner
     private lateinit var checkDot: CheckBox
+    private lateinit var checkDotFallback: CheckBox
     private lateinit var selectorDot: Spinner
+    private lateinit var textoDnsResumen: TextView
     private lateinit var textoAppsCount: TextView
     private lateinit var botonElegirApps: Button
     private lateinit var textoAcerca: TextView
@@ -64,6 +68,10 @@ class ActividadAjustes : Activity() {
     private lateinit var selectorAutoUpdateInterval: Spinner
     private lateinit var botonOtrosProyectos: Button
     private lateinit var botonEstrellaGithub: Button
+    private lateinit var checkHorario: CheckBox
+    private lateinit var botonHoraInicio: Button
+    private lateinit var botonHoraFin: Button
+    private lateinit var textoHorarioResumen: TextView
 
     private val opcionesDns = listOf(
         "Cloudflare · 1.1.1.1" to "1.1.1.1",
@@ -97,6 +105,9 @@ class ActividadAjustes : Activity() {
         enlazarVistas()
 
         findViewById<ImageButton>(R.id.botonAtras).setOnClickListener { finish() }
+        findViewById<Button>(R.id.botonDiagnosticoAjustes).setOnClickListener {
+            startActivity(Intent(this, ActividadDiagnostico::class.java))
+        }
 
         configurarApariencia()
         configurarIdioma()
@@ -105,6 +116,7 @@ class ActividadAjustes : Activity() {
         configurarOpcionesAvanzadas()
         configurarApps()
         configurarAutoUpdate()
+        configurarHorario()
         configurarAcerca()
     }
 
@@ -120,7 +132,9 @@ class ActividadAjustes : Activity() {
         contenedorFuentes = findViewById(R.id.contenedorFuentes)
         selectorDns = findViewById(R.id.selectorDns)
         checkDot = findViewById(R.id.checkDot)
+        checkDotFallback = findViewById(R.id.checkDotFallback)
         selectorDot = findViewById(R.id.selectorDot)
+        textoDnsResumen = findViewById(R.id.textoDnsResumen)
         textoAppsCount = findViewById(R.id.textoAppsCount)
         botonElegirApps = findViewById(R.id.botonElegirApps)
         textoAcerca = findViewById(R.id.textoAcerca)
@@ -137,6 +151,10 @@ class ActividadAjustes : Activity() {
         selectorAutoUpdateInterval = findViewById(R.id.selectorAutoUpdateInterval)
         botonOtrosProyectos = findViewById(R.id.botonOtrosProyectos)
         botonEstrellaGithub = findViewById(R.id.botonEstrellaGithub)
+        checkHorario = findViewById(R.id.checkHorario)
+        botonHoraInicio = findViewById(R.id.botonHoraInicio)
+        botonHoraFin = findViewById(R.id.botonHoraFin)
+        textoHorarioResumen = findViewById(R.id.textoHorarioResumen)
     }
 
     private fun configurarApariencia() {
@@ -243,19 +261,15 @@ class ActividadAjustes : Activity() {
         selectorDns.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
             override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
                 val dns = opcionesDns[position].second
-                if (dns == Ajustes.dns(this@ActividadAjustes)) return
-                Ajustes.prefs(this@ActividadAjustes).edit()
-                    .putString(Ajustes.CLAVE_DNS, dns)
-                    .apply()
+                if (dns != Ajustes.dns(this@ActividadAjustes)) {
+                    Ajustes.prefs(this@ActividadAjustes).edit()
+                        .putString(Ajustes.CLAVE_DNS, dns)
+                        .apply()
+                }
+                actualizarResumenDns()
             }
 
             override fun onNothingSelected(parent: AdapterView<*>?) {}
-        }
-
-        checkDot.isChecked = Ajustes.dot(this)
-        checkDot.setOnCheckedChangeListener { _, marcado ->
-            Ajustes.prefs(this).edit().putBoolean(Ajustes.CLAVE_DOT, marcado).apply()
-            selectorDot.isEnabled = marcado
         }
 
         selectorDot.adapter = ArrayAdapter(
@@ -268,17 +282,47 @@ class ActividadAjustes : Activity() {
         val dotActual = Ajustes.dotProveedor(this)
         val indiceDot = opcionesDot.indexOfFirst { it.second == dotActual }.coerceAtLeast(0)
         selectorDot.setSelection(indiceDot, false)
-        selectorDot.isEnabled = checkDot.isChecked
         selectorDot.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
             override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
                 val proveedor = opcionesDot[position].second
-                if (proveedor == Ajustes.dotProveedor(this@ActividadAjustes)) return
-                Ajustes.prefs(this@ActividadAjustes).edit()
-                    .putString(Ajustes.CLAVE_DOT_PROVEEDOR, proveedor)
-                    .apply()
+                if (proveedor != Ajustes.dotProveedor(this@ActividadAjustes)) {
+                    Ajustes.prefs(this@ActividadAjustes).edit()
+                        .putString(Ajustes.CLAVE_DOT_PROVEEDOR, proveedor)
+                        .apply()
+                }
+                actualizarResumenDns()
             }
 
             override fun onNothingSelected(parent: AdapterView<*>?) {}
+        }
+
+        checkDot.isChecked = Ajustes.dot(this)
+        checkDotFallback.isChecked = Ajustes.dotFallback(this)
+        checkDot.setOnCheckedChangeListener { _, marcado ->
+            Ajustes.prefs(this).edit().putBoolean(Ajustes.CLAVE_DOT, marcado).apply()
+            selectorDot.isEnabled = marcado
+            checkDotFallback.isEnabled = marcado
+            actualizarResumenDns()
+        }
+        checkDotFallback.setOnCheckedChangeListener { _, marcado ->
+            Ajustes.prefs(this).edit().putBoolean(Ajustes.CLAVE_DOT_FALLBACK, marcado).apply()
+            actualizarResumenDns()
+        }
+        selectorDot.isEnabled = checkDot.isChecked
+        checkDotFallback.isEnabled = checkDot.isChecked
+        actualizarResumenDns()
+    }
+
+    private fun actualizarResumenDns() {
+        val dnsLabel = opcionesDns.getOrNull(selectorDns.selectedItemPosition)?.first
+            ?: opcionesDns.first().first
+        val dotLabel = opcionesDot.getOrNull(selectorDot.selectedItemPosition)?.first
+            ?: opcionesDot.first().first
+        selectorDns.isEnabled = !checkDot.isChecked || checkDotFallback.isChecked
+        textoDnsResumen.text = when {
+            !checkDot.isChecked -> getString(R.string.dns_resumen_plain, dnsLabel)
+            checkDotFallback.isChecked -> getString(R.string.dns_resumen_dot, dotLabel, dnsLabel)
+            else -> getString(R.string.dns_resumen_dot_sin_reserva, dotLabel)
         }
     }
 
@@ -391,6 +435,72 @@ class ActividadAjustes : Activity() {
     }
 
 
+
+    private fun configurarHorario() {
+        checkHorario.isChecked = Ajustes.horarioActivo(this)
+        actualizarHorario()
+        checkHorario.setOnCheckedChangeListener { _, activo ->
+            Ajustes.setHorarioActivo(this, activo)
+            actualizarHorario()
+            aplicarHorarioAlServicio()
+        }
+        botonHoraInicio.setOnClickListener { elegirHora(true) }
+        botonHoraFin.setOnClickListener { elegirHora(false) }
+    }
+
+    private fun actualizarHorario() {
+        val inicio = Ajustes.horarioInicio(this)
+        val fin = Ajustes.horarioFin(this)
+        botonHoraInicio.text = formatoHora(inicio)
+        botonHoraFin.text = formatoHora(fin)
+        textoHorarioResumen.text = when {
+            !checkHorario.isChecked -> getString(R.string.horario_resumen_off)
+            inicio == fin -> getString(R.string.horario_igual)
+            else -> getString(
+                R.string.horario_resumen,
+                formatoHora(inicio),
+                formatoHora(fin)
+            )
+        }
+    }
+
+    private fun elegirHora(esInicio: Boolean) {
+        val minutos = if (esInicio) Ajustes.horarioInicio(this) else Ajustes.horarioFin(this)
+        TimePickerDialog(
+            this,
+            { _, hora, minuto ->
+                val nuevo = hora * 60 + minuto
+                if (esInicio) Ajustes.setHorarioInicio(this, nuevo)
+                else Ajustes.setHorarioFin(this, nuevo)
+                actualizarHorario()
+                aplicarHorarioAlServicio()
+            },
+            minutos / 60,
+            minutos % 60,
+            DateFormat.is24HourFormat(this)
+        ).show()
+    }
+
+    private fun aplicarHorarioAlServicio() {
+        if (!Estado.activo) return
+        try {
+            startService(
+                Intent(this, ServicioBloqueo::class.java)
+                    .setAction(ServicioBloqueo.ACCION_REVISAR_HORARIO)
+            )
+        } catch (_: Exception) {
+        }
+    }
+
+    private fun formatoHora(minutos: Int): String {
+        val calendario = Calendar.getInstance().apply {
+            set(Calendar.HOUR_OF_DAY, minutos / 60)
+            set(Calendar.MINUTE, minutos % 60)
+            set(Calendar.SECOND, 0)
+            set(Calendar.MILLISECOND, 0)
+        }
+        return DateFormat.getTimeFormat(this).format(calendario.time)
+    }
 
     private fun avisarReinicioVpn() {
         if (Estado.activo) {

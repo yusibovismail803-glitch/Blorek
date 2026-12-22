@@ -18,15 +18,10 @@
     <string name="modo_root">Root</string>
     <string name="desc_vpn">Local VPN without root. It intercepts DNS queries, checks them against the lists and blocks ads and trackers. Other traffic goes directly.</string>
     <string name="desc_dns">System Private DNS (Android 9+). Encrypts and filters DNS for all apps. No root; set it up manually.</string>
-    <string name="desc_dns_dot">DoT is enabled for VPN mode. Switch to VPN to use it.</string>
-    <string name="btn_dns_dot">Switch to VPN</string>
-    <string name="dot_dns_titulo">DoT is already on</string>
-    <string name="dot_dns_msg">Encrypted DNS (DoT) is enabled in Blorek. It works in VPN mode. Switch to VPN and turn on protection?</string>
-    <string name="dot_dns_ir">Switch</string>
-    <string name="dot_dns_sistema">System DNS</string>
     <string name="desc_root">Rewrites /system/etc/hosts via root. Works even for apps that bypass VPN. Requires root; without it stay on VPN.</string>
 
     <string name="consultas">queries</string>
+    <string name="bloqueos">blocks</string>
     <string name="bloqueadas">blocked</string>
     <string name="porcentaje">percent</string>
 
@@ -48,10 +43,10 @@
 
     <string name="root_si">Root access is available.</string>
     <string name="root_no">Root access was not found. VPN mode works without it.</string>
-    <string name="dns_servidor">DNS server</string>
+    <string name="dns_servidor">Plain DNS (fallback)</string>
     <string name="dot_titulo">Encrypted DNS (DoT)</string>
-    <string name="dot_desc">Encrypts DNS queries over TLS (port 853). If the server is unreachable, normal DNS is used.</string>
-    <string name="dot_servidor">DoT server</string>
+    <string name="dot_desc">Encrypts DNS over TLS (port 853). If TLS fails, queries use plain DNS for up to 60 seconds, without encryption (you can turn this off below).</string>
+    <string name="dot_servidor">DoT server (encrypted DNS)</string>
     <string name="listas_sin_descargar">Lists not downloaded — tap «Update lists».</string>
     <string name="listas_error_auto">Could not download the lists. Check your internet connection.</string>
 
@@ -89,9 +84,10 @@
 
     <string name="seccion_fuentes">Blocklist sources</string>
     <string name="seccion_dns">DNS</string>
-    <string name="dns_desc">Upstream server used for allowed queries.</string>
+    <string name="dns_desc">Plain, unencrypted DNS. Used when DoT is off or as a fallback when TLS fails.</string>
 
     <string name="seccion_apps">Apps outside VPN</string>
+    <string name="aplicaciones">Apps</string>
     <string name="apps_desc">Selected apps bypass the VPN and are not filtered.</string>
     <string name="btn_elegir_apps">Choose apps</string>
     <string name="apps_count">Selected: %1$d</string>
@@ -131,7 +127,7 @@
 
     <!-- Bloqueo por IP/CIDR -->
     <string name="ip_blocklist">Block ad SDKs by IP</string>
-    <string name="ip_blocklist_desc">Blocks known ad SDK addresses by IP.</string>
+    <string name="ip_blocklist_desc">Routes ad SDK IP addresses into the local VPN and drops the connections. Works only while VPN is active.</string>
 
     <!-- Caché DNS -->
     <string name="dns_cache">DNS cache</string>
@@ -142,7 +138,7 @@
 
     <!-- Bloqueo DoH/DoT -->
     <string name="doh_block">Block known DoH/DoT resolvers</string>
-    <string name="doh_block_desc">Block encrypted DNS to known resolvers (Cloudflare, Quad9, AdGuard, etc.). Requires VPN active.</string>
+    <string name="doh_block_desc">Routes connections to known DoH/DoT servers (ports 443 and 853) into the local VPN and blocks them. Requires VPN active.</string>
 
     <!-- Modo por app -->
     <string name="mode_per_app">Filter only selected apps</string>
@@ -200,4 +196,68 @@
     <string name="otros_proyectos">Other projects by the developer</string>
     <string name="estrella_github">Star Blorek on GitHub</string>
     <string name="enlace_error">Could not open the link</string>
+    <string name="horario_titulo">Schedule</string>
+    <string name="horario_desc">Every day during this interval filtering is off: ads and trackers are not blocked. Protection works the rest of the day.</string>
+    <string name="horario_activo">Enable schedule</string>
+    <string name="horario_desde">Off from</string>
+    <string name="horario_hasta">Off until</string>
+    <string name="horario_separador">–</string>
+    <string name="horario_resumen">Filtering off every day: %1$s – %2$s</string>
+    <string name="horario_resumen_off">Schedule is off</string>
+    <string name="horario_igual">Start and end times must be different</string>
+    <string name="estado_pausado_horario">Paused by schedule</string>
+    <string name="notif_horario">Filtering is off during scheduled hours. DNS passes through.</string>
+    <string name="btn_horario">Schedule</string>
+    <string name="diagnostico_titulo">Diagnostics</string>
+    <string name="diagnostico_subtitulo">Blorek protection check</string>
+    <string name="diagnostico_btn">Diagnostics</string>
+    <string name="diagnostico_repetir">Run again</string>
+    <string name="diagnostico_verificando">Checking lists, network and DNS server…</string>
+    <string name="diagnostico_resumen_ok">Protection is working</string>
+    <string name="diagnostico_resumen_warn">Issues found</string>
+    <string name="diagnostico_resumen_error">Problems found</string>
+    <string name="diagnostico_resumen_checking">Checking…</string>
+    <string name="diagnostico_resumen_detalle">Checks: %1$d · errors: %2$d · warnings: %3$d</string>
+    <string name="diagnostico_modo_titulo">Protection mode</string>
+    <string name="diagnostico_modo_vpn_on">VPN is on</string>
+    <string name="diagnostico_modo_vpn_off">VPN is off. Turn on protection on the main screen.</string>
+    <string name="diagnostico_modo_root_on">Root mode is on</string>
+    <string name="diagnostico_modo_root_off">Root mode is off. Turn it on on the main screen.</string>
+    <string name="diagnostico_modo_dns">DNS mode uses system Private DNS</string>
+    <string name="diagnostico_pausa_titulo">Pause and schedule</string>
+    <string name="diagnostico_pausa_manual">Manual pause until %1$s</string>
+    <string name="diagnostico_pausa_manual_sin_hora">Manual pause is active</string>
+    <string name="diagnostico_pausa_horario">Filtering is off by schedule</string>
+    <string name="diagnostico_horario_activo">Schedule: filtering off %1$s – %2$s</string>
+    <string name="diagnostico_horario_off">Schedule is off</string>
+    <string name="diagnostico_listas_titulo">Blocklists</string>
+    <string name="diagnostico_listas_ok">Domains loaded: %1$d</string>
+    <string name="diagnostico_listas_sin">Downloaded lists not found; built-in rules are used (%1$d)</string>
+    <string name="diagnostico_bloqueo_titulo">Ad blocking</string>
+    <string name="diagnostico_bloqueo_ok">Ad domain is blocked, normal domain passes</string>
+    <string name="diagnostico_bloqueo_ads_fail">Domain %1$s is not blocked. Check the allowlist.</string>
+    <string name="diagnostico_bloqueo_normal_fail">Normal domain %1$s is blocked. Check the blocklist.</string>
+    <string name="diagnostico_red_titulo">Internet connection</string>
+    <string name="diagnostico_red_ok">Network is active</string>
+    <string name="diagnostico_red_sin_validar">Network is present, but internet access is not confirmed</string>
+    <string name="diagnostico_red_off">No internet connection</string>
+    <string name="diagnostico_dns_titulo">DNS server</string>
+    <string name="diagnostico_dot_ok">DoT · %1$s responds · %2$d ms</string>
+    <string name="diagnostico_dot_fail">DoT · %1$s is not responding: %2$s</string>
+    <string name="diagnostico_dns_ok">DNS %1$s responds · %2$d ms</string>
+    <string name="diagnostico_dns_fail">DNS %1$s is not responding: %2$s</string>
+    <string name="diagnostico_dns_privado_ok">System Private DNS: %1$s</string>
+    <string name="diagnostico_dns_privado_auto">System Private DNS: automatic</string>
+    <string name="diagnostico_dns_privado_off">System Private DNS is off</string>
+    <string name="diagnostico_dns_privado_unknown">Could not check system Private DNS</string>
+    <string name="diagnostico_dns_omitido">Check skipped: no network</string>
+    <string name="diagnostico_fallo_tiempo">timeout</string>
+    <string name="diagnostico_fallo_red">network error</string>
+    <string name="desc_vpn_extra">Local VPN without root. It intercepts DNS queries, checks them against the lists and blocks ads and trackers. Enabled IP and DoH/DoT blocking also routes matching connections through the VPN; other traffic goes directly.</string>
+    <string name="dot_fallback">Allow plain DNS when DoT fails</string>
+    <string name="dot_fallback_desc">If off, DNS queries are temporarily blocked instead of being sent unencrypted when TLS is unavailable.</string>
+    <string name="dns_resumen_plain">Now: plain DNS %1$s, unencrypted.</string>
+    <string name="dns_resumen_dot">Now: encrypted DoT %1$s. TLS failure fallback: plain DNS %2$s (unencrypted).</string>
+    <string name="dns_resumen_dot_sin_reserva">Now: encrypted DoT %1$s. Plain DNS is not used if TLS fails.</string>
+    <string name="porcentaje_bloqueadas">%1$s of queries</string>
 </resources>

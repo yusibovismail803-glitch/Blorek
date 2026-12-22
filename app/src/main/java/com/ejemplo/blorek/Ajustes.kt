@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.Context
 import android.content.SharedPreferences
 import android.content.res.Configuration
+import java.util.Calendar
 import java.util.Locale
 
 object Ajustes {
@@ -17,6 +18,7 @@ object Ajustes {
     const val CLAVE_DNS = "dns_upstream"
     const val CLAVE_DOT = "dot_activo"
     const val CLAVE_DOT_PROVEEDOR = "dot_proveedor"
+    const val CLAVE_DOT_FALLBACK = "dot_fallback"
     const val CLAVE_APPS = "apps_excluidas"
     const val CLAVE_APPS_CAMBIADAS = "apps_cambiadas"
     const val CLAVE_BLANCA = "blanca"
@@ -26,6 +28,9 @@ object Ajustes {
     const val CLAVE_ROOT_ACTIVO = "root_activo"
     const val CLAVE_RECREAR = "recrear"
     const val CLAVE_PAUSA_HASTA = "pausa_hasta"
+    const val CLAVE_HORARIO_ACTIVO = "horario_activo"
+    const val CLAVE_HORARIO_INICIO = "horario_inicio"
+    const val CLAVE_HORARIO_FIN = "horario_fin"
     // Nuevas claves
     const val CLAVE_VPN_IPV6 = "vpn_ipv6_enabled"
     const val CLAVE_IP_BLOCKLIST = "ip_blocklist_enabled"
@@ -51,6 +56,8 @@ object Ajustes {
     fun dot(contexto: Context): Boolean = prefs(contexto).getBoolean(CLAVE_DOT, true)
     fun dotProveedor(contexto: Context): String =
         prefs(contexto).getString(CLAVE_DOT_PROVEEDOR, "cloudflare") ?: "cloudflare"
+    fun dotFallback(contexto: Context): Boolean =
+        prefs(contexto).getBoolean(CLAVE_DOT_FALLBACK, true)
     
     // Nuevas opciones
     fun vpnIpv6(contexto: Context): Boolean = prefs(contexto).getBoolean(CLAVE_VPN_IPV6, false)
@@ -242,5 +249,40 @@ object Ajustes {
 
     fun reanudar(contexto: Context) {
         prefs(contexto).edit().putLong(CLAVE_PAUSA_HASTA, 0L).apply()
+    }
+
+    fun horarioActivo(contexto: Context): Boolean =
+        prefs(contexto).getBoolean(CLAVE_HORARIO_ACTIVO, false)
+
+    fun horarioInicio(contexto: Context): Int =
+        prefs(contexto).getInt(CLAVE_HORARIO_INICIO, 23 * 60).coerceIn(0, 24 * 60 - 1)
+
+    fun horarioFin(contexto: Context): Int =
+        prefs(contexto).getInt(CLAVE_HORARIO_FIN, 7 * 60).coerceIn(0, 24 * 60 - 1)
+
+    fun setHorarioActivo(contexto: Context, valor: Boolean) {
+        prefs(contexto).edit().putBoolean(CLAVE_HORARIO_ACTIVO, valor).apply()
+    }
+
+    fun setHorarioInicio(contexto: Context, minutos: Int) {
+        prefs(contexto).edit().putInt(CLAVE_HORARIO_INICIO, minutos.coerceIn(0, 24 * 60 - 1)).apply()
+    }
+
+    fun setHorarioFin(contexto: Context, minutos: Int) {
+        prefs(contexto).edit().putInt(CLAVE_HORARIO_FIN, minutos.coerceIn(0, 24 * 60 - 1)).apply()
+    }
+
+    fun enHorarioSilencio(contexto: Context, ahora: Long = System.currentTimeMillis()): Boolean {
+        if (!horarioActivo(contexto)) return false
+        val inicio = horarioInicio(contexto)
+        val fin = horarioFin(contexto)
+        if (inicio == fin) return false
+        val calendario = Calendar.getInstance().apply { timeInMillis = ahora }
+        val minuto = calendario.get(Calendar.HOUR_OF_DAY) * 60 + calendario.get(Calendar.MINUTE)
+        return if (inicio < fin) {
+            minuto >= inicio && minuto < fin
+        } else {
+            minuto >= inicio || minuto < fin
+        }
     }
 }

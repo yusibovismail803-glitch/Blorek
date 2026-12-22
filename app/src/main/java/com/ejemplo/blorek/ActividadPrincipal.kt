@@ -50,6 +50,7 @@ class ActividadPrincipal : Activity() {
     private lateinit var textoRoot: TextView
     private lateinit var textoListas: TextView
     private lateinit var botonActualizar: Button
+    private lateinit var botonDiagnostico: Button
     private lateinit var textoRegistro: TextView
     private lateinit var botonLimpiar: Button
 
@@ -102,6 +103,7 @@ class ActividadPrincipal : Activity() {
         textoRoot = findViewById(R.id.textoRoot)
         textoListas = findViewById(R.id.textoListas)
         botonActualizar = findViewById(R.id.botonActualizar)
+        botonDiagnostico = findViewById(R.id.botonDiagnostico)
         textoRegistro = findViewById(R.id.textoRegistro)
         botonLimpiar = findViewById(R.id.botonLimpiar)
 
@@ -120,6 +122,9 @@ class ActividadPrincipal : Activity() {
             startActivity(Intent(this, ActividadAjustes::class.java))
         }
         botonActualizar.setOnClickListener { actualizarListas() }
+        botonDiagnostico.setOnClickListener {
+            startActivity(Intent(this, ActividadDiagnostico::class.java))
+        }
         botonLimpiar.setOnClickListener {
             Estado.limpiarRecientes()
             pintarEstado()
@@ -155,9 +160,7 @@ class ActividadPrincipal : Activity() {
 
     private fun alPulsarPrincipal() {
         when (Ajustes.modo(this)) {
-            "dns" -> {
-                if (Ajustes.dot(this)) mostrarDoTDns() else abrirPrivateDns()
-            }
+            "dns" -> abrirPrivateDns()
             "root" -> alternarRoot()
             else -> {
                 if (Estado.activo) detenerVpn() else iniciarVpn()
@@ -245,6 +248,7 @@ class ActividadPrincipal : Activity() {
         Estado.ultimoError = null
         Ajustes.prefs(this).edit().putString(Ajustes.CLAVE_MODO, nuevo).apply()
         pintarEstado()
+        if (nuevo == "dns") abrirPrivateDns()
     }
 
     private fun descripcionModo(modo: String): String = when (modo) {
@@ -262,8 +266,6 @@ class ActividadPrincipal : Activity() {
             "root" -> rootActivo
             else -> false
         }
-        val dotDns = modo == "dns" && Ajustes.dot(this)
-
         punto.setBackgroundResource(if (activo) R.drawable.punto_activo else R.drawable.punto_inactivo)
         estadoTitulo.text = when {
             modo == "root" && rootActivo -> getString(R.string.estado_root)
@@ -275,12 +277,12 @@ class ActividadPrincipal : Activity() {
         estadoDetalle.text = when {
             modo == "vpn" && !activo && Estado.ultimoError != null -> Estado.ultimoError
             modo == "vpn" && activo && Estado.pausado -> getString(R.string.notif_pausada)
-            dotDns -> getString(R.string.desc_dns_dot)
+            modo == "vpn" && (Ajustes.ipBlocklist(this) || Ajustes.dohBlock(this)) ->
+                getString(R.string.desc_vpn_extra)
             else -> descripcionModo(modo)
         }
 
         botonPrincipal.text = when {
-            dotDns -> getString(R.string.btn_dns_dot)
             modo == "dns" -> getString(R.string.btn_private_dns)
             modo == "root" && rootActivo -> getString(R.string.btn_root_off)
             modo == "root" -> getString(R.string.btn_root_on)
@@ -300,10 +302,13 @@ class ActividadPrincipal : Activity() {
 
         val consultas = Estado.consultas.get()
         val bloqueadas = Estado.bloqueadas.get()
-        val porcentaje = if (consultas > 0) (bloqueadas * 100 / consultas) else 0
+        val porcentaje = if (consultas > 0) (bloqueadas * 100.0 / consultas) else 0.0
         numConsultas.text = consultas.toString()
         numBloqueadas.text = bloqueadas.toString()
-        numPorcentaje.text = "$porcentaje%"
+        numPorcentaje.text = getString(
+            R.string.porcentaje_bloqueadas,
+            String.format(java.util.Locale.getDefault(), "%.1f%%", porcentaje)
+        )
 
         textoListas.text = if (MotorBloqueo.hayListas(this)) {
             getString(R.string.listas_info, MotorBloqueo.total())
@@ -315,7 +320,9 @@ class ActividadPrincipal : Activity() {
         textoRegistro.text = if (recientes.isEmpty()) {
             getString(R.string.registro_vacio)
         } else {
-            recientes.take(15).joinToString("\n") { "• $it" }
+            recientes.take(15).joinToString("\n") {
+                if (it.veces > 1) "• ${it.dominio} ×${it.veces}" else "• ${it.dominio}"
+            }
         }
     }
 
@@ -401,19 +408,6 @@ class ActividadPrincipal : Activity() {
                 )
                 Toast.makeText(this, R.string.copiado, Toast.LENGTH_SHORT).show()
             }
-            .setNegativeButton(R.string.cancelar, null)
-            .show()
-    }
-
-    private fun mostrarDoTDns() {
-        AlertDialog.Builder(this)
-            .setTitle(R.string.dot_dns_titulo)
-            .setMessage(R.string.dot_dns_msg)
-            .setPositiveButton(R.string.dot_dns_ir) { _, _ ->
-                modoVpn.isChecked = true
-                iniciarVpn()
-            }
-            .setNeutralButton(R.string.dot_dns_sistema) { _, _ -> abrirPrivateDns() }
             .setNegativeButton(R.string.cancelar, null)
             .show()
     }
