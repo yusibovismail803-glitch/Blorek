@@ -23,4 +23,23 @@
     <color name="sobre_acento">#FFFFFF</color>
     <color name="blanco_70">#B3FFFFFF</color>
     <color name="blanco_40">#66FFFFFF</color>
+
+    <!-- Paleta Material You. En Android 12+ values-v31 la sustituye por los colores del sistema. -->
+    <color name="material_claro_fondo">@color/claro_fondo</color>
+    <color name="material_claro_superficie">@color/claro_superficie</color>
+    <color name="material_claro_superficie_alta">@color/claro_superficie_alta</color>
+    <color name="material_claro_texto">@color/claro_texto</color>
+    <color name="material_claro_suave">@color/claro_suave</color>
+    <color name="material_claro_borde">@color/claro_borde</color>
+    <color name="material_claro_acento">@color/naranja</color>
+    <color name="material_claro_sobre_acento">@color/sobre_acento</color>
+
+    <color name="material_oscuro_fondo">@color/oscuro_fondo</color>
+    <color name="material_oscuro_superficie">@color/oscuro_superficie</color>
+    <color name="material_oscuro_superficie_alta">@color/oscuro_superficie_alta</color>
+    <color name="material_oscuro_texto">@color/oscuro_texto</color>
+    <color name="material_oscuro_suave">@color/oscuro_suave</color>
+    <color name="material_oscuro_borde">@color/oscuro_borde</color>
+    <color name="material_oscuro_acento">@color/naranja</color>
+    <color name="material_oscuro_sobre_acento">@color/sobre_acento</color>
 </resources>

@@ -1,0 +1,17 @@
+Blorek is a local DNS ad and tracker blocker for Android. It filters DNS queries on your device using blocklists, so ads and trackers are blocked before they load. Other traffic goes directly. There is no account, no ads and no analytics.
+
+Features:
+- VPN mode: local VPN, no root required.
+- Private DNS mode: system encrypted DNS on Android 9+.
+- Root mode: edits /system/etc/hosts when root is available.
+- Blocklists: Hagezi, OISD, AdGuard DNS Filter and StevenBlack; update on demand.
+- Encrypted DNS (DoT): AdGuard, Cloudflare, Quad9, Google and NextDNS, with an optional plain-DNS fallback.
+- Anti-bypass: blocks known DoH/DoT resolvers and ad SDK IP ranges.
+- IPv6 DNS support, DNS cache and per-app control.
+- Pause protection, daily schedule and automatic blocklist updates.
+- Diagnostics, backup and restore.
+- Home screen widget and Quick Settings tile.
+- Light/dark theme, orange/blue accents and Material You on Android 12+.
+- 7 languages: English, Russian, Spanish, German, French, Ukrainian and Chinese.
+
+Blorek is free software under the MIT License. Source code and issue tracker: https://github.com/yusibovismail803-glitch/Blorek

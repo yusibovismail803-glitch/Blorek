@@ -86,7 +86,7 @@
                     android:layout_weight="1"
                     android:fontFamily="sans-serif-medium"
                     android:text="@string/estado_off"
-                    android:textColor="@color/blanco"
+                    android:textColor="?attr/blorekTexto"
                     android:textSize="22sp" />
             </LinearLayout>
 
@@ -97,7 +97,7 @@
                 android:layout_marginTop="10dp"
                 android:lineSpacingExtra="4dp"
                 android:text="@string/desc_vpn"
-                android:textColor="@color/blanco_70"
+                android:textColor="?attr/blorekTextoSuave"
                 android:textSize="14sp" />
 
             <!-- Botón grande de encendido/apagado -->
@@ -109,7 +109,7 @@
                 android:background="@drawable/fondo_boton_acento"
                 android:fontFamily="sans-serif-medium"
                 android:text="@string/btn_on"
-                android:textColor="@color/sobre_acento"
+                android:textColor="?attr/blorekSobreAcento"
                 android:textSize="17sp" />
 
         </LinearLayout>
@@ -244,7 +244,7 @@
             </RadioGroup>
         </LinearLayout>
 
-        <!-- Tarjeta: acciones rápidas -->
+        <!-- Tarjeta: списки блокировки -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -257,37 +257,67 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="sans-serif-medium"
-                android:text="@string/ajustes_titulo"
+                android:text="@string/listas_titulo"
                 android:textColor="?attr/blorekTexto"
                 android:textSize="16sp" />
 
-            <LinearLayout
+            <TextView
+                android:id="@+id/textoListas"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:orientation="vertical">
+                android:layout_marginTop="8dp"
+                android:fontFamily="sans-serif"
+                android:textColor="?attr/blorekTextoSuave"
+                android:textSize="13sp" />
 
-                <Button
-                    android:id="@+id/botonActualizar"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:background="@drawable/fondo_boton_claro"
-                    android:fontFamily="sans-serif-medium"
-                    android:text="@string/btn_actualizar"
-                    android:textColor="?attr/blorekTexto"
-                    android:textSize="15sp" />
+            <Button
+                android:id="@+id/botonActualizar"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/fondo_boton_claro"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/btn_actualizar"
+                android:textColor="?attr/blorekTexto"
+                android:textSize="15sp" />
+        </LinearLayout>
 
-                <Button
-                    android:id="@+id/botonDiagnostico"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:layout_marginTop="8dp"
-                    android:background="@drawable/fondo_boton_claro"
-                    android:fontFamily="sans-serif-medium"
-                    android:text="@string/diagnostico_btn"
-                    android:textColor="?attr/blorekTexto"
-                    android:textSize="15sp" />
-            </LinearLayout>
+        <!-- Tarjeta: диагностика -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/fondo_tarjeta_principal"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/diagnostico_titulo"
+                android:textColor="?attr/blorekTexto"
+                android:textSize="16sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:fontFamily="sans-serif"
+                android:text="@string/diagnostico_subtitulo"
+                android:textColor="?attr/blorekTextoSuave"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/botonDiagnostico"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/fondo_boton_claro"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/diagnostico_btn"
+                android:textColor="?attr/blorekTexto"
+                android:textSize="15sp" />
         </LinearLayout>
 
         <!-- Descripción del modo actual -->
@@ -311,16 +341,6 @@
             android:textSize="13sp"
             android:visibility="gone" />
 
-        <!-- Listas -->
-        <TextView
-            android:id="@+id/textoListas"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:fontFamily="sans-serif"
-            android:textColor="?attr/blorekTextoSuave"
-            android:textSize="13sp" />
-
         <!-- Registro reciente -->
         <LinearLayout
             android:layout_width="match_parent"
@@ -333,6 +353,8 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:baselineAligned="false"
+                android:gravity="center_vertical"
                 android:orientation="horizontal">
 
                 <TextView
@@ -340,6 +362,9 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:fontFamily="sans-serif-medium"
+                    android:includeFontPadding="true"
+                    android:paddingTop="2dp"
+                    android:paddingBottom="3dp"
                     android:text="@string/registro_titulo"
                     android:textColor="?attr/blorekTexto"
                     android:textSize="16sp" />
@@ -350,6 +375,13 @@
                     android:layout_height="wrap_content"
                     android:background="@android:color/transparent"
                     android:fontFamily="sans-serif"
+                    android:includeFontPadding="true"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="5dp"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="0dp"
                     android:text="@string/btn_limpiar"
                     android:textColor="?attr/blorekAcento"
                     android:textSize="13sp" />

@@ -19,8 +19,8 @@ android {
         applicationId = "com.ejemplo.blorek"
         minSdk = 24
         targetSdk = 36
-        versionCode = 6
-        versionName = "1.0.6"
+        versionCode = 8
+        versionName = "1.0.8"
     }
 
     signingConfigs {
@@ -35,6 +35,14 @@ android {
     }
 
     buildTypes {
+        getByName("debug") {
+            if (keystorePropertiesFile.exists() &&
+                keystoreProperties["debugAsRelease"] == "true"
+            ) {
+                isDebuggable = false
+                signingConfig = signingConfigs.getByName("release")
+            }
+        }
         release {
             isMinifyEnabled = false
             if (keystorePropertiesFile.exists()) {

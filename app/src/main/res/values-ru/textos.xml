@@ -79,6 +79,7 @@
     <string name="acento">Акцент</string>
     <string name="acento_naranja">Оранжевый</string>
     <string name="acento_azul">Синий</string>
+    <string name="acento_material">Material You</string>
     <string name="idioma">Язык</string>
 
     <string name="seccion_fuentes">Источники блоклистов</string>
@@ -162,7 +163,7 @@
     <string name="apps_desc_avanzadas">Исключить приложения из VPN. Они будут проходить без фильтрации.</string>
     <string name="acerca_texto">Blorek %1$s\n\nОткрытый блокировщик рекламы для Android.\nНикакого слежения, никаких аккаунтов.\n\nСписки DNS: Hagezi, OISD, AdGuard, StevenBlack\nКод: github.com/yusibovismail803-glitch/Blorek</string>
     <string name="licencias_titulo">Лицензии</string>
-    <string name="licencias_texto">Blorek использует открытые библиотеки и списки блокировки.\n\nСписки:\n• Hagezi (MIT)\n• OISD (MIT)\n• AdGuard DNS Filter (MIT)\n• StevenBlack/hosts (MIT)\n\nИконки: Material Design Icons (Apache 2.0)\n\nБиблиотеки платформы Android.\n\nСпасибо всем участникам.</string>
+    <string name="licencias_texto">Blorek распространяется как открытый код по лицензии MIT.\n\nСписки:\n• Hagezi (MIT)\n• OISD (MIT)\n• AdGuard DNS Filter (MIT)\n• StevenBlack/hosts (MIT)\n\nИконки: Material Design Icons (Apache 2.0)\n\nБиблиотеки платформы Android.\n\nСпасибо всем участникам.</string>
     <string name="idioma_sistema">По умолчанию (система)</string>
 
     <string name="estado_pausado">Защита на паузе</string>

@@ -59,4 +59,44 @@
         <item name="blorekAcento">@color/azul</item>
     </style>
 
+    <style name="Tema.Blorek.Claro.Material" parent="Tema.Blorek.Claro">
+        <item name="android:colorPrimary">@color/material_claro_acento</item>
+        <item name="android:colorPrimaryDark">@color/material_claro_fondo</item>
+        <item name="android:colorAccent">@color/material_claro_acento</item>
+        <item name="android:colorControlActivated">@color/material_claro_acento</item>
+        <item name="android:windowBackground">@color/material_claro_fondo</item>
+        <item name="android:statusBarColor">@color/material_claro_fondo</item>
+        <item name="android:navigationBarColor">@color/material_claro_superficie</item>
+        <item name="android:textColorPrimary">@color/material_claro_texto</item>
+        <item name="android:textColorSecondary">@color/material_claro_suave</item>
+        <item name="blorekFondo">@color/material_claro_fondo</item>
+        <item name="blorekSuperficie">@color/material_claro_superficie</item>
+        <item name="blorekSuperficieAlta">@color/material_claro_superficie_alta</item>
+        <item name="blorekTexto">@color/material_claro_texto</item>
+        <item name="blorekTextoSuave">@color/material_claro_suave</item>
+        <item name="blorekAcento">@color/material_claro_acento</item>
+        <item name="blorekSobreAcento">@color/material_claro_sobre_acento</item>
+        <item name="blorekBorde">@color/material_claro_borde</item>
+    </style>
+
+    <style name="Tema.Blorek.Oscuro.Material" parent="Tema.Blorek.Oscuro">
+        <item name="android:colorPrimary">@color/material_oscuro_acento</item>
+        <item name="android:colorPrimaryDark">@color/material_oscuro_fondo</item>
+        <item name="android:colorAccent">@color/material_oscuro_acento</item>
+        <item name="android:colorControlActivated">@color/material_oscuro_acento</item>
+        <item name="android:windowBackground">@color/material_oscuro_fondo</item>
+        <item name="android:statusBarColor">@color/material_oscuro_fondo</item>
+        <item name="android:navigationBarColor">@color/material_oscuro_superficie</item>
+        <item name="android:textColorPrimary">@color/material_oscuro_texto</item>
+        <item name="android:textColorSecondary">@color/material_oscuro_suave</item>
+        <item name="blorekFondo">@color/material_oscuro_fondo</item>
+        <item name="blorekSuperficie">@color/material_oscuro_superficie</item>
+        <item name="blorekSuperficieAlta">@color/material_oscuro_superficie_alta</item>
+        <item name="blorekTexto">@color/material_oscuro_texto</item>
+        <item name="blorekTextoSuave">@color/material_oscuro_suave</item>
+        <item name="blorekAcento">@color/material_oscuro_acento</item>
+        <item name="blorekSobreAcento">@color/material_oscuro_sobre_acento</item>
+        <item name="blorekBorde">@color/material_oscuro_borde</item>
+    </style>
+
 </resources>

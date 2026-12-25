@@ -1,0 +1,5 @@
+- Material You dynamic colors on Android 12+
+- Separate Blocklists and Diagnostics cards on the main screen
+- Fixed light theme colors and the Recent blocks heading
+- Added English and Russian README files and the MIT license
+- Updated version to 1.0.8

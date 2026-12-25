@@ -116,13 +116,12 @@
                 android:id="@+id/grupoAcento"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal">
+                android:orientation="vertical">
 
                 <RadioButton
                     android:id="@+id/acentoNaranja"
-                    android:layout_width="0dp"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
                     android:buttonTint="@color/naranja"
                     android:text="@string/acento_naranja"
                     android:textColor="?attr/blorekTexto"
@@ -130,11 +129,19 @@
 
                 <RadioButton
                     android:id="@+id/acentoAzul"
-                    android:layout_width="0dp"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
                     android:buttonTint="@color/azul"
                     android:text="@string/acento_azul"
+                    android:textColor="?attr/blorekTexto"
+                    android:textSize="14sp" />
+
+                <RadioButton
+                    android:id="@+id/acentoMaterial"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="?attr/blorekAcento"
+                    android:text="@string/acento_material"
                     android:textColor="?attr/blorekTexto"
                     android:textSize="14sp" />
             </RadioGroup>

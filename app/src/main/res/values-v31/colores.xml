@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="material_claro_fondo">@android:color/system_neutral1_50</color>
+    <color name="material_claro_superficie">@android:color/system_neutral1_0</color>
+    <color name="material_claro_superficie_alta">@android:color/system_neutral2_50</color>
+    <color name="material_claro_texto">@android:color/system_neutral1_900</color>
+    <color name="material_claro_suave">@android:color/system_neutral1_600</color>
+    <color name="material_claro_borde">@android:color/system_neutral2_100</color>
+    <color name="material_claro_acento">@android:color/system_accent1_600</color>
+    <color name="material_claro_sobre_acento">@android:color/system_accent1_0</color>
+
+    <color name="material_oscuro_fondo">@android:color/system_neutral1_900</color>
+    <color name="material_oscuro_superficie">@android:color/system_neutral2_800</color>
+    <color name="material_oscuro_superficie_alta">@android:color/system_neutral2_700</color>
+    <color name="material_oscuro_texto">@android:color/system_neutral1_50</color>
+    <color name="material_oscuro_suave">@android:color/system_neutral1_300</color>
+    <color name="material_oscuro_borde">@android:color/system_neutral2_600</color>
+    <color name="material_oscuro_acento">@android:color/system_accent1_200</color>
+    <color name="material_oscuro_sobre_acento">@android:color/system_accent1_900</color>
+</resources>

@@ -79,6 +79,7 @@
     <string name="acento">Accent</string>
     <string name="acento_naranja">Orange</string>
     <string name="acento_azul">Bleu</string>
+    <string name="acento_material">Material You</string>
     <string name="idioma">Langue</string>
     <string name="idioma_sistema">Langue du système</string>
 

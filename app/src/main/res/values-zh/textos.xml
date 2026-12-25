@@ -79,6 +79,7 @@
     <string name="acento">强调色</string>
     <string name="acento_naranja">橙色</string>
     <string name="acento_azul">蓝色</string>
+    <string name="acento_material">Material You</string>
     <string name="idioma">语言</string>
     <string name="idioma_sistema">系统语言</string>
 

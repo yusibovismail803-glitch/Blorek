@@ -124,11 +124,13 @@ object Ajustes {
 
     fun estilo(contexto: Context): Int {
         val oscuro = esOscuro(contexto)
-        val azul = acento(contexto) == "azul"
+        val acento = acento(contexto)
         return when {
-            oscuro && azul -> R.style.Tema_Blorek_Oscuro_Azul
+            acento == "material" && oscuro -> R.style.Tema_Blorek_Oscuro_Material
+            acento == "material" -> R.style.Tema_Blorek_Claro_Material
+            oscuro && acento == "azul" -> R.style.Tema_Blorek_Oscuro_Azul
             oscuro -> R.style.Tema_Blorek_Oscuro
-            azul -> R.style.Tema_Blorek_Claro_Azul
+            acento == "azul" -> R.style.Tema_Blorek_Claro_Azul
             else -> R.style.Tema_Blorek_Claro
         }
     }

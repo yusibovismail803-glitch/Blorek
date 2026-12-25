@@ -79,6 +79,7 @@
     <string name="acento">Акцент</string>
     <string name="acento_naranja">Помаранчевий</string>
     <string name="acento_azul">Синій</string>
+    <string name="acento_material">Material You</string>
     <string name="idioma">Мова</string>
     <string name="idioma_sistema">Системна мова</string>
 

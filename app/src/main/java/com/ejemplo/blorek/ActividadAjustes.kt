@@ -45,6 +45,7 @@ class ActividadAjustes : Activity() {
     private lateinit var grupoAcento: RadioGroup
     private lateinit var acentoNaranja: RadioButton
     private lateinit var acentoAzul: RadioButton
+    private lateinit var acentoMaterial: RadioButton
     private lateinit var selectorIdioma: Spinner
     private lateinit var contenedorFuentes: LinearLayout
     private lateinit var selectorDns: Spinner
@@ -128,6 +129,7 @@ class ActividadAjustes : Activity() {
         grupoAcento = findViewById(R.id.grupoAcento)
         acentoNaranja = findViewById(R.id.acentoNaranja)
         acentoAzul = findViewById(R.id.acentoAzul)
+        acentoMaterial = findViewById(R.id.acentoMaterial)
         selectorIdioma = findViewById(R.id.selectorIdioma)
         contenedorFuentes = findViewById(R.id.contenedorFuentes)
         selectorDns = findViewById(R.id.selectorDns)
@@ -174,9 +176,17 @@ class ActividadAjustes : Activity() {
             recreate()
         }
 
-        if (Ajustes.acento(this) == "azul") acentoAzul.isChecked = true else acentoNaranja.isChecked = true
+        when (Ajustes.acento(this)) {
+            "azul" -> acentoAzul.isChecked = true
+            "material" -> acentoMaterial.isChecked = true
+            else -> acentoNaranja.isChecked = true
+        }
         grupoAcento.setOnCheckedChangeListener { _, id ->
-            val acento = if (id == R.id.acentoAzul) "azul" else "naranja"
+            val acento = when (id) {
+                R.id.acentoAzul -> "azul"
+                R.id.acentoMaterial -> "material"
+                else -> "naranja"
+            }
             Ajustes.prefs(this).edit().putString(Ajustes.CLAVE_ACENTO, acento).apply()
             Ajustes.marcarRecrear(this)
             recreate()
