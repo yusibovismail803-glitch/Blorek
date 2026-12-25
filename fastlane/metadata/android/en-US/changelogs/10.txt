@@ -1,0 +1,2 @@
+- Updated signing key with rotation for Android 8+ compatibility
+- Updated version to 1.0.10

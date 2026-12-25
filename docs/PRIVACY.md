@@ -1,7 +1,7 @@
 # Политика конфиденциальности Blorek / Blorek Privacy Policy
 
-Дата вступления в силу: 25 декабря 2026 г. · Версия приложения: 1.0.9
-Effective date: December 25, 2026 · App version: 1.0.9
+Дата вступления в силу: 25 декабря 2026 г. · Версия приложения: 1.0.10
+Effective date: December 25, 2026 · App version: 1.0.10
 
 ## Русский
 
