@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="margen_horizontal_principal">32dp</dimen>
+    <dimen name="margen_horizontal">32dp</dimen>
+    <dimen name="margen_superior">30dp</dimen>
+    <dimen name="margen_inferior">36dp</dimen>
+    <dimen name="padding_tarjeta">24dp</dimen>
+    <dimen name="padding_tarjeta_principal">28dp</dimen>
+    <dimen name="padding_estadistica">22dp</dimen>
+    <dimen name="titulo_principal">40sp</dimen>
+    <dimen name="titulo_pantalla">28sp</dimen>
+    <dimen name="titulo_resumen">24sp</dimen>
+    <dimen name="texto_estado">26sp</dimen>
+    <dimen name="num_estadistica">32sp</dimen>
+    <dimen name="altura_boton_principal">60dp</dimen>
+    <dimen name="altura_boton">54dp</dimen>
+    <dimen name="ancho_max_contenido">680dp</dimen>
+</resources>

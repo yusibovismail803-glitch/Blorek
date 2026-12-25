@@ -49,6 +49,7 @@ class ActividadApps : Activity() {
         Ajustes.aplicarTema(this)
         super.onCreate(estado)
         setContentView(R.layout.actividad_apps)
+        Pantalla.adaptar(this, findViewById(R.id.contenidoPantalla))
         enlazarVistas()
 
         modoFiltrar = intent.getBooleanExtra("modo_filtrar", false)

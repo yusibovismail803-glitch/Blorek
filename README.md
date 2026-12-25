@@ -2,12 +2,12 @@
 
 [![Latest release](https://img.shields.io/github/v/release/yusibovismail803-glitch/Blorek)](https://github.com/yusibovismail803-glitch/Blorek/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Android 7.0+](https://img.shields.io/badge/Android-7.0%2B-3DDC84?logo=android&logoColor=white)](#)
+[![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)](#)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.0.21-7F52FF?logo=kotlin&logoColor=white)](#)
 
 Local DNS ad & tracker blocker for Android. No root required in VPN mode. It intercepts DNS queries on the device, checks them against blocklists, and blocks ads and trackers. Other traffic goes directly.
 
-**Latest release:** [Download APK](https://github.com/yusibovismail803-glitch/Blorek/releases/latest) · **Android:** 7.0+ (minSdk 24) · **License:** MIT
+**Latest release:** [Download APK](https://github.com/yusibovismail803-glitch/Blorek/releases/latest) · **Android:** 8.0+ (minSdk 26) · **License:** MIT · [Privacy policy](docs/PRIVACY.md)
 
 [Русская версия](README.ru.md)
 
@@ -55,7 +55,7 @@ No data is sent to any external analytics or account service. Blocklists are dow
 ./gradlew assembleDebug
 ```
 
-Or open the project in Android Studio. Kotlin + Gradle, AGP 8.7.2, Kotlin 2.0.21, compileSdk 36, minSdk 24. No AndroidX or Compose dependencies.
+Or open the project in Android Studio. Kotlin + Gradle, AGP 8.7.2, Kotlin 2.0.21, compileSdk 36, minSdk 26. No AndroidX or Compose dependencies.
 
 The APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
 

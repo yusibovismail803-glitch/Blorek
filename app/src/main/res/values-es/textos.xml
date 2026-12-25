@@ -185,6 +185,7 @@
     <string name="tile_inactivo">Blorek: inactivo</string>
     <string name="otros_proyectos">Otros proyectos del desarrollador</string>
     <string name="estrella_github">Dar una estrella en GitHub</string>
+    <string name="politica_privacidad">Política de privacidad</string>
     <string name="enlace_error">No se pudo abrir el enlace</string>
     <string name="horario_titulo">Horario</string>
     <string name="horario_desc">Cada día, durante este intervalo el filtrado está desactivado: no se bloquean anuncios ni rastreadores. El resto del día la protección funciona.</string>

@@ -2,12 +2,12 @@
 
 [![Последний релиз](https://img.shields.io/github/v/release/yusibovismail803-glitch/Blorek)](https://github.com/yusibovismail803-glitch/Blorek/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Android 7.0+](https://img.shields.io/badge/Android-7.0%2B-3DDC84?logo=android&logoColor=white)](#)
+[![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)](#)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.0.21-7F52FF?logo=kotlin&logoColor=white)](#)
 
 Локальный блокировщик рекламы и трекеров для Android на уровне DNS. В режиме VPN root не нужен. Blorek перехватывает DNS-запросы на телефоне, проверяет их по спискам и блокирует рекламу и трекеры. Остальной трафик идёт напрямую.
 
-**Последний релиз:** [Скачать APK](https://github.com/yusibovismail803-glitch/Blorek/releases/latest) · **Android:** 7.0+ (minSdk 24) · **Лицензия:** MIT
+**Последний релиз:** [Скачать APK](https://github.com/yusibovismail803-glitch/Blorek/releases/latest) · **Android:** 8.0+ (minSdk 26) · **Лицензия:** MIT · [Политика конфиденциальности](docs/PRIVACY.md)
 
 [English version](README.md)
 
@@ -55,7 +55,7 @@ Blorek поднимает локальный VPN, который пропуск�
 ./gradlew assembleDebug
 ```
 
-Или откройте проект в Android Studio. Kotlin + Gradle, AGP 8.7.2, Kotlin 2.0.21, compileSdk 36, minSdk 24. Без AndroidX и Compose.
+Или откройте проект в Android Studio. Kotlin + Gradle, AGP 8.7.2, Kotlin 2.0.21, compileSdk 36, minSdk 26. Без AndroidX и Compose.
 
 APK появится в `app/build/outputs/apk/debug/app-debug.apk`.
 

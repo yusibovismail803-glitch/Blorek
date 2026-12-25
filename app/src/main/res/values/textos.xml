@@ -196,6 +196,7 @@
     <string name="tile_inactivo">Blorek: inactive</string>
     <string name="otros_proyectos">Other projects by the developer</string>
     <string name="estrella_github">Star Blorek on GitHub</string>
+    <string name="politica_privacidad">Privacy policy</string>
     <string name="enlace_error">Could not open the link</string>
     <string name="horario_titulo">Schedule</string>
     <string name="horario_desc">Every day during this interval filtering is off: ads and trackers are not blocked. Protection works the rest of the day.</string>

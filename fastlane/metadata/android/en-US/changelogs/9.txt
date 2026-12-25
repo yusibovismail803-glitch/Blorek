@@ -1,0 +1,6 @@
+- Minimum supported Android version is now 8.0
+- Added Privacy policy link in Settings
+- Added adaptive launcher icon with the same design
+- Adapted the interface for small phones, foldables and wide screens
+- Updated app icon for RuStore (512x512)
+- Updated version to 1.0.9

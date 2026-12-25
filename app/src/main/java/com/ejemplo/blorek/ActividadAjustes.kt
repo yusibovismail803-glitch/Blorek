@@ -36,6 +36,7 @@ class ActividadAjustes : Activity() {
     companion object {
         private const val URL_PROYECTOS = "https://github.com/yusibovismail803-glitch?tab=repositories"
         private const val URL_REPO = "https://github.com/yusibovismail803-glitch/Blorek"
+        private const val URL_PRIVACIDAD = "https://github.com/yusibovismail803-glitch/Blorek/blob/main/docs/PRIVACY.md"
     }
 
     private lateinit var grupoTema: RadioGroup
@@ -69,6 +70,7 @@ class ActividadAjustes : Activity() {
     private lateinit var selectorAutoUpdateInterval: Spinner
     private lateinit var botonOtrosProyectos: Button
     private lateinit var botonEstrellaGithub: Button
+    private lateinit var botonPoliticaPrivacidad: Button
     private lateinit var checkHorario: CheckBox
     private lateinit var botonHoraInicio: Button
     private lateinit var botonHoraFin: Button
@@ -103,6 +105,7 @@ class ActividadAjustes : Activity() {
         Ajustes.aplicarTema(this)
         super.onCreate(estado)
         setContentView(R.layout.actividad_ajustes)
+        Pantalla.adaptar(this, findViewById(R.id.contenidoPantalla))
         enlazarVistas()
 
         findViewById<ImageButton>(R.id.botonAtras).setOnClickListener { finish() }
@@ -153,6 +156,7 @@ class ActividadAjustes : Activity() {
         selectorAutoUpdateInterval = findViewById(R.id.selectorAutoUpdateInterval)
         botonOtrosProyectos = findViewById(R.id.botonOtrosProyectos)
         botonEstrellaGithub = findViewById(R.id.botonEstrellaGithub)
+        botonPoliticaPrivacidad = findViewById(R.id.botonPoliticaPrivacidad)
         checkHorario = findViewById(R.id.checkHorario)
         botonHoraInicio = findViewById(R.id.botonHoraInicio)
         botonHoraFin = findViewById(R.id.botonHoraFin)
@@ -231,6 +235,10 @@ class ActividadAjustes : Activity() {
         for (fuente in DescargadorListas.FUENTES) {
             val bloque = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
             val casilla = CheckBox(this)
+            casilla.layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            )
             casilla.text = getString(fuente.nombreRes)
             casilla.setTextColor(colorTema(R.attr.blorekTexto))
             casilla.buttonTintList = ColorStateList.valueOf(colorTema(R.attr.blorekAcento))
@@ -242,9 +250,14 @@ class ActividadAjustes : Activity() {
                 prefs.edit().putBoolean("fuente_" + fuente.id, marcado).apply()
             }
             val estado = TextView(this)
+            estado.layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            )
             estado.setTextColor(colorTema(R.attr.blorekTextoSuave))
             estado.textSize = 11f
-            estado.setPadding(64, 0, 0, 10)
+            val densidad = resources.displayMetrics.density
+            estado.setPadding((44 * densidad).toInt(), 0, 0, (6 * densidad).toInt())
             val (tiempo, error) = Ajustes.estadoFuente(this, fuente.id)
             estado.text = when {
                 error != null -> getString(R.string.fuente_estado_error, error)
@@ -533,6 +546,7 @@ class ActividadAjustes : Activity() {
         textoAcerca.text = getString(R.string.acerca_texto, version)
         botonOtrosProyectos.setOnClickListener { abrirEnlace(URL_PROYECTOS) }
         botonEstrellaGithub.setOnClickListener { abrirEnlace(URL_REPO) }
+        botonPoliticaPrivacidad.setOnClickListener { abrirEnlace(URL_PRIVACIDAD) }
     }
 
     private fun abrirEnlace(url: String) {

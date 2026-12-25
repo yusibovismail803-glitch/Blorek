@@ -61,6 +61,7 @@ class ActividadDiagnostico : Activity() {
         Ajustes.aplicarTema(this)
         super.onCreate(estado)
         setContentView(R.layout.actividad_diagnostico)
+        Pantalla.adaptar(this, findViewById(R.id.contenidoPantalla))
         puntoResumen = findViewById(R.id.puntoResumen)
         textoResumen = findViewById(R.id.textoResumen)
         textoResumenDetalle = findViewById(R.id.textoResumenDetalle)

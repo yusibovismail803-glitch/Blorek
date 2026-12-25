@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/contenidoPantalla"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="?attr/blorekFondo"
@@ -10,9 +11,9 @@
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingStart="20dp"
-        android:paddingTop="22dp"
-        android:paddingEnd="20dp">
+        android:paddingStart="@dimen/margen_horizontal"
+        android:paddingTop="@dimen/margen_superior"
+        android:paddingEnd="@dimen/margen_horizontal">
 
         <ImageButton
             android:id="@+id/botonAtras"
@@ -33,16 +34,16 @@
             android:fontFamily="sans-serif-medium"
             android:text="@string/apps_titulo"
             android:textColor="?attr/blorekTexto"
-            android:textSize="22sp" />
+            android:textSize="@dimen/titulo_pantalla" />
     </LinearLayout>
 
     <TextView
         android:id="@+id/notaApps"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingStart="20dp"
+        android:paddingStart="@dimen/margen_horizontal"
         android:paddingTop="4dp"
-        android:paddingEnd="20dp"
+        android:paddingEnd="@dimen/margen_horizontal"
         android:text="@string/apps_nota"
         android:textColor="?attr/blorekTextoSuave"
         android:textSize="12sp" />
@@ -51,9 +52,9 @@
         android:id="@+id/campoBuscar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="20dp"
+        android:layout_marginStart="@dimen/margen_horizontal"
         android:layout_marginTop="12dp"
-        android:layout_marginEnd="20dp"
+        android:layout_marginEnd="@dimen/margen_horizontal"
         android:background="@drawable/fondo_campo"
         android:hint="@string/apps_buscar"
         android:inputType="text"
@@ -67,9 +68,9 @@
         android:id="@+id/textoSeleccion"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingStart="20dp"
+        android:paddingStart="@dimen/margen_horizontal"
         android:paddingTop="8dp"
-        android:paddingEnd="20dp"
+        android:paddingEnd="@dimen/margen_horizontal"
         android:textColor="?attr/blorekTextoSuave"
         android:textSize="12sp" />
 
@@ -102,12 +103,14 @@
         android:id="@+id/botonListo"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="20dp"
+        android:layout_marginStart="@dimen/margen_horizontal"
         android:layout_marginTop="10dp"
-        android:layout_marginEnd="20dp"
-        android:layout_marginBottom="20dp"
+        android:layout_marginEnd="@dimen/margen_horizontal"
+        android:layout_marginBottom="@dimen/margen_inferior"
         android:background="@drawable/fondo_boton_acento"
-        android:minHeight="50dp"
+        android:minHeight="@dimen/altura_boton"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
         android:text="@string/btn_listo"
         android:textAllCaps="false"
         android:textColor="?attr/blorekSobreAcento"

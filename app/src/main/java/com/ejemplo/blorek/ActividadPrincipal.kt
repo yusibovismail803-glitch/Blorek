@@ -78,6 +78,7 @@ class ActividadPrincipal : Activity() {
         super.onCreate(estado)
         Estado.modo = Ajustes.modo(this)
         setContentView(R.layout.actividad_principal)
+        Pantalla.adaptar(this, findViewById(R.id.contenidoPantalla))
         enlazarVistas()
         configurar()
         if (!MotorBloqueo.estaCargado()) cargarListasEnSegundoPlano()

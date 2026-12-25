@@ -135,6 +135,7 @@
     <string name="toast_apps_guardadas">Apps außerhalb des VPN aktualisiert</string>
     <string name="otros_proyectos">Weitere Projekte des Entwicklers</string>
     <string name="estrella_github">Auf GitHub einen Stern geben</string>
+    <string name="politica_privacidad">Datenschutzerklärung</string>
     <string name="enlace_error">Link konnte nicht geöffnet werden</string>
     <string name="horario_titulo">Zeitplan</string>
     <string name="horario_desc">Jeden Tag ist die Filterung in diesem Zeitraum aus: Werbung und Tracker werden nicht blockiert. Außerhalb dieses Zeitraums ist der Schutz aktiv.</string>

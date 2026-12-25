@@ -135,6 +135,7 @@
     <string name="toast_apps_guardadas">Apps hors VPN mises à jour</string>
     <string name="otros_proyectos">Autres projets du développeur</string>
     <string name="estrella_github">Ajouter une étoile sur GitHub</string>
+    <string name="politica_privacidad">Politique de confidentialité</string>
     <string name="enlace_error">Lien impossible à ouvrir</string>
     <string name="horario_titulo">Planification</string>
     <string name="horario_desc">Chaque jour, pendant cet intervalle le filtrage est désactivé : pubs et traqueurs ne sont pas bloqués. Le reste de la journée, la protection fonctionne.</string>

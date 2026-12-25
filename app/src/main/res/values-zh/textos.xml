@@ -135,6 +135,7 @@
     <string name="toast_apps_guardadas">VPN 外应用已更新</string>
     <string name="otros_proyectos">开发者的其他项目</string>
     <string name="estrella_github">在 GitHub 上点星</string>
+    <string name="politica_privacidad">隐私政策</string>
     <string name="enlace_error">无法打开链接</string>
     <string name="horario_titulo">时间表</string>
     <string name="horario_desc">每天在此时间段内关闭过滤：不拦截广告和跟踪器。其余时间保护正常生效。</string>

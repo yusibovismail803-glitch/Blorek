@@ -1,4 +1,4 @@
-Blorek is a local DNS ad and tracker blocker for Android. It filters DNS queries on your device using blocklists, so ads and trackers are blocked before they load. Other traffic goes directly. There is no account, no ads and no analytics.
+Blorek is a local DNS ad and tracker blocker for Android 8.0 and newer. It filters DNS queries on your device using blocklists, so ads and trackers are blocked before they load. Other traffic goes directly. There is no account, no ads and no analytics.
 
 Features:
 - VPN mode: local VPN, no root required.
@@ -15,3 +15,4 @@ Features:
 - 7 languages: English, Russian, Spanish, German, French, Ukrainian and Chinese.
 
 Blorek is free software under the MIT License. Source code and issue tracker: https://github.com/yusibovismail803-glitch/Blorek
+Privacy policy: https://github.com/yusibovismail803-glitch/Blorek/blob/main/docs/PRIVACY.md

@@ -195,6 +195,7 @@
     <string name="tile_inactivo">Blorek: неактивно</string>
     <string name="otros_proyectos">Другие проекты разработчика</string>
     <string name="estrella_github">Поставить звезду на GitHub</string>
+    <string name="politica_privacidad">Политика конфиденциальности</string>
     <string name="enlace_error">Не удалось открыть ссылку</string>
     <string name="horario_titulo">Расписание</string>
     <string name="horario_desc">Каждый день в указанный интервал фильтрация выключена: реклама и трекеры не блокируются. В остальное время защита работает.</string>

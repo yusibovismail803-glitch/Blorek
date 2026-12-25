@@ -135,6 +135,7 @@
     <string name="toast_apps_guardadas">Застосунки поза VPN оновлено</string>
     <string name="otros_proyectos">Інші проєкти розробника</string>
     <string name="estrella_github">Поставити зірку на GitHub</string>
+    <string name="politica_privacidad">Політика конфіденційності</string>
     <string name="enlace_error">Не вдалося відкрити посилання</string>
     <string name="horario_titulo">Розклад</string>
     <string name="horario_desc">Щодня в цей інтервал фільтрація вимкнена: реклама й трекери не блокуються. В решту часу захист працює.</string>

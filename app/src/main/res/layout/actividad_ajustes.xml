@@ -7,13 +7,14 @@
     android:scrollbars="none">
 
     <LinearLayout
+        android:id="@+id/contenidoPantalla"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingStart="20dp"
-        android:paddingTop="22dp"
-        android:paddingEnd="20dp"
-        android:paddingBottom="26dp">
+        android:paddingStart="@dimen/margen_horizontal"
+        android:paddingTop="@dimen/margen_superior"
+        android:paddingEnd="@dimen/margen_horizontal"
+        android:paddingBottom="@dimen/margen_inferior">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -39,7 +40,7 @@
                 android:fontFamily="sans-serif-medium"
                 android:text="@string/ajustes_titulo"
                 android:textColor="?attr/blorekTexto"
-                android:textSize="24sp" />
+                android:textSize="@dimen/titulo_pantalla" />
         </LinearLayout>
 
         <LinearLayout
@@ -49,7 +50,7 @@
             android:background="@drawable/fondo_tarjeta"
             android:elevation="1dp"
             android:orientation="vertical"
-            android:padding="18dp">
+            android:padding="@dimen/padding_tarjeta">
 
             <TextView
                 android:layout_width="match_parent"
@@ -71,13 +72,12 @@
                 android:id="@+id/grupoTema"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal">
+                android:orientation="vertical">
 
                 <RadioButton
                     android:id="@+id/temaSistema"
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
                     android:buttonTint="?attr/blorekAcento"
                     android:text="@string/tema_sistema"
                     android:textColor="?attr/blorekTexto"
@@ -85,9 +85,8 @@
 
                 <RadioButton
                     android:id="@+id/temaClaro"
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
                     android:buttonTint="?attr/blorekAcento"
                     android:text="@string/tema_claro"
                     android:textColor="?attr/blorekTexto"
@@ -95,9 +94,8 @@
 
                 <RadioButton
                     android:id="@+id/temaOscuro"
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
                     android:buttonTint="?attr/blorekAcento"
                     android:text="@string/tema_oscuro"
                     android:textColor="?attr/blorekTexto"
@@ -120,7 +118,7 @@
 
                 <RadioButton
                     android:id="@+id/acentoNaranja"
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:buttonTint="@color/naranja"
                     android:text="@string/acento_naranja"
@@ -129,7 +127,7 @@
 
                 <RadioButton
                     android:id="@+id/acentoAzul"
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:buttonTint="@color/azul"
                     android:text="@string/acento_azul"
@@ -138,7 +136,7 @@
 
                 <RadioButton
                     android:id="@+id/acentoMaterial"
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:buttonTint="?attr/blorekAcento"
                     android:text="@string/acento_material"
@@ -154,7 +152,7 @@
             android:background="@drawable/fondo_tarjeta"
             android:elevation="1dp"
             android:orientation="vertical"
-            android:padding="18dp">
+            android:padding="@dimen/padding_tarjeta">
 
             <TextView
                 android:layout_width="match_parent"
@@ -180,7 +178,7 @@
             android:background="@drawable/fondo_tarjeta"
             android:elevation="1dp"
             android:orientation="vertical"
-            android:padding="18dp">
+            android:padding="@dimen/padding_tarjeta">
 
             <TextView
                 android:layout_width="match_parent"
@@ -205,7 +203,7 @@
             android:background="@drawable/fondo_tarjeta"
             android:elevation="1dp"
             android:orientation="vertical"
-            android:padding="18dp">
+            android:padding="@dimen/padding_tarjeta">
 
             <TextView
                 android:layout_width="match_parent"
@@ -310,7 +308,7 @@
             android:background="@drawable/fondo_tarjeta"
             android:elevation="1dp"
             android:orientation="vertical"
-            android:padding="18dp">
+            android:padding="@dimen/padding_tarjeta">
 
             <TextView
                 android:layout_width="match_parent"
@@ -394,13 +392,15 @@
 
             <Button
                 android:id="@+id/botonElegirAppsFiltrar"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:background="@drawable/fondo_boton_contorno"
-                android:minHeight="44dp"
+                android:minHeight="@dimen/altura_boton"
                 android:paddingStart="16dp"
+                android:paddingTop="8dp"
                 android:paddingEnd="16dp"
+                android:paddingBottom="8dp"
                 android:text="@string/btn_select_apps"
                 android:textAllCaps="false"
                 android:textColor="?attr/blorekAcento"
@@ -415,7 +415,7 @@
             android:background="@drawable/fondo_tarjeta"
             android:elevation="1dp"
             android:orientation="vertical"
-            android:padding="18dp">
+            android:padding="@dimen/padding_tarjeta">
 
             <TextView
                 android:layout_width="match_parent"
@@ -487,7 +487,7 @@
             android:background="@drawable/fondo_tarjeta"
             android:elevation="1dp"
             android:orientation="vertical"
-            android:padding="18dp">
+            android:padding="@dimen/padding_tarjeta">
 
             <TextView
                 android:layout_width="match_parent"
@@ -542,7 +542,7 @@
                         android:layout_marginTop="6dp"
                         android:background="@drawable/fondo_boton_contorno"
                         android:fontFamily="sans-serif-medium"
-                        android:minHeight="48dp"
+                        android:minHeight="@dimen/altura_boton"
                         android:stateListAnimator="@null"
                         android:textAllCaps="false"
                         android:textColor="?attr/blorekAcento"
@@ -579,7 +579,7 @@
                         android:layout_marginTop="6dp"
                         android:background="@drawable/fondo_boton_contorno"
                         android:fontFamily="sans-serif-medium"
-                        android:minHeight="48dp"
+                        android:minHeight="@dimen/altura_boton"
                         android:stateListAnimator="@null"
                         android:textAllCaps="false"
                         android:textColor="?attr/blorekAcento"
@@ -604,7 +604,7 @@
             android:background="@drawable/fondo_tarjeta"
             android:elevation="1dp"
             android:orientation="vertical"
-            android:padding="18dp">
+            android:padding="@dimen/padding_tarjeta">
 
             <TextView
                 android:layout_width="match_parent"
@@ -626,25 +626,26 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+                android:orientation="vertical">
 
                 <TextView
                     android:id="@+id/textoAppsCount"
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
                     android:textColor="?attr/blorekTextoSuave"
                     android:textSize="13sp" />
 
                 <Button
                     android:id="@+id/botonElegirApps"
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
                     android:background="@drawable/fondo_boton_contorno"
-                    android:minHeight="44dp"
+                    android:minHeight="@dimen/altura_boton"
                     android:paddingStart="16dp"
+                    android:paddingTop="8dp"
                     android:paddingEnd="16dp"
+                    android:paddingBottom="8dp"
                     android:text="@string/btn_elegir_apps"
                     android:textAllCaps="false"
                     android:textColor="?attr/blorekAcento"
@@ -661,7 +662,7 @@
             android:background="@drawable/fondo_tarjeta"
             android:elevation="1dp"
             android:orientation="vertical"
-            android:padding="18dp">
+            android:padding="@dimen/padding_tarjeta">
 
             <TextView
                 android:layout_width="match_parent"
@@ -685,7 +686,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:background="@drawable/fondo_boton_contorno"
-                android:minHeight="44dp"
+                android:minHeight="@dimen/altura_boton"
                 android:text="@string/diagnostico_btn"
                 android:textAllCaps="false"
                 android:textColor="?attr/blorekAcento"
@@ -699,7 +700,7 @@
             android:background="@drawable/fondo_tarjeta"
             android:elevation="1dp"
             android:orientation="vertical"
-            android:padding="18dp">
+            android:padding="@dimen/padding_tarjeta">
 
             <TextView
                 android:layout_width="match_parent"
@@ -724,7 +725,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:background="@drawable/fondo_boton_contorno"
-                android:minHeight="44dp"
+                android:minHeight="@dimen/altura_boton"
                 android:text="@string/otros_proyectos"
                 android:textAllCaps="false"
                 android:textColor="?attr/blorekAcento"
@@ -736,8 +737,20 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:background="@drawable/fondo_boton_contorno"
-                android:minHeight="44dp"
+                android:minHeight="@dimen/altura_boton"
                 android:text="@string/estrella_github"
+                android:textAllCaps="false"
+                android:textColor="?attr/blorekAcento"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/botonPoliticaPrivacidad"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/fondo_boton_contorno"
+                android:minHeight="@dimen/altura_boton"
+                android:text="@string/politica_privacidad"
                 android:textAllCaps="false"
                 android:textColor="?attr/blorekAcento"
                 android:textSize="14sp" />
@@ -748,7 +761,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:background="@drawable/fondo_boton_acento"
-                android:minHeight="44dp"
+                android:minHeight="@dimen/altura_boton"
                 android:text="@string/licencias_titulo"
                 android:textAllCaps="false"
                 android:textColor="?attr/blorekSobreAcento"

@@ -5,6 +5,7 @@
     <color name="verde">#22A06B</color>
     <color name="rojo">#E5484D</color>
     <color name="blanco">#FFFFFF</color>
+    <color name="icono_fondo_adaptativo">#0E6FE2</color>
 
     <color name="claro_fondo">#F4F1EA</color>
     <color name="claro_superficie">#FFFFFF</color>

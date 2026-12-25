@@ -5,9 +5,9 @@
     android:background="?android:attr/selectableItemBackground"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:paddingStart="20dp"
+    android:paddingStart="@dimen/margen_horizontal"
     android:paddingTop="8dp"
-    android:paddingEnd="20dp"
+    android:paddingEnd="@dimen/margen_horizontal"
     android:paddingBottom="8dp">
 
     <ImageView
