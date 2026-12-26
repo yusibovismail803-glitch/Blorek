@@ -12,6 +12,13 @@ object PaqueteDns {
     )
 
     fun leerConsulta(datos: ByteArray): Consulta? {
+        val nativo = NucleoRust.leerConsulta(datos)
+        if (nativo != null) return nativo
+        if (NucleoRust.disponible()) return null
+        return leerConsultaKotlin(datos)
+    }
+
+    private fun leerConsultaKotlin(datos: ByteArray): Consulta? {
         if (datos.size < 12) return null
         val id = PaqueteRed.u16(datos, 0)
         val flags = PaqueteRed.u16(datos, 2)
@@ -50,7 +57,10 @@ object PaqueteDns {
         return Consulta(id, flags, nombre.toString(), tipo, clase, pregunta)
     }
 
-    fun respuestaBloqueada(consulta: Consulta): ByteArray {
+    fun respuestaBloqueada(consulta: Consulta): ByteArray =
+        NucleoRust.respuestaBloqueada(consulta) ?: respuestaBloqueadaKotlin(consulta)
+
+    private fun respuestaBloqueadaKotlin(consulta: Consulta): ByteArray {
         val tipo = consulta.tipo
         val conIp = tipo == 1 || tipo == 28
         val longitudIp = when (tipo) {
@@ -91,9 +101,15 @@ object PaqueteDns {
     }
 
     fun respuestaTruncada(respuesta: ByteArray): Boolean =
+        NucleoRust.respuestaTruncada(respuesta) ?: respuestaTruncadaKotlin(respuesta)
+
+    private fun respuestaTruncadaKotlin(respuesta: ByteArray): Boolean =
         respuesta.size >= 4 && (PaqueteRed.u16(respuesta, 2) and 0x0200) != 0
 
-    fun ttlMinimo(respuesta: ByteArray): Int {
+    fun ttlMinimo(respuesta: ByteArray): Int =
+        NucleoRust.ttlMinimo(respuesta) ?: ttlMinimoKotlin(respuesta)
+
+    private fun ttlMinimoKotlin(respuesta: ByteArray): Int {
         if (respuesta.size < 12) return 0
         val respuestas = PaqueteRed.u16(respuesta, 6)
         if (respuestas < 1) return 0
@@ -143,7 +159,10 @@ object PaqueteDns {
             (datos[pos + 3].toInt() and 0xFF)
     }
 
-    fun respuestaError(consulta: Consulta): ByteArray {
+    fun respuestaError(consulta: Consulta): ByteArray =
+        NucleoRust.respuestaError(consulta) ?: respuestaErrorKotlin(consulta)
+
+    private fun respuestaErrorKotlin(consulta: Consulta): ByteArray {
         val salida = ByteArray(12 + consulta.pregunta.size)
         PaqueteRed.escribirU16(salida, 0, consulta.id)
         val flags = 0x8000 or (consulta.flags and 0x0100) or 0x0080 or 2

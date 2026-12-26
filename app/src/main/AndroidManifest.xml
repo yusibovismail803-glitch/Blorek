@@ -80,6 +80,8 @@
         <!-- Botón en panel de rápidos ajustes -->
         <service
             android:name=".TileServicio"
+            android:icon="@drawable/ic_tile"
+            android:label="@string/nombre_app"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
             android:exported="true">
             <intent-filter>

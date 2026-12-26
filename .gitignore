@@ -19,3 +19,6 @@ adjuntos/
 *.jks
 keystore.properties
 .hefesto/
+
+# Rust
+rust/**/target/

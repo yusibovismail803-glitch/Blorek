@@ -10,6 +10,8 @@ object BloqueadorIp {
 
     @Volatile
     private var rangos: List<Cidr> = emptyList()
+    @Volatile
+    private var nativoListo = false
 
     data class Cidr(
         val red: ByteArray,
@@ -30,8 +32,10 @@ object BloqueadorIp {
         } catch (e: Exception) {
             Log.w(ETIQUETA, "No se pudo cargar ip_blocklist.txt", e)
         }
-        rangos = lista.distinctBy { it.red.contentToString() + "/" + it.prefijo }
-        Log.i(ETIQUETA, "Cargados ${rangos.size} rangos IP")
+        val cargados = lista.distinctBy { it.red.contentToString() + "/" + it.prefijo }
+        rangos = cargados
+        nativoListo = NucleoRust.cargarRangosIp(serializarRangos(cargados))
+        Log.i(ETIQUETA, "Cargados ${cargados.size} rangos IP")
     }
 
     fun rutas(): List<Cidr> =
@@ -43,13 +47,33 @@ object BloqueadorIp {
     }
 
     fun coincidir(ipDestino: ByteArray, inicio: Int, longitud: Int): Boolean {
-        if (inicio < 0 || longitud <= 0 || inicio + longitud > ipDestino.size) return false
+        if (inicio < 0 || longitud <= 0 || inicio.toLong() + longitud > ipDestino.size) return false
+        if (nativoListo) {
+            val nativo = NucleoRust.coincidirIp(ipDestino, inicio, longitud)
+            if (nativo != null) return nativo
+            nativoListo = false
+        }
         val lista = rangos
         for (rango in lista) {
             if (rango.red.size != longitud) continue
             if (coincidePrefijo(ipDestino, inicio, rango.red, rango.prefijo)) return true
         }
         return false
+    }
+
+    private fun serializarRangos(lista: List<Cidr>): ByteArray {
+        val validos = lista.filter { it.red.size == 4 || it.red.size == 16 }
+        var total = 0
+        for (rango in validos) total += 2 + rango.red.size
+        val salida = ByteArray(total)
+        var pos = 0
+        for (rango in validos) {
+            salida[pos++] = rango.red.size.toByte()
+            rango.red.copyInto(salida, pos)
+            pos += rango.red.size
+            salida[pos++] = rango.prefijo.toByte()
+        }
+        return salida
     }
 
     private fun coincidePrefijo(ip: ByteArray, inicio: Int, red: ByteArray, prefijo: Int): Boolean {

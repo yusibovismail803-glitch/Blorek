@@ -203,6 +203,7 @@ object MotorBloqueo {
         excepciones = permitidos
         totalCargados = conjunto.size
         recargarReglas(contexto)
+        NucleoRust.cargarDominios(dominios, excepciones)
         cargado = true
     }
 
@@ -212,6 +213,7 @@ object MotorBloqueo {
         negra = normalizar(prefs.getStringSet(Ajustes.CLAVE_NEGRA, emptySet()))
         versionReglas++
         cacheDecisiones.clear()
+        NucleoRust.actualizarUsuario(blanca, negra)
     }
 
     private fun normalizar(origen: Set<String>?): Set<String> {
@@ -265,6 +267,8 @@ object MotorBloqueo {
     )
 
     fun estaBloqueado(host: String): Boolean {
+        val nativo = NucleoRust.estaBloqueado(host)
+        if (nativo != null) return nativo
         val h = normalizarHost(host)
         if (h.isEmpty()) return false
         cacheDecisiones[h]?.let { return it }
