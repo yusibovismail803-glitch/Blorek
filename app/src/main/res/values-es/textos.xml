@@ -2,16 +2,18 @@
 <resources>
     <string name="nombre_app">Blorek</string>
     <string name="lema">Bloqueador de anuncios · VPN · DNS · hosts</string>
-
     <string name="estado_off">La protección está desactivada</string>
     <string name="estado_on">La protección está activa</string>
     <string name="estado_root">Modo root activo</string>
     <string name="btn_on">Activar protección</string>
     <string name="btn_off">Desactivar</string>
+    <string name="btn_on_desc">Anuncios y rastreadores bloqueados</string>
+    <string name="btn_off_desc">Sin protección activa</string>
+    <string name="principal_estado_off">Bloqueo desactivado</string>
+    <string name="principal_pista_encender">Toca para activar</string>
     <string name="btn_private_dns">Abrir DNS privado</string>
     <string name="btn_root_on">Activar con root</string>
     <string name="btn_root_off">Desactivar modo root</string>
-
     <string name="modo_titulo">Modo</string>
     <string name="modo_vpn">VPN</string>
     <string name="modo_dns">DNS</string>
@@ -19,27 +21,22 @@
     <string name="desc_vpn">VPN local sin root. Intercepta las consultas DNS, las compara con las listas y bloquea anuncios y rastreadores. El resto del tráfico va directo.</string>
     <string name="desc_dns">DNS privado del sistema (Android 9+). Cifra y filtra el DNS de todas las apps. Sin root; se configura a mano.</string>
     <string name="desc_root">Reescribe /system/etc/hosts con root. Funciona incluso en apps que evitan la VPN. Requiere root; sin él, usa VPN.</string>
-
     <string name="consultas">consultas</string>
+    <string name="bloqueos">bloqueos</string>
     <string name="bloqueadas">bloqueadas</string>
     <string name="porcentaje">porcentaje</string>
-
     <string name="listas_titulo">Listas de bloqueo</string>
     <string name="listas_info">Dominios cargados: %1$d</string>
     <string name="btn_actualizar">Actualizar listas</string>
     <string name="btn_actualizando">Descargando…</string>
-
     <string name="registro_titulo">Bloqueos recientes</string>
     <string name="registro_vacio">Aún no se ha bloqueado nada.</string>
     <string name="btn_limpiar">Limpiar</string>
-
     <string name="ajustes">Ajustes</string>
     <string name="pie">Blorek filtra el DNS en tu teléfono. Sin cuenta y sin enviar datos.</string>
-
     <string name="intro_titulo">Blorek — protección contra anuncios</string>
     <string name="intro_texto">Elige cómo protegerte:\n\n• VPN — sin root, filtra el DNS en el teléfono. Recomendado.\n• DNS privado — DNS cifrado del sistema en Android 9+.\n• Root — edita hosts si ya tienes root.\n\nLa mayoría debe usar VPN. El sistema pedirá permiso una vez; es normal.</string>
     <string name="intro_ok">Entendido</string>
-
     <string name="root_si">Acceso root disponible.</string>
     <string name="root_no">No se encontró root. El modo VPN funciona sin él.</string>
     <string name="dns_servidor">DNS normal (reserva)</string>
@@ -48,7 +45,6 @@
     <string name="dot_servidor">Servidor DoT (DNS cifrado)</string>
     <string name="listas_sin_descargar">Listas no descargadas: pulsa «Actualizar listas».</string>
     <string name="listas_error_auto">No se pudieron descargar las listas. Comprueba la conexión.</string>
-
     <string name="toast_sin_permiso_vpn">No se concedió permiso de VPN</string>
     <string name="toast_spiski_obnovleny">Listas actualizadas: %1$d dominios</string>
     <string name="err_vpn">La VPN local no pudo iniciarse. Comprueba que no haya otra VPN activa e inténtalo de nuevo.</string>
@@ -60,7 +56,6 @@
     <string name="regla_anadida">Regla añadida</string>
     <string name="toast_root_on">hosts montado con root</string>
     <string name="toast_root_off">Cambios de root revertidos</string>
-
     <string name="privacidad_titulo">DNS privado</string>
     <string name="privacidad_msg">1. Abre Ajustes → Conexiones → Más ajustes de conexión → DNS privado.\n2. Elige «Nombre de host del proveedor de DNS privado».\n3. Pega dns.adguard-dns.com y pulsa Guardar.\n\nEn Samsung nuevos: Ajustes → Red → DNS privado. Si no aparece, busca «DNS privado» en Ajustes.\n\nCifra el DNS de todas las apps. Desactiva la VPN de Blorek mientras lo uses.</string>
     <string name="privacidad_ruta">Ruta: Ajustes → Conexiones → Más ajustes de conexión → DNS privado. O busca «DNS privado» en Ajustes.</string>
@@ -69,83 +64,67 @@
     <string name="copiado">Copiado</string>
     <string name="cancelar">Cancelar</string>
     <string name="ok">OK</string>
-
-    <string name="ajustes_titulo">Ajustes</string>
+    <string name="ajustes_titulo">Ajustes de la aplicación</string>
     <string name="seccion_apariencia">Apariencia</string>
     <string name="tema">Tema</string>
     <string name="tema_sistema">Sistema</string>
     <string name="tema_claro">Claro</string>
     <string name="tema_oscuro">Oscuro</string>
     <string name="acento">Acento</string>
+    <string name="acento_violeta">Violeta</string>
     <string name="acento_naranja">Naranja</string>
     <string name="acento_azul">Azul</string>
-    <string name="acento_material">Material You</string>
     <string name="idioma">Idioma</string>
-
+    <string name="seccion_fuentes">Fuentes de listas de bloqueo</string>
     <string name="seccion_dns">DNS</string>
     <string name="dns_desc">DNS normal sin cifrar. Se usa cuando DoT está desactivado o como reserva si falla TLS.</string>
-
     <string name="seccion_apps">Apps fuera de la VPN</string>
+    <string name="aplicaciones">Aplicaciones</string>
     <string name="apps_desc">Las apps elegidas evitan la VPN y no se filtran.</string>
     <string name="btn_elegir_apps">Elegir apps</string>
     <string name="apps_count">Elegidas: %1$d</string>
-
     <string name="seccion_about">Acerca de</string>
     <string name="about_text">Blorek %1$s\nFiltro DNS local. El modo VPN no necesita root.</string>
     <string name="volver">Atrás</string>
-
     <string name="apps_titulo">Apps fuera de la VPN</string>
+    <string name="apps_filtrar_titulo">Aplicaciones a filtrar</string>
+    <string name="apps_filtrar_nota">Solo las aplicaciones seleccionadas pasarán por la VPN. Los cambios se aplican la próxima vez que se inicie la protección.</string>
     <string name="apps_buscar">Buscar apps</string>
     <string name="apps_vacio">No se encontraron apps</string>
     <string name="apps_excluidas">Elegidas: %1$d</string>
     <string name="apps_nota">Estas apps no pasarán por la VPN. Los cambios se aplican al reiniciar la protección.</string>
     <string name="btn_listo">Listo</string>
-
     <string name="notif_stats">%1$d consultas · %2$d bloqueadas</string>
     <string name="toast_apps_guardadas">Apps fuera de la VPN actualizadas</string>
-    <!-- Nuevas fuentes de bloqueo -->
+    <string name="fuente_ads">Anuncios y rastreadores</string>
+    <string name="fuente_malware">Malware y phishing</string>
+    <string name="fuente_extra">Lista adicional</string>
     <string name="fuente_ultimate">Hagezi Ultimate</string>
-    <string name="fuente_ultimate_desc">Lista completa de Hagezi (anuncios + seguimiento + malware + phishing).</string>
     <string name="fuente_oisd">OISD</string>
-    <string name="fuente_oisd_desc">Lista unificada, actualizada a menudo, optimizada para móviles. Buen equilibrio cobertura/falsos positivos.</string>
-    <string name="fuente_adguard">AdGuard DNS Filter</string>
-    <string name="fuente_adguard_desc">Filtro oficial de AdGuard para DNS. Enfocado en anuncios y rastreadores móviles.</string>
-
-    <!-- IPv6 en VPN -->
+    <string name="fuente_adguard">Filtro DNS de AdGuard</string>
     <string name="vpn_ipv6">IPv6 en VPN</string>
     <string name="vpn_ipv6_desc">Filtrar DNS por IPv6 también. Algunas apps usan IPv6 y saltan la VPN solo IPv4.</string>
-
-    <!-- Bloqueo por IP/CIDR -->
     <string name="ip_blocklist">Bloquear SDKs de anuncios por IP</string>
     <string name="ip_blocklist_desc">Dirige las direcciones IP de SDK publicitarios a la VPN local y descarta las conexiones. Solo funciona con la VPN activa.</string>
-
-    <!-- Caché DNS -->
     <string name="dns_cache">Caché DNS</string>
     <string name="dns_cache_desc">Guardar respuestas DNS en caché local para reducir latencia. TTL configurable.</string>
     <string name="dns_cache_ttl">TTL de caché (segundos)</string>
     <string name="dns_cache_max">Máx. entradas en caché</string>
     <string name="dns_cache_stats">Caché: %1$d entradas, %2$.0f%% aciertos</string>
-
-    <!-- Bloqueo DoH/DoT -->
     <string name="doh_block">Bloquear DoH/DoT del sistema</string>
     <string name="doh_block_desc">Dirige las conexiones a servidores DoH/DoT conocidos (puertos 443 y 853) a la VPN local y las bloquea. Requiere VPN activa.</string>
-
-    <!-- Modo por app -->
     <string name="mode_per_app">Filtrar solo apps seleccionadas</string>
     <string name="mode_per_app_desc">Filtrar DNS solo para las apps que elijas. Las demás saltan la VPN.</string>
     <string name="btn_select_apps">Seleccionar apps a filtrar</string>
-
-    <!-- Auto-update -->
     <string name="auto_update">Autoactualizar listas</string>
     <string name="auto_update_desc">Descargar listas de bloqueo actualizadas periódicamente en segundo plano (solo Wi-Fi).</string>
+    <string name="toast_reiniciar_vpn">Reinicia la VPN para aplicar esta opción.</string>
     <string name="auto_update_interval">Intervalo de actualización</string>
     <string name="auto_update_12h">Cada 12 horas</string>
     <string name="auto_update_24h">Cada 24 horas</string>
     <string name="auto_update_weekly">Semanal</string>
-
     <string name="btn_abrir_ajustes_dns">Abrir ajustes DNS privado</string>
     <string name="btn_copiar_dns">Copiar dirección DNS</string>
-
     <string name="opciones_avanzadas">Opciones avanzadas</string>
     <string name="apps_excluidas_count">Apps excluidas: %1$d</string>
     <string name="apps_filtrar_count">Apps filtradas: %1$d</string>
@@ -155,28 +134,24 @@
     <string name="licencias_titulo">Licencias</string>
     <string name="licencias_texto">Blorek es open source bajo la licencia MIT.\n\nListas:\n• Hagezi (MIT)\n• OISD (MIT)\n• AdGuard DNS Filter (MIT)\n• StevenBlack/hosts (MIT)\n\nIconos: Material Design Icons (Apache 2.0)\n\nLibrerías de la plataforma Android.\n\nGracias a todos los contribuyentes.</string>
     <string name="idioma_sistema">Sistema (por defecto)</string>
-
-    <string name="estado_pausado">Protection paused</string>
-    <string name="notif_pausada">Filtering paused. DNS passes through.</string>
-    <string name="btn_pausar">Pause</string>
-    <string name="btn_reanudar">Resume</string>
-    <string name="btn_pausar_5">Pause 5 min</string>
-    <string name="toast_pausado">Protection paused</string>
-    <string name="toast_reanudado">Protection resumed</string>
-    <string name="auto_update_wifi_only">Wi-Fi only</string>
-    <string name="auto_update_wifi_only_desc">Download updates only on Wi-Fi.</string>
-    <string name="auto_update_charging_only">Charging only</string>
-    <string name="auto_update_charging_only_desc">Download updates only while charging.</string>
-    <string name="fuente_estado_ok">Updated: %1$s</string>
-    <string name="fuente_estado_error">Error: %1$s</string>
-    <string name="fuente_estado_nunca">Not downloaded yet</string>
-    <string name="backup_titulo">Backup</string>
-    <string name="btn_exportar">Export settings</string>
-    <string name="btn_importar">Import settings</string>
-    <string name="export_ok">Settings exported</string>
-    <string name="export_error">Could not export settings</string>
-    <string name="import_ok">Settings imported</string>
-    <string name="import_error">Could not import settings</string>
+    <string name="estado_pausado">Protección en pausa</string>
+    <string name="notif_pausada">Filtrado en pausa. El DNS pasa sin bloqueo.</string>
+    <string name="btn_pausar">Pausar</string>
+    <string name="btn_reanudar">Reanudar</string>
+    <string name="btn_pausar_5">Pausar 5 min</string>
+    <string name="toast_pausado">Protección en pausa</string>
+    <string name="toast_reanudado">Protección reanudada</string>
+    <string name="auto_update_wifi_only">Solo Wi-Fi</string>
+    <string name="auto_update_wifi_only_desc">Descargar actualizaciones solo por Wi-Fi.</string>
+    <string name="auto_update_charging_only">Solo cargando</string>
+    <string name="auto_update_charging_only_desc">Descargar actualizaciones solo mientras se carga.</string>
+    <string name="backup_titulo">Copia de seguridad</string>
+    <string name="btn_exportar">Exportar ajustes</string>
+    <string name="btn_importar">Importar ajustes</string>
+    <string name="export_ok">Ajustes exportados</string>
+    <string name="export_error">No se pudieron exportar los ajustes</string>
+    <string name="import_ok">Ajustes importados</string>
+    <string name="import_error">No se pudieron importar los ajustes</string>
     <string name="widget_estado_on">Protección activa</string>
     <string name="widget_estado_off">Protección desactivada</string>
     <string name="widget_btn_encender">Encender</string>
@@ -251,4 +226,52 @@
     <string name="dns_resumen_dot">Ahora: DoT cifrado %1$s. Reserva si falla TLS: DNS normal %2$s (sin cifrar).</string>
     <string name="dns_resumen_dot_sin_reserva">Ahora: DoT cifrado %1$s. Si falla TLS no se usa DNS normal.</string>
     <string name="porcentaje_bloqueadas">%1$s de las consultas</string>
+    <string name="perfil_por_defecto">Predeterminado</string>
+    <string name="perfiles_titulo">Perfiles</string>
+    <string name="perfil_nuevo">Nuevo perfil</string>
+    <string name="perfil_nombre_hint">Nombre (Casa, Trabajo…)</string>
+    <string name="perfil_crear">Crear</string>
+    <string name="perfil_eliminar">Eliminar perfil</string>
+    <string name="perfil_eliminar_msg">¿Eliminar el perfil «%1$s»? No se puede deshacer.</string>
+    <string name="perfil_no_eliminar_por_defecto">El perfil predeterminado no se puede eliminar.</string>
+    <string name="perfil_aplicado">Perfil aplicado: %1$s</string>
+    <string name="widget_perfil">Perfil</string>
+    <string name="widget_perfil_cambiar">Elegir perfil</string>
+    <string name="fondo_titulo">Fondo</string>
+    <string name="fondo_desc">Fondo animado detrás de las tarjetas.</string>
+    <string name="fondo_clasico">Clásico (color del tema)</string>
+    <string name="fondo_estrellas">Lluvia de estrellas</string>
+    <string name="fondo_nieve">Nevada</string>
+    <string name="fondo_aurora">Aurora</string>
+    <string name="fondo_burbujas">Luces flotantes</string>
+    <string name="fondo_intensidad">Densidad de animación</string>
+    <string name="fondo_resumen">Fondo actual: %1$s · densidad %2$d%%</string>
+    <string name="fondo_btn">Cambiar fondo</string>
+    <string name="nav_principal">Protección</string>
+    <string name="nav_bloqueo">Bloqueo</string>
+    <string name="nav_ajustes">App</string>
+    <string name="nav_estilo_titulo">Panel inferior</string>
+    <string name="nav_estilo_desc">Elige el aspecto de la barra inferior.</string>
+    <string name="nav_estilo_liquido">Vidrio líquido</string>
+    <string name="nav_estilo_cristal">Cristal</string>
+    <string name="nav_estilo_negro">Negra</string>
+    <string name="nav_estilo_tema">Como el tema</string>
+    <string name="bloqueo_titulo">Ajustes de bloqueo</string>
+    <string name="seccion_auto_update">Actualizar listas automáticamente</string>
+    <string name="seccion_horario">Horario</string>
+    <string name="horario_activar">Activar horario</string>
+    <string name="horario_inicio">Hora de inicio</string>
+    <string name="horario_fin">Hora de fin</string>
+    <string name="seccion_avanzadas">Avanzado</string>
+    <string name="modo_por_app">Modo por aplicación</string>
+    <string name="modo_por_app_desc">Elige qué aplicaciones se filtran. Las demás pasan por la VPN sin filtrado.</string>
+    <string name="btn_elegir_apps_filtrar">Elegir aplicaciones a filtrar</string>
+    <string name="dot_desc_short">Cifra el DNS con DoT. Si falla TLS, vuelve al DNS normal (salvo que esté desactivado).</string>
+    <string name="btn_otros_proyectos">Otros proyectos</string>
+    <string name="btn_estrella_github">Marcar con estrella en GitHub</string>
+    <string name="btn_politica_privacidad">Política de privacidad</string>
+    <string name="diagnostico">Diagnóstico</string>
+    <string name="about_version">Versión</string>
+    <string name="about_license">Licencia: MIT</string>
+    <string name="about_repo">Repositorio: github.com/yusibovismail803-glitch/Blorek</string>
 </resources>

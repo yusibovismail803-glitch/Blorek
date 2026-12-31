@@ -34,7 +34,7 @@ object BloqueadorIp {
         }
         val cargados = lista.distinctBy { it.red.contentToString() + "/" + it.prefijo }
         rangos = cargados
-        nativoListo = NucleoRust.cargarRangosIp(serializarRangos(cargados))
+        nativoListo = NucleoCpp.cargarRangosIp(serializarRangos(cargados))
         Log.i(ETIQUETA, "Cargados ${cargados.size} rangos IP")
     }
 
@@ -49,7 +49,7 @@ object BloqueadorIp {
     fun coincidir(ipDestino: ByteArray, inicio: Int, longitud: Int): Boolean {
         if (inicio < 0 || longitud <= 0 || inicio.toLong() + longitud > ipDestino.size) return false
         if (nativoListo) {
-            val nativo = NucleoRust.coincidirIp(ipDestino, inicio, longitud)
+            val nativo = NucleoCpp.coincidirIp(ipDestino, inicio, longitud)
             if (nativo != null) return nativo
             nativoListo = false
         }

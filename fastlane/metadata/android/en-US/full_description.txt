@@ -11,7 +11,7 @@ Features:
 - Pause protection, daily schedule and automatic blocklist updates.
 - Diagnostics, backup and restore.
 - Home screen widget and Quick Settings tile.
-- Light/dark theme, orange/blue accents and Material You on Android 12+.
+- Light/dark theme and violet/orange/blue accents.
 - 7 languages: English, Russian, Spanish, German, French, Ukrainian and Chinese.
 
 Blorek is free software under the MIT License. Source code and issue tracker: https://github.com/yusibovismail803-glitch/Blorek

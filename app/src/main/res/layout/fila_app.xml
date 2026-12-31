@@ -42,11 +42,12 @@
             android:textSize="11sp" />
     </LinearLayout>
 
-    <CheckBox
+    <Switch
         android:id="@+id/checkApp"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:buttonTint="?attr/blorekAcento"
         android:clickable="false"
-        android:focusable="false" />
+        android:focusable="false"
+        android:showText="false"
+        android:thumbTint="?attr/blorekAcento" />
 </LinearLayout>

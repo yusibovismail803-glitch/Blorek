@@ -8,6 +8,10 @@
     <string name="estado_root">Root mode is on</string>
     <string name="btn_on">Turn on protection</string>
     <string name="btn_off">Turn off</string>
+    <string name="btn_on_desc">Ads &amp; trackers blocked</string>
+    <string name="btn_off_desc">No protection active</string>
+    <string name="principal_estado_off">Blocking is off</string>
+    <string name="principal_pista_encender">Tap to turn on</string>
     <string name="btn_private_dns">Open Private DNS</string>
     <string name="btn_root_on">Enable via root</string>
     <string name="btn_root_off">Disable root mode</string>
@@ -71,16 +75,16 @@
     <string name="cancelar">Cancel</string>
     <string name="ok">OK</string>
 
-    <string name="ajustes_titulo">Settings</string>
+    <string name="ajustes_titulo">App settings</string>
     <string name="seccion_apariencia">Appearance</string>
     <string name="tema">Theme</string>
     <string name="tema_sistema">System</string>
     <string name="tema_claro">Light</string>
     <string name="tema_oscuro">Dark</string>
     <string name="acento">Accent</string>
+    <string name="acento_violeta">Violet</string>
     <string name="acento_naranja">Orange</string>
     <string name="acento_azul">Blue</string>
-    <string name="acento_material">Material You</string>
     <string name="idioma">Language</string>
 
     <string name="seccion_fuentes">Blocklist sources</string>
@@ -110,17 +114,11 @@
     <string name="toast_apps_guardadas">Apps outside VPN updated</string>
     <!-- Nuevas fuentes de bloqueo -->
     <string name="fuente_ads">Ads and trackers</string>
-    <string name="fuente_ads_desc">Hagezi Pro: ads, trackers, malware and phishing.</string>
     <string name="fuente_malware">Malware and phishing</string>
-    <string name="fuente_malware_desc">Hagezi TIF Mini: current threat feeds, smaller for phones.</string>
     <string name="fuente_extra">Extra list</string>
-    <string name="fuente_extra_desc">StevenBlack hosts: additional ad domains.</string>
     <string name="fuente_ultimate">Hagezi Ultimate</string>
-    <string name="fuente_ultimate_desc">Complete Hagezi list (ads + tracking + malware + phishing).</string>
     <string name="fuente_oisd">OISD</string>
-    <string name="fuente_oisd_desc">Unified list, frequently updated, optimized for mobile. Good balance of coverage and false positives.</string>
     <string name="fuente_adguard">AdGuard DNS Filter</string>
-    <string name="fuente_adguard_desc">Official AdGuard filter for DNS. Focused on mobile ads and trackers.</string>
 
     <!-- IPv6 en VPN -->
     <string name="vpn_ipv6">Enable IPv6 in VPN</string>
@@ -178,9 +176,6 @@
     <string name="auto_update_wifi_only_desc">Download updates only on Wi-Fi.</string>
     <string name="auto_update_charging_only">Charging only</string>
     <string name="auto_update_charging_only_desc">Download updates only while charging.</string>
-    <string name="fuente_estado_ok">Updated: %1$s</string>
-    <string name="fuente_estado_error">Error: %1$s</string>
-    <string name="fuente_estado_nunca">Not downloaded yet</string>
     <string name="backup_titulo">Backup</string>
     <string name="btn_exportar">Export settings</string>
     <string name="btn_importar">Import settings</string>
@@ -262,4 +257,57 @@
     <string name="dns_resumen_dot">Now: encrypted DoT %1$s. TLS failure fallback: plain DNS %2$s (unencrypted).</string>
     <string name="dns_resumen_dot_sin_reserva">Now: encrypted DoT %1$s. Plain DNS is not used if TLS fails.</string>
     <string name="porcentaje_bloqueadas">%1$s of queries</string>
+
+    <string name="perfil_por_defecto">Default</string>
+    <string name="perfiles_titulo">Profiles</string>
+    <string name="perfil_nuevo">New profile</string>
+    <string name="perfil_nombre_hint">Name (Home, Work…)</string>
+    <string name="perfil_crear">Create</string>
+    <string name="perfil_eliminar">Delete profile</string>
+    <string name="perfil_eliminar_msg">Delete profile «%1$s»? This cannot be undone.</string>
+    <string name="perfil_no_eliminar_por_defecto">Default profile cannot be deleted.</string>
+    <string name="perfil_aplicado">Profile applied: %1$s</string>
+    <string name="widget_perfil">Profile</string>
+    <string name="widget_perfil_cambiar">Choose profile</string>
+
+    <string name="fondo_titulo">Background</string>
+    <string name="fondo_desc">Animated backdrop behind the cards.</string>
+    <string name="fondo_clasico">Classic (theme color)</string>
+    <string name="fondo_estrellas">Starfall</string>
+    <string name="fondo_nieve">Snowfall</string>
+    <string name="fondo_aurora">Aurora</string>
+    <string name="fondo_burbujas">Floating lights</string>
+    <string name="fondo_intensidad">Animation density</string>
+    <string name="fondo_resumen">Current background: %1$s · density %2$d%%</string>
+    <string name="fondo_btn">Change background</string>
+
+    <string name="nav_principal">Protection</string>
+    <string name="nav_bloqueo">Blocking</string>
+    <string name="nav_ajustes">App</string>
+    <string name="nav_estilo_titulo">Bottom panel</string>
+    <string name="nav_estilo_desc">Choose the look of the bottom panel.</string>
+    <string name="nav_estilo_liquido">Liquid glass</string>
+    <string name="nav_estilo_cristal">Glass</string>
+    <string name="nav_estilo_negro">Black</string>
+    <string name="nav_estilo_tema">Match theme</string>
+    <string name="bloqueo_titulo">Blocking settings</string>
+
+    <string name="seccion_auto_update">Auto-update blocklists</string>
+    <string name="seccion_horario">Schedule</string>
+    <string name="horario_activar">Enable schedule</string>
+    <string name="horario_inicio">Start time</string>
+    <string name="horario_fin">End time</string>
+    <string name="seccion_avanzadas">Advanced</string>
+    <string name="modo_por_app">Per-app mode</string>
+    <string name="modo_por_app_desc">Choose which apps are filtered. Others bypass the VPN.</string>
+    <string name="btn_elegir_apps_filtrar">Choose apps to filter</string>
+    <string name="dot_desc_short">Encrypt DNS via DoT. If TLS fails, fall back to plain DNS (unless disabled).</string>
+    <string name="btn_otros_proyectos">Other projects</string>
+    <string name="btn_estrella_github">Star on GitHub</string>
+    <string name="btn_politica_privacidad">Privacy policy</string>
+    <string name="diagnostico">Diagnostics</string>
+
+    <string name="about_version">Version</string>
+    <string name="about_license">License: MIT</string>
+    <string name="about_repo">Repository: github.com/yusibovismail803-glitch/Blorek</string>
 </resources>

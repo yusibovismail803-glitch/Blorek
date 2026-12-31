@@ -36,12 +36,10 @@ class ActividadPrincipal : Activity() {
 
     private lateinit var punto: View
     private lateinit var estadoTitulo: TextView
-    private lateinit var estadoDetalle: TextView
     private lateinit var numConsultas: TextView
     private lateinit var numBloqueadas: TextView
     private lateinit var numPorcentaje: TextView
-    private lateinit var botonPrincipal: Button
-    private lateinit var botonAjustes: ImageButton
+    private lateinit var botonPrincipal: BotonEncendido
     private lateinit var grupoModo: RadioGroup
     private lateinit var modoVpn: RadioButton
     private lateinit var modoDns: RadioButton
@@ -51,6 +49,7 @@ class ActividadPrincipal : Activity() {
     private lateinit var textoListas: TextView
     private lateinit var botonActualizar: Button
     private lateinit var botonDiagnostico: Button
+    private lateinit var botonPerfiles: Button
     private lateinit var textoRegistro: TextView
     private lateinit var botonLimpiar: Button
 
@@ -80,6 +79,7 @@ class ActividadPrincipal : Activity() {
         setContentView(R.layout.actividad_principal)
         Pantalla.adaptar(this, findViewById(R.id.contenidoPantalla))
         enlazarVistas()
+        Navegacion.configurar(this, Navegacion.PESTANA_PRINCIPAL)
         configurar()
         if (!MotorBloqueo.estaCargado()) cargarListasEnSegundoPlano()
         detectarRoot()
@@ -90,12 +90,10 @@ class ActividadPrincipal : Activity() {
     private fun enlazarVistas() {
         punto = findViewById(R.id.puntoEstado)
         estadoTitulo = findViewById(R.id.estadoTitulo)
-        estadoDetalle = findViewById(R.id.estadoDetalle)
         numConsultas = findViewById(R.id.numConsultas)
         numBloqueadas = findViewById(R.id.numBloqueadas)
         numPorcentaje = findViewById(R.id.numPorcentaje)
         botonPrincipal = findViewById(R.id.botonPrincipal)
-        botonAjustes = findViewById(R.id.botonAjustes)
         grupoModo = findViewById(R.id.grupoModo)
         modoVpn = findViewById(R.id.modoVpn)
         modoDns = findViewById(R.id.modoDns)
@@ -105,6 +103,7 @@ class ActividadPrincipal : Activity() {
         textoListas = findViewById(R.id.textoListas)
         botonActualizar = findViewById(R.id.botonActualizar)
         botonDiagnostico = findViewById(R.id.botonDiagnostico)
+        botonPerfiles = findViewById(R.id.botonPerfiles)
         textoRegistro = findViewById(R.id.textoRegistro)
         botonLimpiar = findViewById(R.id.botonLimpiar)
 
@@ -119,12 +118,12 @@ class ActividadPrincipal : Activity() {
         grupoModo.setOnCheckedChangeListener { _, id -> cambiarModo(id) }
 
         botonPrincipal.setOnClickListener { alPulsarPrincipal() }
-        botonAjustes.setOnClickListener {
-            startActivity(Intent(this, ActividadAjustes::class.java))
-        }
         botonActualizar.setOnClickListener { actualizarListas() }
         botonDiagnostico.setOnClickListener {
             startActivity(Intent(this, ActividadDiagnostico::class.java))
+        }
+        botonPerfiles.setOnClickListener {
+            startActivity(Intent(this, ActividadPerfiles::class.java))
         }
         botonLimpiar.setOnClickListener {
             Estado.limpiarRecientes()
@@ -132,9 +131,15 @@ class ActividadPrincipal : Activity() {
         }
     }
 
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+    }
+
     override fun onResume() {
         super.onResume()
         if (Ajustes.consumirRecrear(this)) {
+            Navegacion.conservarTransicionParaRecrear(this)
             recreate()
             return
         }
@@ -143,6 +148,9 @@ class ActividadPrincipal : Activity() {
         if (!MotorBloqueo.estaCargado()) cargarListasEnSegundoPlano()
         autoListasIntentado = false
         autoDescargarSiHaceFalta()
+        Navegacion.aplicarEstilo(this, true)
+        Navegacion.retomarTransicion(this)
+        findViewById<FondoAnimado>(R.id.fondoAnimado)?.refrescar()
         pintarEstado()
         manejador.removeCallbacks(refrescar)
         manejador.post(refrescar)
@@ -252,6 +260,21 @@ class ActividadPrincipal : Activity() {
         if (nuevo == "dns") abrirPrivateDns()
     }
 
+    private fun elegirFondo() {
+        val fondos = Ajustes.fondosDisponibles()
+        val nombres = fondos.map { Ajustes.nombreFondo(this, it) }.toTypedArray()
+        val actual = fondos.indexOf(Ajustes.fondo(this)).coerceAtLeast(0)
+        AlertDialog.Builder(this)
+            .setTitle(R.string.fondo_titulo)
+            .setSingleChoiceItems(nombres, actual) { dialog, cual ->
+                Ajustes.setFondo(this, fondos[cual])
+                findViewById<FondoAnimado>(R.id.fondoAnimado)?.refrescar()
+                dialog.dismiss()
+            }
+            .setNegativeButton(R.string.cancelar, null)
+            .show()
+    }
+
     private fun descripcionModo(modo: String): String = when (modo) {
         "dns" -> getString(R.string.desc_dns)
         "root" -> getString(R.string.desc_root)
@@ -268,21 +291,15 @@ class ActividadPrincipal : Activity() {
             else -> false
         }
         punto.setBackgroundResource(if (activo) R.drawable.punto_activo else R.drawable.punto_inactivo)
-        estadoTitulo.text = when {
+        val textoEstado = when {
             modo == "root" && rootActivo -> getString(R.string.estado_root)
             modo == "vpn" && activo && Estado.pausado -> getString(R.string.estado_pausado)
             activo -> getString(R.string.estado_on)
             else -> getString(R.string.estado_off)
         }
+        estadoTitulo.text = textoEstado
 
-        estadoDetalle.text = when {
-            modo == "vpn" && !activo && Estado.ultimoError != null -> Estado.ultimoError
-            modo == "vpn" && activo && Estado.pausado -> getString(R.string.notif_pausada)
-            modo == "vpn" && (Ajustes.ipBlocklist(this) || Ajustes.dohBlock(this)) ->
-                getString(R.string.desc_vpn_extra)
-            else -> descripcionModo(modo)
-        }
-
+        botonPrincipal.encendido = activo
         botonPrincipal.text = when {
             modo == "dns" -> getString(R.string.btn_private_dns)
             modo == "root" && rootActivo -> getString(R.string.btn_root_off)

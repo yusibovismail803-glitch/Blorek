@@ -12,7 +12,7 @@
     <dimen name="titulo_resumen">20sp</dimen>
     <dimen name="texto_estado">22sp</dimen>
     <dimen name="num_estadistica">26sp</dimen>
-    <dimen name="altura_boton_principal">56dp</dimen>
+    <dimen name="lado_boton_principal">216dp</dimen>
     <dimen name="altura_boton">48dp</dimen>
     <dimen name="ancho_max_contenido">680dp</dimen>
 </resources>

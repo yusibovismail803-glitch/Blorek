@@ -14,13 +14,13 @@ import android.view.View
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.Button
-import android.widget.CheckBox
 import android.widget.CompoundButton
 import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.RadioButton
 import android.widget.RadioGroup
 import android.widget.Spinner
+import android.widget.Switch
 import android.widget.TextView
 import android.widget.Toast
 import android.widget.SeekBar
@@ -31,7 +31,9 @@ import java.io.BufferedReader
 import java.io.InputStreamReader
 import java.util.Calendar
 
-class ActividadAjustes : Activity() {
+open class ActividadAjustes : Activity() {
+
+    protected open fun esModoBloqueo(): Boolean = false
 
     companion object {
         private const val URL_PROYECTOS = "https://github.com/yusibovismail803-glitch?tab=repositories"
@@ -44,34 +46,37 @@ class ActividadAjustes : Activity() {
     private lateinit var temaClaro: RadioButton
     private lateinit var temaOscuro: RadioButton
     private lateinit var grupoAcento: RadioGroup
+    private lateinit var acentoVioleta: RadioButton
     private lateinit var acentoNaranja: RadioButton
     private lateinit var acentoAzul: RadioButton
-    private lateinit var acentoMaterial: RadioButton
+    private lateinit var grupoFondo: RadioGroup
+    private lateinit var grupoNavEstilo: RadioGroup
+    private lateinit var selectorIntensidadFondo: SeekBar
+    private lateinit var textoFondoResumen: TextView
     private lateinit var selectorIdioma: Spinner
     private lateinit var contenedorFuentes: LinearLayout
     private lateinit var selectorDns: Spinner
-    private lateinit var checkDot: CheckBox
-    private lateinit var checkDotFallback: CheckBox
+    private lateinit var checkDot: Switch
+    private lateinit var checkDotFallback: Switch
     private lateinit var selectorDot: Spinner
     private lateinit var textoDnsResumen: TextView
     private lateinit var textoAppsCount: TextView
     private lateinit var botonElegirApps: Button
     private lateinit var textoAcerca: TextView
 
-    // Nuevas vistas
-    private lateinit var checkIpv6: CheckBox
-    private lateinit var checkIpBlocklist: CheckBox
-    private lateinit var checkDohBlock: CheckBox
-    private lateinit var checkModoPorApp: CheckBox
+    private lateinit var checkIpv6: Switch
+    private lateinit var checkIpBlocklist: Switch
+    private lateinit var checkDohBlock: Switch
+    private lateinit var checkModoPorApp: Switch
     private lateinit var botonElegirAppsFiltrar: Button
-    private lateinit var checkAutoUpdate: CheckBox
-    private lateinit var checkAutoUpdateWifi: CheckBox
-    private lateinit var checkAutoUpdateCharging: CheckBox
+    private lateinit var checkAutoUpdate: Switch
+    private lateinit var checkAutoUpdateWifi: Switch
+    private lateinit var checkAutoUpdateCharging: Switch
     private lateinit var selectorAutoUpdateInterval: Spinner
     private lateinit var botonOtrosProyectos: Button
     private lateinit var botonEstrellaGithub: Button
     private lateinit var botonPoliticaPrivacidad: Button
-    private lateinit var checkHorario: CheckBox
+    private lateinit var checkHorario: Switch
     private lateinit var botonHoraInicio: Button
     private lateinit var botonHoraFin: Button
     private lateinit var textoHorarioResumen: TextView
@@ -107,21 +112,69 @@ class ActividadAjustes : Activity() {
         setContentView(R.layout.actividad_ajustes)
         Pantalla.adaptar(this, findViewById(R.id.contenidoPantalla))
         enlazarVistas()
+        configurarSecciones()
+        Navegacion.configurar(
+            this,
+            if (esModoBloqueo()) Navegacion.PESTANA_BLOQUEO else Navegacion.PESTANA_AJUSTES
+        )
 
         findViewById<ImageButton>(R.id.botonAtras).setOnClickListener { finish() }
         findViewById<Button>(R.id.botonDiagnosticoAjustes).setOnClickListener {
             startActivity(Intent(this, ActividadDiagnostico::class.java))
         }
 
-        configurarApariencia()
-        configurarIdioma()
-        configurarFuentes()
-        configurarDns()
-        configurarOpcionesAvanzadas()
-        configurarApps()
-        configurarAutoUpdate()
-        configurarHorario()
-        configurarAcerca()
+        if (esModoBloqueo()) {
+            configurarFuentes()
+            configurarDns()
+            configurarOpcionesAvanzadas()
+            configurarApps()
+            configurarAutoUpdate()
+            configurarHorario()
+        } else {
+            configurarApariencia()
+            configurarFondo()
+            configurarNavEstilo()
+            configurarIdioma()
+            configurarAcerca()
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        Navegacion.retomarTransicion(this)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        Navegacion.retomarTransicion(this)
+    }
+
+    private fun configurarSecciones() {
+        val bloqueo = esModoBloqueo()
+        findViewById<TextView>(R.id.tituloPantalla).setText(
+            if (bloqueo) R.string.bloqueo_titulo else R.string.ajustes_titulo
+        )
+        val soloAjustes = listOf(
+            R.id.seccionApariencia,
+            R.id.seccionIdioma,
+            R.id.seccionAcerca
+        )
+        val soloBloqueo = listOf(
+            R.id.seccionFuentes,
+            R.id.seccionDns,
+            R.id.seccionAvanzadas,
+            R.id.seccionAutoUpdate,
+            R.id.seccionHorario,
+            R.id.seccionApps,
+            R.id.seccionDiagnostico
+        )
+        for (id in soloAjustes) {
+            findViewById<View>(id).visibility = if (bloqueo) View.GONE else View.VISIBLE
+        }
+        for (id in soloBloqueo) {
+            findViewById<View>(id).visibility = if (bloqueo) View.VISIBLE else View.GONE
+        }
     }
 
     private fun enlazarVistas() {
@@ -130,9 +183,13 @@ class ActividadAjustes : Activity() {
         temaClaro = findViewById(R.id.temaClaro)
         temaOscuro = findViewById(R.id.temaOscuro)
         grupoAcento = findViewById(R.id.grupoAcento)
+        acentoVioleta = findViewById(R.id.acentoVioleta)
         acentoNaranja = findViewById(R.id.acentoNaranja)
         acentoAzul = findViewById(R.id.acentoAzul)
-        acentoMaterial = findViewById(R.id.acentoMaterial)
+        grupoFondo = findViewById(R.id.grupoFondo)
+        grupoNavEstilo = findViewById(R.id.grupoNavEstilo)
+        selectorIntensidadFondo = findViewById(R.id.selectorIntensidadFondo)
+        textoFondoResumen = findViewById(R.id.textoFondoResumen)
         selectorIdioma = findViewById(R.id.selectorIdioma)
         contenedorFuentes = findViewById(R.id.contenedorFuentes)
         selectorDns = findViewById(R.id.selectorDns)
@@ -181,19 +238,79 @@ class ActividadAjustes : Activity() {
         }
 
         when (Ajustes.acento(this)) {
+            "naranja" -> acentoNaranja.isChecked = true
             "azul" -> acentoAzul.isChecked = true
-            "material" -> acentoMaterial.isChecked = true
-            else -> acentoNaranja.isChecked = true
+            else -> acentoVioleta.isChecked = true
         }
         grupoAcento.setOnCheckedChangeListener { _, id ->
             val acento = when (id) {
+                R.id.acentoNaranja -> "naranja"
                 R.id.acentoAzul -> "azul"
-                R.id.acentoMaterial -> "material"
-                else -> "naranja"
+                else -> "violeta"
             }
             Ajustes.prefs(this).edit().putString(Ajustes.CLAVE_ACENTO, acento).apply()
             Ajustes.marcarRecrear(this)
             recreate()
+        }
+    }
+
+    private fun configurarFondo() {
+        val vistas = mapOf(
+            Ajustes.FONDO_CLASICO to R.id.fondoClasico,
+            Ajustes.FONDO_ESTRELLAS to R.id.fondoEstrellas,
+            Ajustes.FONDO_NIEVE to R.id.fondoNieve,
+            Ajustes.FONDO_AURORA to R.id.fondoAurora,
+            Ajustes.FONDO_BURBUJAS to R.id.fondoBurbujas
+        )
+        fun aplicarResumen() {
+            val actual = Ajustes.fondo(this)
+            val intensidad = Ajustes.fondoIntensidad(this)
+            textoFondoResumen.text = getString(
+                R.string.fondo_resumen,
+                Ajustes.nombreFondo(this, actual),
+                intensidad
+            )
+            selectorIntensidadFondo.isEnabled = actual != Ajustes.FONDO_CLASICO
+        }
+
+        val inicial = Ajustes.fondo(this)
+        (vistas[inicial] ?: R.id.fondoEstrellas).let { grupoFondo.check(it) }
+        selectorIntensidadFondo.progress = Ajustes.fondoIntensidad(this)
+        aplicarResumen()
+
+        grupoFondo.setOnCheckedChangeListener { _, id ->
+            val valor = vistas.entries.firstOrNull { it.value == id }?.key ?: Ajustes.FONDO_ESTRELLAS
+            Ajustes.setFondo(this, valor)
+            findViewById<FondoAnimado>(R.id.fondoAnimado)?.refrescar()
+            aplicarResumen()
+        }
+        selectorIntensidadFondo.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+            override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
+                if (!fromUser) return
+                Ajustes.setFondoIntensidad(this@ActividadAjustes, progress)
+                findViewById<FondoAnimado>(R.id.fondoAnimado)?.refrescar()
+                aplicarResumen()
+            }
+
+            override fun onStartTrackingTouch(seekBar: SeekBar?) {}
+            override fun onStopTrackingTouch(seekBar: SeekBar?) {}
+        })
+    }
+
+    private fun configurarNavEstilo() {
+        val vistas = mapOf(
+            Ajustes.NAV_LIQUIDO to R.id.navEstiloLiquido,
+            Ajustes.NAV_CRISTAL to R.id.navEstiloCristal,
+            Ajustes.NAV_NEGRO to R.id.navEstiloNegro,
+            Ajustes.NAV_TEMA to R.id.navEstiloTema
+        )
+        val inicial = Ajustes.navEstilo(this)
+        (vistas[inicial] ?: R.id.navEstiloLiquido).let { grupoNavEstilo.check(it) }
+        grupoNavEstilo.setOnCheckedChangeListener { _, id ->
+            val valor = vistas.entries.firstOrNull { it.value == id }?.key ?: Ajustes.NAV_LIQUIDO
+            if (valor == Ajustes.navEstilo(this@ActividadAjustes)) return@setOnCheckedChangeListener
+            Ajustes.setNavEstilo(this@ActividadAjustes, valor)
+            Navegacion.aplicarEstilo(this@ActividadAjustes, true)
         }
     }
 
@@ -233,40 +350,23 @@ class ActividadAjustes : Activity() {
         val prefs = Ajustes.prefs(this)
         contenedorFuentes.removeAllViews()
         for (fuente in DescargadorListas.FUENTES) {
-            val bloque = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-            val casilla = CheckBox(this)
-            casilla.layoutParams = LinearLayout.LayoutParams(
+            val interruptor = Switch(this)
+            interruptor.layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
             )
-            casilla.text = getString(fuente.nombreRes)
-            casilla.setTextColor(colorTema(R.attr.blorekTexto))
-            casilla.buttonTintList = ColorStateList.valueOf(colorTema(R.attr.blorekAcento))
-            casilla.isChecked = prefs.getBoolean(
+            interruptor.text = getString(fuente.nombreRes)
+            interruptor.setTextColor(colorTema(R.attr.blorekTexto))
+            interruptor.thumbTintList = ColorStateList.valueOf(colorTema(R.attr.blorekAcento))
+            interruptor.showText = false
+            interruptor.isChecked = prefs.getBoolean(
                 "fuente_" + fuente.id,
                 fuente.activaPorDefecto
             )
-            casilla.setOnCheckedChangeListener { _, marcado ->
+            interruptor.setOnCheckedChangeListener { _, marcado ->
                 prefs.edit().putBoolean("fuente_" + fuente.id, marcado).apply()
             }
-            val estado = TextView(this)
-            estado.layoutParams = LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT
-            )
-            estado.setTextColor(colorTema(R.attr.blorekTextoSuave))
-            estado.textSize = 11f
-            val densidad = resources.displayMetrics.density
-            estado.setPadding((44 * densidad).toInt(), 0, 0, (6 * densidad).toInt())
-            val (tiempo, error) = Ajustes.estadoFuente(this, fuente.id)
-            estado.text = when {
-                error != null -> getString(R.string.fuente_estado_error, error)
-                tiempo > 0L -> getString(R.string.fuente_estado_ok, android.text.format.DateFormat.format("dd.MM HH:mm", tiempo))
-                else -> getString(R.string.fuente_estado_nunca)
-            }
-            bloque.addView(casilla)
-            bloque.addView(estado)
-            contenedorFuentes.addView(bloque)
+            contenedorFuentes.addView(interruptor)
         }
     }
 

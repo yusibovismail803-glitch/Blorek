@@ -1,43 +1,7 @@
-# Политика конфиденциальности Blorek / Blorek Privacy Policy
+# Blorek Privacy Policy / Política de privacidad de Blorek
 
-Дата вступления в силу: 25 декабря 2026 г. · Версия приложения: 1.0.10
-Effective date: December 25, 2026 · App version: 1.0.10
-
-## Русский
-
-### Коротко
-Blorek не создаёт аккаунтов, не показывает рекламу, не использует аналитику и не отправляет сведения о вас или вашем устройстве на серверы разработчика. Настройки и статистика блокировок хранятся только на вашем устройстве.
-
-### Какие данные обрабатываются на устройстве
-- **Настройки приложения:** выбранный режим защиты, тема, язык, DNS-серверы, списки, расписание, исключённые приложения и другие параметры. Хранятся локально в приватном хранилище приложения.
-- **Статистика блокировок:** количество DNS-запросов и заблокированных доменов. Хранится локально и не передаётся разработчику.
-- **Список установленных приложений:** используется только на устройстве для выбора приложений, исключённых из VPN или фильтруемых отдельно. Названия и список приложений никуда не отправляются.
-- **Сетевой трафик:** в VPN-режиме Blorek обрабатывает только DNS-запросы на устройстве. Остальной трафик не проходит через приложение и не проксируется.
-- **Резервное копирование Android:** если на устройстве включено системное резервное копирование, Android может сохранить локальные настройки приложения в выбранное вами хранилище (например, аккаунт Google). Разработчик Blorek к этому резервному копированию доступа не имеет.
-
-### Сетевые соединения
-- **DNS-запросы** отправляются выбранному вами DNS-серверу: системному, обычному DNS (например, Cloudflare, Google, Quad9, AdGuard) или шифрованному DNS (DoT). Эти запросы видны соответствующему DNS-провайдеру в объёме, обычном для DNS. Вы можете выбрать провайдера или использовать системный Private DNS на Android 9+.
-- **Списки блокировки** скачиваются по HTTPS из публичных источников: Hagezi и StevenBlack через GitHub/CDN jsDelivr, OISD (`oisd.nl`), AdGuard DNS Filter (GitHub Pages). Как при любом скачивании по сети, эти сервисы видят IP-адрес вашего устройства и стандартные заголовки запроса.
-- Blorek не использует собственный сервер, не отправляет телеметрию, отчёты о сбоях, рекламные идентификаторы и не отслеживает использование приложения.
-
-### Разрешения
-- **Интернет и состояние сети** — загрузка списков и работа DNS.
-- **VPN (VpnService)** — локальная фильтрация DNS в VPN-режиме.
-- **Уведомления** — статус защиты и управление паузой.
-- **Автозапуск после перезагрузки** — восстановление защиты, если она была включена.
-- **Специальное использование foreground service** — поддержание VPN-защиты.
-
-### Передача третьим лицам
-Разработчик не продаёт и не передаёт данные третьим лицам. Запросы к DNS-провайдерам и серверам со списками блокировки являются технически необходимыми для работы функций приложения и регулируются политиками конфиденциальности этих сервисов.
-
-### Дети
-Blorek не предназначен для сбора данных о детях и не собирает персональные данные пользователей.
-
-### Изменения
-Актуальная версия политики публикуется в репозитории проекта: https://github.com/yusibovismail803-glitch/Blorek/blob/main/docs/PRIVACY.md. При существенных изменениях дата вступления в силу будет обновлена.
-
-### Контакты
-Вопросы по конфиденциальности: https://github.com/yusibovismail803-glitch/Blorek/issues
+Effective date: December 31, 2026 · App version: 1.1.0
+Fecha de entrada en vigor: 31 de diciembre de 2026 · Versión de la app: 1.1.0
 
 ## English
 
@@ -72,5 +36,41 @@ Blorek is not intended to collect data about children and does not collect perso
 ### Changes
 The current policy is published in the project repository: https://github.com/yusibovismail803-glitch/Blorek/blob/main/docs/PRIVACY.md. If material changes are made, the effective date will be updated.
 
-### Contact
+### Contacts
 Privacy questions: https://github.com/yusibovismail803-glitch/Blorek/issues
+
+## Español
+
+### Resumen
+Blorek no crea cuentas, no muestra publicidad, no usa analítica y no envía información sobre usted ni su dispositivo a los servidores del desarrollador. La configuración y las estadísticas de bloqueo permanecen solo en su dispositivo.
+
+### Datos procesados en el dispositivo
+- **Configuración de la aplicación:** modo de protección elegido, tema, idioma, servidores DNS, listas, horario, aplicaciones excluidas y otros parámetros. Se almacenan localmente en el almacenamiento privado de la aplicación.
+- **Estadísticas de bloqueo:** cantidad de consultas DNS y dominios bloqueados. Se almacenan localmente y no se envían al desarrollador.
+- **Lista de aplicaciones instaladas:** se usa solo en el dispositivo para elegir las aplicaciones excluidas de la VPN o filtradas por separado. Los nombres y la lista de aplicaciones no se envían a ningún lado.
+- **Tráfico de red:** en modo VPN, Blorek procesa solo consultas DNS en el dispositivo. El resto del tráfico no pasa por la aplicación ni se proxyea.
+- **Copia de seguridad de Android:** si el dispositivo tiene la copia de seguridad del sistema activada, Android puede guardar la configuración local de la aplicación en el almacenamiento que usted elija (por ejemplo, su cuenta de Google). El desarrollador de Blorek no tiene acceso a esa copia de seguridad.
+
+### Conexiones de red
+- **Consultas DNS** se envían al servidor DNS que elija: DNS del sistema, DNS normal (por ejemplo Cloudflare, Google, Quad9, AdGuard) o DNS cifrado (DoT). Esas consultas son visibles para el correspondiente proveedor de DNS en la medida normal para DNS. Puede elegir el proveedor o usar el Private DNS del sistema en Android 9+.
+- **Listas de bloqueo** se descargan por HTTPS de fuentes públicas: Hagezi y StevenBlack a través de GitHub/CDN jsDelivr, OISD (`oisd.nl`), AdGuard DNS Filter (GitHub Pages). Como con cualquier descarga de red, estos servicios ven la IP de su dispositivo y los encabezados de solicitud estándar.
+- Blorek no tiene servidor propio, no envía telemetría, informes de fallos, identificadores publicitarios ni rastrea el uso de la aplicación.
+
+### Permisos
+- **Internet y estado de red** — descarga de listas y funcionamiento DNS.
+- **VPN (VpnService)** — filtrado local de DNS en modo VPN.
+- **Notificaciones** — estado de protección y control de pausa.
+- **Inicio automático tras reinicio** — restauración de la protección si estaba activada.
+- **Servicio en primer plano de uso especial** — mantener la protección VPN activa.
+
+### Compartir con terceros
+El desarrollador no vende ni comparte datos con terceros. Las solicitudes a proveedores de DNS y servidores de listas de bloqueo son técnicamente necesarias para las funciones de la aplicación y se rigen por las políticas de privacidad de esos servicios.
+
+### Niños
+Blorek no está destinado a recopilar datos de niños y no recopila datos personales de los usuarios.
+
+### Cambios
+La versión actual de la política se publica en el repositorio del proyecto: https://github.com/yusibovismail803-glitch/Blorek/blob/main/docs/PRIVACY.md. Ante cambios sustanciales, la fecha de entrada en vigor se actualizará.
+
+### Contactos
+Preguntas sobre privacidad: https://github.com/yusibovismail803-glitch/Blorek/issues

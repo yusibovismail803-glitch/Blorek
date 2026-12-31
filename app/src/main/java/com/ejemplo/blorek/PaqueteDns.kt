@@ -12,9 +12,9 @@ object PaqueteDns {
     )
 
     fun leerConsulta(datos: ByteArray): Consulta? {
-        val nativo = NucleoRust.leerConsulta(datos)
+        val nativo = NucleoCpp.leerConsulta(datos)
         if (nativo != null) return nativo
-        if (NucleoRust.disponible()) return null
+        if (NucleoCpp.disponible()) return null
         return leerConsultaKotlin(datos)
     }
 
@@ -58,7 +58,7 @@ object PaqueteDns {
     }
 
     fun respuestaBloqueada(consulta: Consulta): ByteArray =
-        NucleoRust.respuestaBloqueada(consulta) ?: respuestaBloqueadaKotlin(consulta)
+        NucleoCpp.respuestaBloqueada(consulta) ?: respuestaBloqueadaKotlin(consulta)
 
     private fun respuestaBloqueadaKotlin(consulta: Consulta): ByteArray {
         val tipo = consulta.tipo
@@ -101,13 +101,13 @@ object PaqueteDns {
     }
 
     fun respuestaTruncada(respuesta: ByteArray): Boolean =
-        NucleoRust.respuestaTruncada(respuesta) ?: respuestaTruncadaKotlin(respuesta)
+        NucleoCpp.respuestaTruncada(respuesta) ?: respuestaTruncadaKotlin(respuesta)
 
     private fun respuestaTruncadaKotlin(respuesta: ByteArray): Boolean =
         respuesta.size >= 4 && (PaqueteRed.u16(respuesta, 2) and 0x0200) != 0
 
     fun ttlMinimo(respuesta: ByteArray): Int =
-        NucleoRust.ttlMinimo(respuesta) ?: ttlMinimoKotlin(respuesta)
+        NucleoCpp.ttlMinimo(respuesta) ?: ttlMinimoKotlin(respuesta)
 
     private fun ttlMinimoKotlin(respuesta: ByteArray): Int {
         if (respuesta.size < 12) return 0
@@ -160,7 +160,7 @@ object PaqueteDns {
     }
 
     fun respuestaError(consulta: Consulta): ByteArray =
-        NucleoRust.respuestaError(consulta) ?: respuestaErrorKotlin(consulta)
+        NucleoCpp.respuestaError(consulta) ?: respuestaErrorKotlin(consulta)
 
     private fun respuestaErrorKotlin(consulta: Consulta): ByteArray {
         val salida = ByteArray(12 + consulta.pregunta.size)

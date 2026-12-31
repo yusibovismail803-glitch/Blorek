@@ -1,10 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/contenidoPantalla"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/blorekFondo"
-    android:orientation="vertical">
+    android:background="?attr/blorekFondo">
+
+    <com.ejemplo.blorek.FondoAnimado
+        android:id="@+id/fondoAnimado"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <LinearLayout
+        android:id="@+id/contenidoPantalla"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@android:color/transparent"
+        android:orientation="vertical">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -115,4 +125,5 @@
         android:textAllCaps="false"
         android:textColor="?attr/blorekSobreAcento"
         android:textSize="15sp" />
-</LinearLayout>
+    </LinearLayout>
+</FrameLayout>

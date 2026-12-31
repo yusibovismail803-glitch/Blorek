@@ -3,7 +3,11 @@
     android:color="?android:attr/colorControlHighlight">
     <item>
         <shape android:shape="rectangle">
-            <solid android:color="?attr/blorekAcento" />
+            <gradient
+                android:angle="270"
+                android:endColor="?attr/blorekAcento"
+                android:startColor="?attr/blorekAcentoClaro" />
+            <stroke android:width="1dp" android:color="#33FFFFFF" />
             <corners android:radius="26dp" />
         </shape>
     </item>

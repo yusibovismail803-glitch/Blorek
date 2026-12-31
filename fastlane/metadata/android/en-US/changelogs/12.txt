@@ -1,0 +1,5 @@
+Blorek 1.1.0:
+- New bottom navigation and separate blocking settings screen
+- Animated backgrounds and redesigned power button
+- Faster DNS and IP core written in C++, lighter Rust core
+- Blue notifications and updated translations

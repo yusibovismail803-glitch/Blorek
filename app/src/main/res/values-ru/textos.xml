@@ -2,16 +2,18 @@
 <resources>
     <string name="nombre_app">Blorek</string>
     <string name="lema">Блокировщик рекламы · VPN · DNS · hosts</string>
-
     <string name="estado_off">Защита выключена</string>
     <string name="estado_on">Защита включена</string>
     <string name="estado_root">Root-блокировка включена</string>
     <string name="btn_on">Включить защиту</string>
     <string name="btn_off">Выключить</string>
+    <string name="btn_on_desc">Реклама и трекеры заблокированы</string>
+    <string name="btn_off_desc">Защита не активна</string>
+    <string name="principal_estado_off">Блокировка выключена</string>
+    <string name="principal_pista_encender">Нажмите, чтобы включить</string>
     <string name="btn_private_dns">Открыть Private DNS</string>
     <string name="btn_root_on">Включить через root</string>
     <string name="btn_root_off">Выключить root-режим</string>
-
     <string name="modo_titulo">Режим</string>
     <string name="modo_vpn">VPN</string>
     <string name="modo_dns">DNS</string>
@@ -19,27 +21,22 @@
     <string name="desc_vpn">Локальный VPN без root. Перехватывает DNS-запросы, сверяет их со списками и блокирует рекламу и трекеры. Остальной трафик идёт напрямую.</string>
     <string name="desc_dns">Системный Private DNS (Android 9+). Шифрует и фильтрует DNS для всех приложений. Root не нужен, настройка вручную.</string>
     <string name="desc_root">Меняет /system/etc/hosts через root. Работает даже для приложений в обход VPN. Нужен root; без него останьтесь на VPN.</string>
-
     <string name="consultas">запросов</string>
+    <string name="bloqueos">блокировки</string>
     <string name="bloqueadas">заблокировано</string>
     <string name="porcentaje">процент</string>
-
     <string name="listas_titulo">Списки блокировки</string>
     <string name="listas_info">Загружено доменов: %1$d</string>
     <string name="btn_actualizar">Обновить списки</string>
     <string name="btn_actualizando">Загрузка…</string>
-
     <string name="registro_titulo">Последние блокировки</string>
     <string name="registro_vacio">Пока ничего не заблокировано.</string>
     <string name="btn_limpiar">Очистить</string>
-
     <string name="ajustes">Настройки</string>
     <string name="pie">Blorek фильтрует DNS на телефоне. Без аккаунта, данные никуда не уходят.</string>
-
     <string name="intro_titulo">Blorek — защита от рекламы</string>
     <string name="intro_texto">Выберите способ защиты:\n\n• VPN — без root, фильтрует DNS на телефоне. Рекомендуется.\n• Private DNS — системный шифрованный DNS на Android 9+.\n• Root — правка hosts, если root уже есть.\n\nБольшинству подходит VPN. Система один раз спросит разрешение — это нормально.</string>
     <string name="intro_ok">Понятно</string>
-
     <string name="root_si">Root-доступ найден.</string>
     <string name="root_no">Root не найден. Режим VPN работает без него.</string>
     <string name="dns_servidor">Обычный DNS (резерв)</string>
@@ -48,7 +45,6 @@
     <string name="dot_servidor">DoT-сервер (шифрованный DNS)</string>
     <string name="listas_sin_descargar">Списки не загружены — нажмите «Обновить списки».</string>
     <string name="listas_error_auto">Не удалось загрузить списки. Проверьте интернет.</string>
-
     <string name="toast_sin_permiso_vpn">Разрешение VPN не выдано</string>
     <string name="toast_spiski_obnovleny">Списки обновлены: %1$d доменов</string>
     <string name="err_vpn">Локальный VPN не запустился. Проверьте, что другой VPN выключен, и попробуйте снова.</string>
@@ -60,8 +56,7 @@
     <string name="regla_anadida">Правило добавлено</string>
     <string name="toast_root_on">hosts подключён через root</string>
     <string name="toast_root_off">Изменения root отменены</string>
-
-    <string name="privacidad_titulo">Private DNS</string>
+    <string name="privacidad_titulo">Приватный DNS</string>
     <string name="privacidad_msg">1. Настройки → Подключения → Другие настройки подключения → Private DNS.\n2. Выберите «Имя хоста».\n3. Вставьте dns.adguard-dns.com и нажмите «Сохранить».\n\nНа новых Samsung: Настройки → Сеть → Private DNS. Если не нашли, введите «Private DNS» в поиске настроек.\n\nЭто шифрует DNS для всех приложений. VPN Blorek при этом выключите.</string>
     <string name="privacidad_ruta">Путь: Настройки → Подключения → Другие настройки подключения → Private DNS. Или поиск «Private DNS» в настройках.</string>
     <string name="btn_abrir_ajustes">Открыть настройки</string>
@@ -69,32 +64,28 @@
     <string name="copiado">Скопировано</string>
     <string name="cancelar">Отмена</string>
     <string name="ok">ОК</string>
-
-    <string name="ajustes_titulo">Настройки</string>
+    <string name="ajustes_titulo">Настройки приложения</string>
     <string name="seccion_apariencia">Оформление</string>
     <string name="tema">Тема</string>
     <string name="tema_sistema">Системная</string>
     <string name="tema_claro">Светлая</string>
     <string name="tema_oscuro">Тёмная</string>
     <string name="acento">Акцент</string>
+    <string name="acento_violeta">Фиолетовый</string>
     <string name="acento_naranja">Оранжевый</string>
     <string name="acento_azul">Синий</string>
-    <string name="acento_material">Material You</string>
     <string name="idioma">Язык</string>
-
     <string name="seccion_fuentes">Источники блоклистов</string>
     <string name="seccion_dns">DNS</string>
     <string name="dns_desc">Обычный DNS без шифрования. Используется, когда DoT выключен, или как резерв при сбое TLS.</string>
-
     <string name="seccion_apps">Приложения вне VPN</string>
+    <string name="aplicaciones">Приложения</string>
     <string name="apps_desc">Выбранные приложения обходят VPN и не фильтруются.</string>
     <string name="btn_elegir_apps">Выбрать приложения</string>
     <string name="apps_count">Выбрано: %1$d</string>
-
     <string name="seccion_about">О приложении</string>
     <string name="about_text">Blorek %1$s\nЛокальный DNS-фильтр. Для VPN root не нужен.</string>
     <string name="volver">Назад</string>
-
     <string name="apps_titulo">Приложения вне VPN</string>
     <string name="apps_filtrar_titulo">Приложения для фильтрации</string>
     <string name="apps_filtrar_nota">Через VPN будут проходить только выбранные приложения. Изменения применятся при следующем запуске защиты.</string>
@@ -103,48 +94,28 @@
     <string name="apps_excluidas">Выбрано: %1$d</string>
     <string name="apps_nota">Эти приложения не пойдут через VPN. Изменения применятся при следующем запуске защиты.</string>
     <string name="btn_listo">Готово</string>
-
     <string name="notif_stats">%1$d запросов · %2$d заблокировано</string>
     <string name="toast_apps_guardadas">Список приложений вне VPN обновлён</string>
-    <!-- Nuevas fuentes de bloqueo -->
     <string name="fuente_ads">Реклама и трекеры</string>
-    <string name="fuente_ads_desc">Hagezi Pro: реклама, трекеры, вредоносные и фишинговые сайты.</string>
     <string name="fuente_malware">Вредоносные и фишинг</string>
-    <string name="fuente_malware_desc">Hagezi TIF Mini: свежий фид угроз, меньше для телефона.</string>
     <string name="fuente_extra">Дополнительный список</string>
-    <string name="fuente_extra_desc">StevenBlack hosts: ещё рекламные домены.</string>
     <string name="fuente_ultimate">Hagezi Ultimate</string>
-    <string name="fuente_ultimate_desc">Полный список Hagezi (реклама + трекинг + вредоносные + фишинг).</string>
     <string name="fuente_oisd">OISD</string>
-    <string name="fuente_oisd_desc">Объединённый список, часто обновляется, оптимизирован для мобильных. Хороший баланс покрытия и ложных срабатываний.</string>
-    <string name="fuente_adguard">AdGuard DNS Filter</string>
-    <string name="fuente_adguard_desc">Официальный фильтр AdGuard для DNS. Нацелен на рекламу и трекеры в мобильных приложениях.</string>
-
-    <!-- IPv6 en VPN -->
+    <string name="fuente_adguard">Фильтр AdGuard DNS</string>
     <string name="vpn_ipv6">IPv6 в VPN</string>
     <string name="vpn_ipv6_desc">Фильтровать DNS через IPv6. Некоторые приложения используют IPv6 и обходят VPN только для IPv4.</string>
-
-    <!-- Блокировка по IP/CIDR -->
     <string name="ip_blocklist">Блокировать SDK рекламы по IP</string>
     <string name="ip_blocklist_desc">Направляет IP-адреса рекламных SDK в локальный VPN и отбрасывает соединения. Работает только при активном VPN.</string>
-
-    <!-- Кэш DNS -->
     <string name="dns_cache">Кэш DNS</string>
     <string name="dns_cache_desc">Кэшировать DNS-ответы локально для снижения задержки. TTL настраивается.</string>
     <string name="dns_cache_ttl">TTL кэша (секунд)</string>
     <string name="dns_cache_max">Макс. записей в кэше</string>
     <string name="dns_cache_stats">Кэш: %1$d записей, %2$.0f%% попаданий</string>
-
-    <!-- Блокировка DoH/DoT -->
     <string name="doh_block">Блокировать известные DoH/DoT</string>
     <string name="doh_block_desc">Направляет подключения к известным DoH/DoT-серверам (порты 443 и 853) в локальный VPN и блокирует их. Требует активный VPN.</string>
-
-    <!-- Режим по приложениям -->
     <string name="mode_per_app">Фильтровать только выбранные приложения</string>
     <string name="mode_per_app_desc">Фильтровать DNS только для выбранных приложений. Остальные идут в обход VPN.</string>
     <string name="btn_select_apps">Выбрать приложения для фильтрации</string>
-
-    <!-- Автообновление -->
     <string name="auto_update">Автообновление списков</string>
     <string name="auto_update_desc">Скачивать обновлённые списки блокировки периодически в фоне (только Wi-Fi).</string>
     <string name="toast_reiniciar_vpn">Перезапустите VPN, чтобы применить настройку.</string>
@@ -152,10 +123,8 @@
     <string name="auto_update_12h">Каждые 12 часов</string>
     <string name="auto_update_24h">Каждые 24 часа</string>
     <string name="auto_update_weekly">Раз в неделю</string>
-
     <string name="btn_abrir_ajustes_dns">Открыть настройки Private DNS</string>
     <string name="btn_copiar_dns">Скопировать адрес DNS</string>
-
     <string name="opciones_avanzadas">Расширенные настройки</string>
     <string name="apps_excluidas_count">Исключённые приложения: %1$d</string>
     <string name="apps_filtrar_count">Фильтруемые приложения: %1$d</string>
@@ -165,7 +134,6 @@
     <string name="licencias_titulo">Лицензии</string>
     <string name="licencias_texto">Blorek распространяется как открытый код по лицензии MIT.\n\nСписки:\n• Hagezi (MIT)\n• OISD (MIT)\n• AdGuard DNS Filter (MIT)\n• StevenBlack/hosts (MIT)\n\nИконки: Material Design Icons (Apache 2.0)\n\nБиблиотеки платформы Android.\n\nСпасибо всем участникам.</string>
     <string name="idioma_sistema">По умолчанию (система)</string>
-
     <string name="estado_pausado">Защита на паузе</string>
     <string name="notif_pausada">Фильтрация на паузе. DNS проходит без блокировки.</string>
     <string name="btn_pausar">Пауза</string>
@@ -177,9 +145,6 @@
     <string name="auto_update_wifi_only_desc">Скачивать обновления только по Wi-Fi.</string>
     <string name="auto_update_charging_only">Только на зарядке</string>
     <string name="auto_update_charging_only_desc">Скачивать обновления только во время зарядки.</string>
-    <string name="fuente_estado_ok">Обновлено: %1$s</string>
-    <string name="fuente_estado_error">Ошибка: %1$s</string>
-    <string name="fuente_estado_nunca">Ещё не скачивалось</string>
     <string name="backup_titulo">Резервная копия</string>
     <string name="btn_exportar">Экспорт настроек</string>
     <string name="btn_importar">Импорт настроек</string>
@@ -261,4 +226,52 @@
     <string name="dns_resumen_dot">Сейчас: шифрованный DoT %1$s. Резерв при сбое TLS: обычный DNS %2$s (без шифрования).</string>
     <string name="dns_resumen_dot_sin_reserva">Сейчас: шифрованный DoT %1$s. При сбое TLS обычный DNS не используется.</string>
     <string name="porcentaje_bloqueadas">%1$s от запросов</string>
+    <string name="perfil_por_defecto">По умолчанию</string>
+    <string name="perfiles_titulo">Профили</string>
+    <string name="perfil_nuevo">Новый профиль</string>
+    <string name="perfil_nombre_hint">Название (Дом, Работа…)</string>
+    <string name="perfil_crear">Создать</string>
+    <string name="perfil_eliminar">Удалить профиль</string>
+    <string name="perfil_eliminar_msg">Удалить профиль «%1$s»? Это нельзя отменить.</string>
+    <string name="perfil_no_eliminar_por_defecto">Профиль по умолчанию нельзя удалить.</string>
+    <string name="perfil_aplicado">Профиль применён: %1$s</string>
+    <string name="widget_perfil">Профиль</string>
+    <string name="widget_perfil_cambiar">Выбрать профиль</string>
+    <string name="fondo_titulo">Фон</string>
+    <string name="fondo_desc">Анимированный фон за карточками.</string>
+    <string name="fondo_clasico">Классический (цвет темы)</string>
+    <string name="fondo_estrellas">Звездопад</string>
+    <string name="fondo_nieve">Снегопад</string>
+    <string name="fondo_aurora">Северное сияние</string>
+    <string name="fondo_burbujas">Плывущие огни</string>
+    <string name="fondo_intensidad">Плотность анимации</string>
+    <string name="fondo_resumen">Сейчас: %1$s · плотность %2$d%%</string>
+    <string name="fondo_btn">Сменить фон</string>
+    <string name="nav_principal">Защита</string>
+    <string name="nav_bloqueo">Блокировка</string>
+    <string name="nav_ajustes">Приложение</string>
+    <string name="nav_estilo_titulo">Нижняя панель</string>
+    <string name="nav_estilo_desc">Выберите вид нижней панели.</string>
+    <string name="nav_estilo_liquido">Жидкое стекло</string>
+    <string name="nav_estilo_cristal">Стекло</string>
+    <string name="nav_estilo_negro">Чёрная</string>
+    <string name="nav_estilo_tema">Как тема</string>
+    <string name="bloqueo_titulo">Настройки блокировки</string>
+    <string name="seccion_auto_update">Автообновление списков</string>
+    <string name="seccion_horario">Расписание</string>
+    <string name="horario_activar">Включить расписание</string>
+    <string name="horario_inicio">Время начала</string>
+    <string name="horario_fin">Время окончания</string>
+    <string name="seccion_avanzadas">Дополнительно</string>
+    <string name="modo_por_app">Режим по приложениям</string>
+    <string name="modo_por_app_desc">Выберите, для каких приложений фильтровать DNS. Остальные обходят VPN.</string>
+    <string name="btn_elegir_apps_filtrar">Выбрать приложения для фильтрации</string>
+    <string name="dot_desc_short">Шифровать DNS через DoT. При ошибке TLS использовать обычный DNS (если не отключено).</string>
+    <string name="btn_otros_proyectos">Другие проекты</string>
+    <string name="btn_estrella_github">Поставить звезду на GitHub</string>
+    <string name="btn_politica_privacidad">Политика конфиденциальности</string>
+    <string name="diagnostico">Диагностика</string>
+    <string name="about_version">Версия</string>
+    <string name="about_license">Лицензия: MIT</string>
+    <string name="about_repo">Репозиторий: github.com/yusibovismail803-glitch/Blorek</string>
 </resources>

@@ -1,10 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/blorekFondo"
-    android:fillViewport="true"
-    android:scrollbars="none">
+    android:background="?attr/blorekFondo">
+
+    <com.ejemplo.blorek.FondoAnimado
+        android:id="@+id/fondoAnimado"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@android:color/transparent"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:scrollbars="none">
 
     <LinearLayout
         android:id="@+id/contenidoPantalla"
@@ -14,7 +31,7 @@
         android:paddingStart="@dimen/margen_horizontal"
         android:paddingTop="@dimen/margen_superior"
         android:paddingEnd="@dimen/margen_horizontal"
-        android:paddingBottom="@dimen/margen_inferior">
+        android:paddingBottom="96dp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -33,6 +50,7 @@
                 android:tint="?attr/blorekAcento" />
 
             <TextView
+                android:id="@+id/tituloPantalla"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
@@ -44,6 +62,7 @@
         </LinearLayout>
 
         <LinearLayout
+            android:id="@+id/seccionApariencia"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
@@ -117,6 +136,15 @@
                 android:orientation="vertical">
 
                 <RadioButton
+                    android:id="@+id/acentoVioleta"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/violeta"
+                    android:text="@string/acento_violeta"
+                    android:textColor="?attr/blorekTexto"
+                    android:textSize="14sp" />
+
+                <RadioButton
                     android:id="@+id/acentoNaranja"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -133,19 +161,168 @@
                     android:text="@string/acento_azul"
                     android:textColor="?attr/blorekTexto"
                     android:textSize="14sp" />
+            </RadioGroup>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="@string/fondo_titulo"
+                android:textColor="?attr/blorekTexto"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="@string/fondo_desc"
+                android:textColor="?attr/blorekTextoSuave"
+                android:textSize="12sp" />
+
+            <RadioGroup
+                android:id="@+id/grupoFondo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="vertical">
 
                 <RadioButton
-                    android:id="@+id/acentoMaterial"
+                    android:id="@+id/fondoClasico"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:buttonTint="?attr/blorekAcento"
-                    android:text="@string/acento_material"
+                    android:text="@string/fondo_clasico"
+                    android:textColor="?attr/blorekTexto"
+                    android:textSize="14sp" />
+
+                <RadioButton
+                    android:id="@+id/fondoEstrellas"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="?attr/blorekAcento"
+                    android:text="@string/fondo_estrellas"
+                    android:textColor="?attr/blorekTexto"
+                    android:textSize="14sp" />
+
+                <RadioButton
+                    android:id="@+id/fondoNieve"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="?attr/blorekAcento"
+                    android:text="@string/fondo_nieve"
+                    android:textColor="?attr/blorekTexto"
+                    android:textSize="14sp" />
+
+                <RadioButton
+                    android:id="@+id/fondoAurora"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="?attr/blorekAcento"
+                    android:text="@string/fondo_aurora"
+                    android:textColor="?attr/blorekTexto"
+                    android:textSize="14sp" />
+
+                <RadioButton
+                    android:id="@+id/fondoBurbujas"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="?attr/blorekAcento"
+                    android:text="@string/fondo_burbujas"
+                    android:textColor="?attr/blorekTexto"
+                    android:textSize="14sp" />
+            </RadioGroup>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/fondo_intensidad"
+                android:textColor="?attr/blorekTextoSuave"
+                android:textSize="12sp" />
+
+            <SeekBar
+                android:id="@+id/selectorIntensidadFondo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:max="100"
+                android:progressTint="?attr/blorekAcento"
+                android:thumbTint="?attr/blorekAcento" />
+
+            <TextView
+                android:id="@+id/textoFondoResumen"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textColor="?attr/blorekAcento"
+                android:textSize="12sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/nav_estilo_titulo"
+                android:textColor="?attr/blorekTexto"
+                android:textSize="15sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="@string/nav_estilo_desc"
+                android:textColor="?attr/blorekTextoSuave"
+                android:textSize="12sp"
+                android:visibility="gone" />
+
+            <RadioGroup
+                android:id="@+id/grupoNavEstilo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <RadioButton
+                    android:id="@+id/navEstiloLiquido"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="?attr/blorekAcento"
+                    android:text="@string/nav_estilo_liquido"
+                    android:textColor="?attr/blorekTexto"
+                    android:textSize="14sp" />
+
+                <RadioButton
+                    android:id="@+id/navEstiloCristal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="?attr/blorekAcento"
+                    android:text="@string/nav_estilo_cristal"
+                    android:textColor="?attr/blorekTexto"
+                    android:textSize="14sp" />
+
+                <RadioButton
+                    android:id="@+id/navEstiloNegro"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="?attr/blorekAcento"
+                    android:text="@string/nav_estilo_negro"
+                    android:textColor="?attr/blorekTexto"
+                    android:textSize="14sp" />
+
+                <RadioButton
+                    android:id="@+id/navEstiloTema"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="?attr/blorekAcento"
+                    android:text="@string/nav_estilo_tema"
                     android:textColor="?attr/blorekTexto"
                     android:textSize="14sp" />
             </RadioGroup>
         </LinearLayout>
 
         <LinearLayout
+            android:id="@+id/seccionIdioma"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
@@ -172,6 +349,7 @@
         </LinearLayout>
 
         <LinearLayout
+            android:id="@+id/seccionFuentes"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
@@ -197,6 +375,7 @@
         </LinearLayout>
 
         <LinearLayout
+            android:id="@+id/seccionDns"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
@@ -213,12 +392,13 @@
                 android:textColor="?attr/blorekTexto"
                 android:textSize="16sp" />
 
-            <CheckBox
+            <Switch
                 android:id="@+id/checkDot"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:buttonTint="?attr/blorekAcento"
+                android:thumbTint="?attr/blorekAcento"
+                android:showText="false"
                 android:text="@string/dot_titulo"
                 android:textColor="?attr/blorekTexto"
                 android:textSize="14sp" />
@@ -247,12 +427,13 @@
                 android:background="@drawable/fondo_campo"
                 android:padding="10dp" />
 
-            <CheckBox
+            <Switch
                 android:id="@+id/checkDotFallback"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:buttonTint="?attr/blorekAcento"
+                android:thumbTint="?attr/blorekAcento"
+                android:showText="false"
                 android:text="@string/dot_fallback"
                 android:textColor="?attr/blorekTexto"
                 android:textSize="14sp" />
@@ -302,6 +483,7 @@
 
         <!-- Sección Opciones Avanzadas -->
         <LinearLayout
+            android:id="@+id/seccionAvanzadas"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
@@ -318,12 +500,13 @@
                 android:textColor="?attr/blorekTexto"
                 android:textSize="16sp" />
 
-            <CheckBox
+            <Switch
                 android:id="@+id/checkIpv6"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:buttonTint="?attr/blorekAcento"
+                android:thumbTint="?attr/blorekAcento"
+                android:showText="false"
                 android:text="@string/vpn_ipv6"
                 android:textColor="?attr/blorekTexto"
                 android:textSize="14sp" />
@@ -336,12 +519,13 @@
                 android:textColor="?attr/blorekTextoSuave"
                 android:textSize="12sp" />
 
-            <CheckBox
+            <Switch
                 android:id="@+id/checkIpBlocklist"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:buttonTint="?attr/blorekAcento"
+                android:thumbTint="?attr/blorekAcento"
+                android:showText="false"
                 android:text="@string/ip_blocklist"
                 android:textColor="?attr/blorekTexto"
                 android:textSize="14sp" />
@@ -354,12 +538,13 @@
                 android:textColor="?attr/blorekTextoSuave"
                 android:textSize="12sp" />
 
-            <CheckBox
+            <Switch
                 android:id="@+id/checkDohBlock"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:buttonTint="?attr/blorekAcento"
+                android:thumbTint="?attr/blorekAcento"
+                android:showText="false"
                 android:text="@string/doh_block"
                 android:textColor="?attr/blorekTexto"
                 android:textSize="14sp" />
@@ -372,12 +557,13 @@
                 android:textColor="?attr/blorekTextoSuave"
                 android:textSize="12sp" />
 
-            <CheckBox
+            <Switch
                 android:id="@+id/checkModoPorApp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:buttonTint="?attr/blorekAcento"
+                android:thumbTint="?attr/blorekAcento"
+                android:showText="false"
                 android:text="@string/mode_per_app"
                 android:textColor="?attr/blorekTexto"
                 android:textSize="14sp" />
@@ -409,6 +595,7 @@
 
         <!-- Sección Auto-update -->
         <LinearLayout
+            android:id="@+id/seccionAutoUpdate"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
@@ -433,32 +620,35 @@
                 android:textColor="?attr/blorekTextoSuave"
                 android:textSize="12sp" />
 
-            <CheckBox
+            <Switch
                 android:id="@+id/checkAutoUpdate"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:buttonTint="?attr/blorekAcento"
+                android:thumbTint="?attr/blorekAcento"
+                android:showText="false"
                 android:text="@string/auto_update"
                 android:textColor="?attr/blorekTexto"
                 android:textSize="14sp" />
 
-            <CheckBox
+            <Switch
                 android:id="@+id/checkAutoUpdateWifi"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:buttonTint="?attr/blorekAcento"
+                android:thumbTint="?attr/blorekAcento"
+                android:showText="false"
                 android:text="@string/auto_update_wifi_only"
                 android:textColor="?attr/blorekTexto"
                 android:textSize="13sp" />
 
-            <CheckBox
+            <Switch
                 android:id="@+id/checkAutoUpdateCharging"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:buttonTint="?attr/blorekAcento"
+                android:thumbTint="?attr/blorekAcento"
+                android:showText="false"
                 android:text="@string/auto_update_charging_only"
                 android:textColor="?attr/blorekTexto"
                 android:textSize="13sp" />
@@ -481,6 +671,7 @@
         </LinearLayout>
 
         <LinearLayout
+            android:id="@+id/seccionHorario"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
@@ -505,12 +696,13 @@
                 android:textColor="?attr/blorekTextoSuave"
                 android:textSize="12sp" />
 
-            <CheckBox
+            <Switch
                 android:id="@+id/checkHorario"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:buttonTint="?attr/blorekAcento"
+                android:thumbTint="?attr/blorekAcento"
+                android:showText="false"
                 android:text="@string/horario_activo"
                 android:textColor="?attr/blorekTexto"
                 android:textSize="14sp" />
@@ -598,6 +790,7 @@
         </LinearLayout>
 
         <LinearLayout
+            android:id="@+id/seccionApps"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
@@ -656,6 +849,7 @@
 
 
         <LinearLayout
+            android:id="@+id/seccionDiagnostico"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
@@ -694,6 +888,7 @@
         </LinearLayout>
 
         <LinearLayout
+            android:id="@+id/seccionAcerca"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
@@ -768,4 +963,12 @@
                 android:textSize="14sp" />
         </LinearLayout>
     </LinearLayout>
-</ScrollView>
+    </ScrollView>
+    </LinearLayout>
+
+    <include
+        layout="@layout/nav_inferior"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom" />
+</FrameLayout>

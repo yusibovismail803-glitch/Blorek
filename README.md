@@ -27,7 +27,7 @@ Local DNS ad & tracker blocker for Android. No root required in VPN mode. It int
 - **Diagnostics** — checks protection mode, pause/schedule, lists, blocking, network, and DNS/DoT.
 - **Backup** — export and import settings.
 - **Home screen widget and Quick Settings tile.**
-- **Appearance** — light/dark theme, orange/blue accents, and **Material You** dynamic colors on Android 12+.
+- **Appearance** — light/dark theme and violet/orange/blue accents.
 - **7 languages** — English, Russian, Spanish, German, French, Ukrainian, Chinese.
 
 ## Screenshots

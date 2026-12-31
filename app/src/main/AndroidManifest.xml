@@ -20,6 +20,7 @@
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:label="@string/nombre_app"
+        android:extractNativeLibs="true"
         android:supportsRtl="true"
         android:theme="@style/Tema.Blorek.Claro">
 
@@ -32,6 +33,11 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".ActividadBloqueo"
+            android:exported="false"
+            android:label="@string/bloqueo_titulo" />
 
         <activity
             android:name=".ActividadAjustes"
@@ -47,6 +53,11 @@
             android:name=".ActividadDiagnostico"
             android:exported="false"
             android:label="@string/diagnostico_titulo" />
+
+        <activity
+            android:name=".ActividadPerfiles"
+            android:exported="false"
+            android:label="@string/perfiles_titulo" />
 
         <service
             android:name=".ServicioBloqueo"

@@ -2,6 +2,7 @@
 <resources>
     <color name="naranja">#FF6A1F</color>
     <color name="azul">#2F6BFF</color>
+    <color name="violeta">#7C5CFF</color>
     <color name="verde">#22A06B</color>
     <color name="rojo">#E5484D</color>
     <color name="blanco">#FFFFFF</color>
@@ -9,6 +10,8 @@
     <color name="claro_fondo">#F4F1EA</color>
     <color name="claro_superficie">#FFFFFF</color>
     <color name="claro_superficie_alta">#FBF9F4</color>
+    <color name="claro_superficie_tarjeta">#F2FFFFFF</color>
+    <color name="claro_borde_tarjeta">#28C9BBA8</color>
     <color name="claro_texto">#1C2126</color>
     <color name="claro_suave">#66707A</color>
     <color name="claro_borde">#E2DBCC</color>
@@ -16,30 +19,17 @@
     <color name="oscuro_fondo">#121417</color>
     <color name="oscuro_superficie">#1D2126</color>
     <color name="oscuro_superficie_alta">#262B31</color>
+    <color name="oscuro_superficie_tarjeta">#F01D2126</color>
+    <color name="oscuro_borde_tarjeta">#26484F58</color>
     <color name="oscuro_texto">#ECEFF2</color>
     <color name="oscuro_suave">#9AA3AD</color>
     <color name="oscuro_borde">#2E343B</color>
 
+    <color name="naranja_claro">#FF8A3D</color>
+    <color name="azul_claro">#5A8CFF</color>
+    <color name="violeta_claro">#A78BFA</color>
+
     <color name="sobre_acento">#FFFFFF</color>
     <color name="blanco_70">#B3FFFFFF</color>
     <color name="blanco_40">#66FFFFFF</color>
-
-    <!-- Paleta Material You. En Android 12+ values-v31 la sustituye por los colores del sistema. -->
-    <color name="material_claro_fondo">@color/claro_fondo</color>
-    <color name="material_claro_superficie">@color/claro_superficie</color>
-    <color name="material_claro_superficie_alta">@color/claro_superficie_alta</color>
-    <color name="material_claro_texto">@color/claro_texto</color>
-    <color name="material_claro_suave">@color/claro_suave</color>
-    <color name="material_claro_borde">@color/claro_borde</color>
-    <color name="material_claro_acento">@color/naranja</color>
-    <color name="material_claro_sobre_acento">@color/sobre_acento</color>
-
-    <color name="material_oscuro_fondo">@color/oscuro_fondo</color>
-    <color name="material_oscuro_superficie">@color/oscuro_superficie</color>
-    <color name="material_oscuro_superficie_alta">@color/oscuro_superficie_alta</color>
-    <color name="material_oscuro_texto">@color/oscuro_texto</color>
-    <color name="material_oscuro_suave">@color/oscuro_suave</color>
-    <color name="material_oscuro_borde">@color/oscuro_borde</color>
-    <color name="material_oscuro_acento">@color/naranja</color>
-    <color name="material_oscuro_sobre_acento">@color/sobre_acento</color>
 </resources>

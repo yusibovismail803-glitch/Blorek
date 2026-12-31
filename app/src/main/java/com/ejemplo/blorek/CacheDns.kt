@@ -220,7 +220,7 @@ object CacheDns {
     }
 
     fun conId(respuesta: ByteArray, id: Int): ByteArray {
-        val nativa = NucleoRust.conId(respuesta, id)
+        val nativa = NucleoCpp.conId(respuesta, id)
         if (nativa != null) return nativa
         val copia = respuesta.copyOf()
         if (copia.size >= 2) PaqueteRed.escribirU16(copia, 0, id)

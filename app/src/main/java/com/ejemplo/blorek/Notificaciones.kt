@@ -6,30 +6,30 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
-import android.os.Build
 
 object Notificaciones {
 
     const val CANAL = "blorek_estado"
     const val ID_ACTIVA = 4101
     const val ID_APAGADA = 4102
+    private val AZUL = 0xFF2F6BFF.toInt()
 
     private fun localizado(contexto: Context): Context =
         Ajustes.contextoConIdioma(contexto)
 
     fun crearCanal(contexto: Context) {
-        if (Build.VERSION.SDK_INT >= 26) {
-            val ctx = localizado(contexto)
-            val gestor = ctx.getSystemService(NotificationManager::class.java)
-            val canal = NotificationChannel(
-                CANAL,
-                ctx.getString(R.string.nombre_app),
-                NotificationManager.IMPORTANCE_LOW
-            )
-            canal.description = ctx.getString(R.string.lema)
-            canal.setShowBadge(false)
-            gestor.createNotificationChannel(canal)
-        }
+        val ctx = localizado(contexto)
+        val gestor = ctx.getSystemService(NotificationManager::class.java)
+        val canal = NotificationChannel(
+            CANAL,
+            ctx.getString(R.string.nombre_app),
+            NotificationManager.IMPORTANCE_LOW
+        )
+        canal.description = ctx.getString(R.string.lema)
+        canal.lightColor = AZUL
+        canal.enableLights(true)
+        canal.setShowBadge(false)
+        gestor.createNotificationChannel(canal)
     }
 
     private fun abrirApp(contexto: Context): PendingIntent =
@@ -64,11 +64,7 @@ object Notificaciones {
         porHorario: Boolean = false
     ): Notification {
         val ctx = localizado(contexto)
-        val constructor = if (Build.VERSION.SDK_INT >= 26) {
-            Notification.Builder(ctx, CANAL)
-        } else {
-            Notification.Builder(ctx)
-        }
+        val constructor = Notification.Builder(ctx, CANAL)
         val titulo = when {
             porHorario -> ctx.getString(R.string.estado_pausado_horario)
             pausada -> ctx.getString(R.string.estado_pausado)
@@ -104,17 +100,15 @@ object Notificaciones {
                 ctx.getString(R.string.btn_off),
                 accion(contexto, ReceptorAcciones.ACCION_APAGAR, 1)
             )
+            .setColor(AZUL)
+            .setColorized(true)
             .build()
     }
 
     @Suppress("DEPRECATION")
     fun apagada(contexto: Context): Notification {
         val ctx = localizado(contexto)
-        val constructor = if (Build.VERSION.SDK_INT >= 26) {
-            Notification.Builder(ctx, CANAL)
-        } else {
-            Notification.Builder(ctx)
-        }
+        val constructor = Notification.Builder(ctx, CANAL)
         return constructor
             .setContentTitle(ctx.getString(R.string.estado_off))
             .setContentText(ctx.getString(R.string.pie))
@@ -127,6 +121,8 @@ object Notificaciones {
                 ctx.getString(R.string.btn_on),
                 accion(contexto, ReceptorAcciones.ACCION_ENCENDER, 2)
             )
+            .setColor(AZUL)
+            .setColorized(true)
             .build()
     }
 

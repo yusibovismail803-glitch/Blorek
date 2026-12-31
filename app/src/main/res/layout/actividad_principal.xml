@@ -1,10 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/blorekFondo"
-    android:fillViewport="true"
-    android:scrollbars="none">
+    android:background="?attr/blorekFondo">
+
+    <com.ejemplo.blorek.FondoAnimado
+        android:id="@+id/fondoAnimado"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@android:color/transparent"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:scrollbars="none">
 
     <LinearLayout
         android:id="@+id/contenidoPantalla"
@@ -14,7 +31,7 @@
         android:paddingStart="@dimen/margen_horizontal_principal"
         android:paddingTop="@dimen/margen_superior"
         android:paddingEnd="@dimen/margen_horizontal_principal"
-        android:paddingBottom="@dimen/margen_inferior">
+        android:paddingBottom="96dp">
 
         <!-- Barra superior: nombre + ajustes -->
         <LinearLayout
@@ -47,15 +64,6 @@
                     android:textSize="13sp" />
             </LinearLayout>
 
-            <ImageButton
-                android:id="@+id/botonAjustes"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:background="@android:color/transparent"
-                android:contentDescription="@string/ajustes"
-                android:padding="12dp"
-                android:src="@drawable/ic_engranaje"
-                android:tint="?attr/blorekAcento" />
         </LinearLayout>
 
         <!-- Tarjeta principal: estado de protección -->
@@ -91,30 +99,39 @@
                     android:textSize="@dimen/texto_estado" />
             </LinearLayout>
 
-            <TextView
-                android:id="@+id/estadoDetalle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:lineSpacingExtra="4dp"
-                android:text="@string/desc_vpn"
-                android:textColor="?attr/blorekTextoSuave"
-                android:textSize="14sp" />
-
             <!-- Botón grande de encendido/apagado -->
-            <Button
+            <com.ejemplo.blorek.BotonEncendido
                 android:id="@+id/botonPrincipal"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="22dp"
-                android:background="@drawable/fondo_boton_acento"
-                android:fontFamily="sans-serif-medium"
-                android:minHeight="@dimen/altura_boton_principal"
-                android:paddingTop="8dp"
-                android:paddingBottom="8dp"
+                android:layout_width="@dimen/lado_boton_principal"
+                android:layout_height="@dimen/lado_boton_principal"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="20dp"
                 android:text="@string/btn_on"
                 android:textColor="?attr/blorekSobreAcento"
-                android:textSize="17sp" />
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="20dp"
+                android:fontFamily="sans-serif-black"
+                android:gravity="center"
+                android:text="@string/principal_estado_off"
+                android:textColor="?attr/blorekTexto"
+                android:textSize="22sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="4dp"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:text="@string/principal_pista_encender"
+                android:textColor="?attr/blorekTextoSuave"
+                android:textSize="14sp" />
 
         </LinearLayout>
 
@@ -336,6 +353,20 @@
                 android:text="@string/diagnostico_btn"
                 android:textColor="?attr/blorekTexto"
                 android:textSize="15sp" />
+
+            <Button
+                android:id="@+id/botonPerfiles"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/fondo_boton_claro"
+                android:fontFamily="sans-serif-medium"
+                android:minHeight="@dimen/altura_boton"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp"
+                android:text="@string/perfiles_titulo"
+                android:textColor="?attr/blorekTexto"
+                android:textSize="15sp" />
         </LinearLayout>
 
         <!-- Descripción del modo actual -->
@@ -424,4 +455,12 @@
                 android:textSize="12sp" />
         </LinearLayout>
     </LinearLayout>
-</ScrollView>
+    </ScrollView>
+    </LinearLayout>
+
+    <include
+        layout="@layout/nav_inferior"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom" />
+</FrameLayout>

@@ -11,7 +11,6 @@ object DescargadorListas {
     data class Fuente(
         val id: String,
         val nombreRes: Int,
-        val descripcionRes: Int,
         val url: String,
         val activaPorDefecto: Boolean
     )
@@ -20,42 +19,36 @@ object DescargadorListas {
         Fuente(
             "hagezi_pro",
             R.string.fuente_ads,
-            R.string.fuente_ads_desc,
             "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/pro-onlydomains.txt",
             true
         ),
         Fuente(
             "hagezi_tif",
             R.string.fuente_malware,
-            R.string.fuente_malware_desc,
             "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/tif.mini-onlydomains.txt",
             true
         ),
         Fuente(
             "hagezi_ultimate",
             R.string.fuente_ultimate,
-            R.string.fuente_ultimate_desc,
             "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/ultimate-onlydomains.txt",
             false
         ),
         Fuente(
             "oisd",
             R.string.fuente_oisd,
-            R.string.fuente_oisd_desc,
             "https://small.oisd.nl/domainswild",
             true
         ),
         Fuente(
             "adguard_dns",
             R.string.fuente_adguard,
-            R.string.fuente_adguard_desc,
             "https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt",
             true
         ),
         Fuente(
             "stevenblack",
             R.string.fuente_extra,
-            R.string.fuente_extra_desc,
             "https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts",
             false
         )

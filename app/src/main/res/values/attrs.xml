@@ -8,4 +8,7 @@
     <attr name="blorekAcento" format="color" />
     <attr name="blorekSobreAcento" format="color" />
     <attr name="blorekBorde" format="color" />
+    <attr name="blorekSuperficieTarjeta" format="color" />
+    <attr name="blorekBordeTarjeta" format="color" />
+    <attr name="blorekAcentoClaro" format="color" />
 </resources>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/blorekFondo">
+
+    <com.ejemplo.blorek.FondoAnimado
+        android:id="@+id/fondoAnimado"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <LinearLayout
+        android:id="@+id/contenidoPantalla"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@android:color/transparent"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+    <TextView
+        android:id="@+id/tituloPerfiles"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/perfiles_titulo"
+        android:textColor="?attr/blorekTexto"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="12dp" />
+
+    <ListView
+        android:id="@+id/listaPerfiles"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:divider="@android:color/darker_gray"
+        android:dividerHeight="1dp" />
+
+    <Button
+        android:id="@+id/botonNuevoPerfil"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/fondo_boton_acento"
+        android:fontFamily="sans-serif-medium"
+        android:minHeight="@dimen/altura_boton"
+        android:text="@string/perfil_nuevo"
+        android:textAllCaps="false"
+        android:textColor="?attr/blorekSobreAcento"
+        android:textSize="15sp" />
+
+    </LinearLayout>
+</FrameLayout>

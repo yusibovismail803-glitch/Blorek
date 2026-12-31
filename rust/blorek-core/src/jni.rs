@@ -1,6 +1,4 @@
 use crate::cache::CacheNativo;
-use crate::dns;
-use crate::ip::RangosIp;
 use crate::reglas::MotorReglas;
 use std::ffi::CStr;
 use std::os::raw::c_char;
@@ -31,15 +29,10 @@ type GetByteArrayRegion = unsafe extern "system" fn(JniEnv, JByteArray, JInt, JI
 type SetByteArrayRegion = unsafe extern "system" fn(JniEnv, JByteArray, JInt, JInt, *const i8);
 
 static MOTOR: OnceLock<Mutex<MotorReglas>> = OnceLock::new();
-static RANGOS: OnceLock<Mutex<RangosIp>> = OnceLock::new();
 static CACHE: OnceLock<Mutex<CacheNativo>> = OnceLock::new();
 
 fn motor() -> &'static Mutex<MotorReglas> {
     MOTOR.get_or_init(|| Mutex::new(MotorReglas::nuevo()))
-}
-
-fn rangos() -> &'static Mutex<RangosIp> {
-    RANGOS.get_or_init(|| Mutex::new(RangosIp::nuevo()))
 }
 
 fn cache() -> &'static Mutex<CacheNativo> {
@@ -142,10 +135,6 @@ fn byte_array_o_nulo(env: JniEnv, datos: Option<Vec<u8>>) -> JByteArray {
     }
 }
 
-fn u16_de_jint(valor: JInt) -> u16 {
-    (valor as u32 & 0xFFFF) as u16
-}
-
 #[no_mangle]
 #[allow(non_snake_case)]
 pub unsafe extern "system" fn Java_com_ejemplo_blorek_NucleoRust_nativaCargarDominios(
@@ -206,166 +195,6 @@ pub unsafe extern "system" fn Java_com_ejemplo_blorek_NucleoRust_nativaEstaBloqu
         };
         let mut motor = bloquear(motor());
         a_booleano(motor.esta_bloqueado(&host))
-    })
-}
-
-#[no_mangle]
-#[allow(non_snake_case)]
-pub unsafe extern "system" fn Java_com_ejemplo_blorek_NucleoRust_nativaLeerConsulta(
-    env: JniEnv,
-    _obj: JObject,
-    datos: JByteArray,
-) -> JByteArray {
-    seguro(ptr::null_mut(), || {
-        let datos = match leer_byte_array(env, datos) {
-            Some(v) => v,
-            None => return ptr::null_mut(),
-        };
-        match dns::leer_consulta(&datos) {
-            Some(consulta) => {
-                let descriptor = dns::descriptor_consulta(&consulta);
-                crear_byte_array(env, &descriptor)
-            }
-            None => ptr::null_mut(),
-        }
-    })
-}
-
-#[no_mangle]
-#[allow(non_snake_case)]
-pub unsafe extern "system" fn Java_com_ejemplo_blorek_NucleoRust_nativaRespuestaBloqueada(
-    env: JniEnv,
-    _obj: JObject,
-    id: JInt,
-    flags: JInt,
-    tipo: JInt,
-    clase: JInt,
-    pregunta: JByteArray,
-) -> JByteArray {
-    seguro(ptr::null_mut(), || {
-        let pregunta = match leer_byte_array(env, pregunta) {
-            Some(v) => v,
-            None => return ptr::null_mut(),
-        };
-        let respuesta = dns::respuesta_bloqueada(
-            u16_de_jint(id),
-            u16_de_jint(flags),
-            u16_de_jint(tipo),
-            u16_de_jint(clase),
-            &pregunta,
-        );
-        crear_byte_array(env, &respuesta)
-    })
-}
-
-#[no_mangle]
-#[allow(non_snake_case)]
-pub unsafe extern "system" fn Java_com_ejemplo_blorek_NucleoRust_nativaRespuestaError(
-    env: JniEnv,
-    _obj: JObject,
-    id: JInt,
-    flags: JInt,
-    pregunta: JByteArray,
-) -> JByteArray {
-    seguro(ptr::null_mut(), || {
-        let pregunta = match leer_byte_array(env, pregunta) {
-            Some(v) => v,
-            None => return ptr::null_mut(),
-        };
-        let respuesta = dns::respuesta_error(u16_de_jint(id), u16_de_jint(flags), &pregunta);
-        crear_byte_array(env, &respuesta)
-    })
-}
-
-#[no_mangle]
-#[allow(non_snake_case)]
-pub unsafe extern "system" fn Java_com_ejemplo_blorek_NucleoRust_nativaRespuestaTruncada(
-    env: JniEnv,
-    _obj: JObject,
-    respuesta: JByteArray,
-) -> JBoolean {
-    seguro(0, || {
-        let respuesta = match leer_byte_array(env, respuesta) {
-            Some(v) => v,
-            None => return 0,
-        };
-        a_booleano(dns::respuesta_truncada(&respuesta))
-    })
-}
-
-#[no_mangle]
-#[allow(non_snake_case)]
-pub unsafe extern "system" fn Java_com_ejemplo_blorek_NucleoRust_nativaTtlMinimo(
-    env: JniEnv,
-    _obj: JObject,
-    respuesta: JByteArray,
-) -> JInt {
-    seguro(0, || {
-        let respuesta = match leer_byte_array(env, respuesta) {
-            Some(v) => v,
-            None => return 0,
-        };
-        dns::ttl_minimo(&respuesta)
-    })
-}
-
-#[no_mangle]
-#[allow(non_snake_case)]
-pub unsafe extern "system" fn Java_com_ejemplo_blorek_NucleoRust_nativaConId(
-    env: JniEnv,
-    _obj: JObject,
-    respuesta: JByteArray,
-    id: JInt,
-) -> JByteArray {
-    seguro(ptr::null_mut(), || {
-        let respuesta = match leer_byte_array(env, respuesta) {
-            Some(v) => v,
-            None => return ptr::null_mut(),
-        };
-        let salida = dns::con_id(&respuesta, u16_de_jint(id));
-        crear_byte_array(env, &salida)
-    })
-}
-
-#[no_mangle]
-#[allow(non_snake_case)]
-pub unsafe extern "system" fn Java_com_ejemplo_blorek_NucleoRust_nativaCargarRangosIp(
-    env: JniEnv,
-    _obj: JObject,
-    datos: JByteArray,
-) -> JBoolean {
-    seguro(0, || {
-        let datos = match leer_byte_array(env, datos) {
-            Some(v) => v,
-            None => return 0,
-        };
-        let mut rangos = bloquear(rangos());
-        match rangos.cargar_serializado(&datos) {
-            Some(()) => 1,
-            None => 0,
-        }
-    })
-}
-
-#[no_mangle]
-#[allow(non_snake_case)]
-pub unsafe extern "system" fn Java_com_ejemplo_blorek_NucleoRust_nativaCoincidirIp(
-    env: JniEnv,
-    _obj: JObject,
-    paquete: JByteArray,
-    inicio: JInt,
-    longitud: JInt,
-) -> JBoolean {
-    seguro(0, || {
-        if inicio < 0 || longitud <= 0 || longitud > 16 {
-            return 0;
-        }
-        let ip = match leer_region(env, paquete, inicio, longitud) {
-            Some(v) => v,
-            None => return 0,
-        };
-        let rangos = bloquear(rangos());
-        a_booleano(rangos.coincide(&ip, 0, ip.len()))
     })
 }
 
