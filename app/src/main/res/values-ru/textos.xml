@@ -2,15 +2,16 @@
 <resources>
     <string name="nombre_app">Blorek</string>
     <string name="lema">Блокировщик рекламы · VPN · DNS · hosts</string>
-    <string name="estado_off">Защита выключена</string>
+    <string name="estado_off">Защита не включена</string>
     <string name="estado_on">Защита включена</string>
     <string name="estado_root">Root-блокировка включена</string>
     <string name="btn_on">Включить защиту</string>
     <string name="btn_off">Выключить</string>
     <string name="btn_on_desc">Реклама и трекеры заблокированы</string>
     <string name="btn_off_desc">Защита не активна</string>
-    <string name="principal_estado_off">Блокировка выключена</string>
+    <string name="principal_estado_off">Защита не включена</string>
     <string name="principal_pista_encender">Нажмите, чтобы включить</string>
+    <string name="principal_pista_apagar">Нажмите, чтобы отключить</string>
     <string name="btn_private_dns">Открыть Private DNS</string>
     <string name="btn_root_on">Включить через root</string>
     <string name="btn_root_off">Выключить root-режим</string>

@@ -36,6 +36,8 @@ class ActividadPrincipal : Activity() {
 
     private lateinit var punto: View
     private lateinit var estadoTitulo: TextView
+    private lateinit var principalEstado: TextView
+    private lateinit var principalPista: TextView
     private lateinit var numConsultas: TextView
     private lateinit var numBloqueadas: TextView
     private lateinit var numPorcentaje: TextView
@@ -48,8 +50,6 @@ class ActividadPrincipal : Activity() {
     private lateinit var textoRoot: TextView
     private lateinit var textoListas: TextView
     private lateinit var botonActualizar: Button
-    private lateinit var botonDiagnostico: Button
-    private lateinit var botonPerfiles: Button
     private lateinit var textoRegistro: TextView
     private lateinit var botonLimpiar: Button
 
@@ -90,6 +90,8 @@ class ActividadPrincipal : Activity() {
     private fun enlazarVistas() {
         punto = findViewById(R.id.puntoEstado)
         estadoTitulo = findViewById(R.id.estadoTitulo)
+        principalEstado = findViewById(R.id.principalEstado)
+        principalPista = findViewById(R.id.principalPista)
         numConsultas = findViewById(R.id.numConsultas)
         numBloqueadas = findViewById(R.id.numBloqueadas)
         numPorcentaje = findViewById(R.id.numPorcentaje)
@@ -102,8 +104,6 @@ class ActividadPrincipal : Activity() {
         textoRoot = findViewById(R.id.textoRoot)
         textoListas = findViewById(R.id.textoListas)
         botonActualizar = findViewById(R.id.botonActualizar)
-        botonDiagnostico = findViewById(R.id.botonDiagnostico)
-        botonPerfiles = findViewById(R.id.botonPerfiles)
         textoRegistro = findViewById(R.id.textoRegistro)
         botonLimpiar = findViewById(R.id.botonLimpiar)
 
@@ -119,12 +119,6 @@ class ActividadPrincipal : Activity() {
 
         botonPrincipal.setOnClickListener { alPulsarPrincipal() }
         botonActualizar.setOnClickListener { actualizarListas() }
-        botonDiagnostico.setOnClickListener {
-            startActivity(Intent(this, ActividadDiagnostico::class.java))
-        }
-        botonPerfiles.setOnClickListener {
-            startActivity(Intent(this, ActividadPerfiles::class.java))
-        }
         botonLimpiar.setOnClickListener {
             Estado.limpiarRecientes()
             pintarEstado()
@@ -298,6 +292,10 @@ class ActividadPrincipal : Activity() {
             else -> getString(R.string.estado_off)
         }
         estadoTitulo.text = textoEstado
+        principalEstado.text = textoEstado
+        principalPista.text = getString(
+            if (activo) R.string.principal_pista_apagar else R.string.principal_pista_encender
+        )
 
         botonPrincipal.encendido = activo
         botonPrincipal.text = when {

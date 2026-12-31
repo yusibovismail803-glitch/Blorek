@@ -9,8 +9,9 @@
     <string name="btn_off">Desactivar</string>
     <string name="btn_on_desc">Anuncios y rastreadores bloqueados</string>
     <string name="btn_off_desc">Sin protección activa</string>
-    <string name="principal_estado_off">Bloqueo desactivado</string>
+    <string name="principal_estado_off">La protección está desactivada</string>
     <string name="principal_pista_encender">Toca para activar</string>
+    <string name="principal_pista_apagar">Toca para desactivar</string>
     <string name="btn_private_dns">Abrir DNS privado</string>
     <string name="btn_root_on">Activar con root</string>
     <string name="btn_root_off">Desactivar modo root</string>

@@ -111,6 +111,7 @@
                 android:textSize="14sp" />
 
             <TextView
+                android:id="@+id/principalEstado"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
@@ -122,6 +123,7 @@
                 android:textSize="22sp" />
 
             <TextView
+                android:id="@+id/principalPista"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
@@ -310,61 +312,6 @@
                 android:paddingTop="8dp"
                 android:paddingBottom="8dp"
                 android:text="@string/btn_actualizar"
-                android:textColor="?attr/blorekTexto"
-                android:textSize="15sp" />
-        </LinearLayout>
-
-        <!-- Tarjeta: диагностика -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:background="@drawable/fondo_tarjeta_principal"
-            android:orientation="vertical"
-            android:padding="@dimen/padding_tarjeta_principal">
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:fontFamily="sans-serif-medium"
-                android:text="@string/diagnostico_titulo"
-                android:textColor="?attr/blorekTexto"
-                android:textSize="16sp" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:fontFamily="sans-serif"
-                android:text="@string/diagnostico_subtitulo"
-                android:textColor="?attr/blorekTextoSuave"
-                android:textSize="13sp" />
-
-            <Button
-                android:id="@+id/botonDiagnostico"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:background="@drawable/fondo_boton_claro"
-                android:fontFamily="sans-serif-medium"
-                android:minHeight="@dimen/altura_boton"
-                android:paddingTop="8dp"
-                android:paddingBottom="8dp"
-                android:text="@string/diagnostico_btn"
-                android:textColor="?attr/blorekTexto"
-                android:textSize="15sp" />
-
-            <Button
-                android:id="@+id/botonPerfiles"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:background="@drawable/fondo_boton_claro"
-                android:fontFamily="sans-serif-medium"
-                android:minHeight="@dimen/altura_boton"
-                android:paddingTop="8dp"
-                android:paddingBottom="8dp"
-                android:text="@string/perfiles_titulo"
                 android:textColor="?attr/blorekTexto"
                 android:textSize="15sp" />
         </LinearLayout>

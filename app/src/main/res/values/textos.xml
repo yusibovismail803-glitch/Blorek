@@ -10,8 +10,9 @@
     <string name="btn_off">Turn off</string>
     <string name="btn_on_desc">Ads &amp; trackers blocked</string>
     <string name="btn_off_desc">No protection active</string>
-    <string name="principal_estado_off">Blocking is off</string>
+    <string name="principal_estado_off">Protection is off</string>
     <string name="principal_pista_encender">Tap to turn on</string>
+    <string name="principal_pista_apagar">Tap to turn off</string>
     <string name="btn_private_dns">Open Private DNS</string>
     <string name="btn_root_on">Enable via root</string>
     <string name="btn_root_off">Disable root mode</string>

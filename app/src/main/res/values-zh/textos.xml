@@ -9,8 +9,9 @@
     <string name="btn_off">关闭</string>
     <string name="btn_on_desc">广告和追踪器已拦截</string>
     <string name="btn_off_desc">保护未激活</string>
-    <string name="principal_estado_off">拦截已关闭</string>
+    <string name="principal_estado_off">保护已关闭</string>
     <string name="principal_pista_encender">点击开启</string>
+    <string name="principal_pista_apagar">点击关闭</string>
     <string name="btn_private_dns">打开私人 DNS</string>
     <string name="btn_root_on">通过 root 开启</string>
     <string name="btn_root_off">关闭 root 模式</string>

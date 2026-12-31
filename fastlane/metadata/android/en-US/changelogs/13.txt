@@ -1,0 +1,5 @@
+Blorek 1.1.1:
+- Protection status on the home screen now updates for both enabled and disabled states
+- Diagnostics moved to blocking settings only
+- Removed the Profiles button from the home screen
+- Updated translations

@@ -1,7 +1,7 @@
 # Blorek Privacy Policy / Política de privacidad de Blorek
 
-Effective date: December 31, 2026 · App version: 1.1.0
-Fecha de entrada en vigor: 31 de diciembre de 2026 · Versión de la app: 1.1.0
+Effective date: December 31, 2026 · App version: 1.1.1
+Fecha de entrada en vigor: 31 de diciembre de 2026 · Versión de la app: 1.1.1
 
 ## English
 

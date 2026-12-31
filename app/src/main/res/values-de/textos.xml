@@ -9,8 +9,9 @@
     <string name="btn_off">Ausschalten</string>
     <string name="btn_on_desc">Werbung &amp; Tracker blockiert</string>
     <string name="btn_off_desc">Kein Schutz aktiv</string>
-    <string name="principal_estado_off">Blockierung ist aus</string>
+    <string name="principal_estado_off">Schutz ist aus</string>
     <string name="principal_pista_encender">Zum Einschalten tippen</string>
+    <string name="principal_pista_apagar">Zum Ausschalten tippen</string>
     <string name="btn_private_dns">Privates DNS öffnen</string>
     <string name="btn_root_on">Mit Root einschalten</string>
     <string name="btn_root_off">Root-Modus ausschalten</string>
